@@ -1,0 +1,93 @@
+name: APEX INFINITY CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Health, Lab & Portability Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Python bytecode compilation check
+        run: |
+          python3 -m compileall -q skills/apex-infinity/scripts
+
+      - name: Skill health check
+        run: |
+          bash skills/apex-infinity/scripts/skill-health.sh
+
+      - name: Repository test and evaluation suite
+        run: |
+          bash tests/run-all.sh
+
+      - name: Skills CLI discovery check
+        run: |
+          npx --yes skills add . --list | grep -q "apex-infinity"
+
+      - name: Check for committed databases or private paths
+        run: |
+          if find . -maxdepth 4 -not -path './.git/*' \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \) | grep -q .; then
+            echo "ERROR: SQLite database files must not be committed."
+            exit 1
+          fi
+          if grep -rnE '/home/samudra/|/Users/[^/]+/' \
+            --exclude-dir=.git \
+            --exclude-dir=.venv \
+            --exclude-dir=__pycache__ \
+            .; then
+            echo "ERROR: Machine-specific home path detected."
+            exit 1
+          fi
+
+      - name: Check relative markdown links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          root = os.getcwd()
+          pattern = re.compile(r'\[[^\]]+\]\(([^)]+)\)')
+          broken = []
+          for dirpath, dirnames, filenames in os.walk(root):
+              dirnames[:] = [d for d in dirnames if d not in {'.git', '__pycache__', 'node_modules'}]
+              for fn in filenames:
+                  if not fn.endswith('.md'):
+                      continue
+                  fp = os.path.join(dirpath, fn)
+                  with open(fp, 'r', encoding='utf-8') as f:
+                      text = f.read()
+                  for m in pattern.finditer(text):
+                      target = m.group(1).strip()
+                      if not target or target.startswith(('http://', 'https://', 'mailto:', '#')):
+                          continue
+                      path_only = target.split('#', 1)[0].split('?', 1)[0]
+                      if not path_only:
+                          continue
+                      resolved = os.path.normpath(os.path.join(dirpath, path_only))
+                      if not os.path.exists(resolved):
+                          broken.append(f"{os.path.relpath(fp, root)} -> {target}")
+          if broken:
+              print("Broken relative markdown links:")
+              for b in broken:
+                  print(" -", b)
+              sys.exit(1)
+          print("All relative markdown links verified.")
+          PY
