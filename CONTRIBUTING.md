@@ -42,10 +42,10 @@ APEX INFINITY is a pure-Python standard-library modular monolith structured arou
 Run all checks from the repository root against isolated temporary paths (never commit `.db`, `-wal`, `-shm`, or `state/` runtime files):
 
 ```bash
-python3 -m compileall -q scripts
-bash scripts/skill-health.sh
-python3 scripts/apex-eval.py bench v17-vs-v18
-bash tests/eval-lab.sh
+python3 -m compileall -q skills/apex-infinity/scripts
+bash skills/apex-infinity/scripts/skill-health.sh
+python3 skills/apex-infinity/scripts/apex-eval.py bench v17-vs-v18
+bash tests/run-all.sh
 ```
 
 Ensure:

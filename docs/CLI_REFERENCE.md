@@ -4,7 +4,7 @@ All skill runtime scripts live under [`skills/apex-infinity/scripts/`](../skills
 
 ---
 
-## 1. Repository Packaging & Verification Commands
+## 1. Repository Packaging & Verification Commands (From Repo Root)
 
 | Command | Purpose |
 |---|---|
@@ -17,57 +17,62 @@ All skill runtime scripts live under [`skills/apex-infinity/scripts/`](../skills
 
 ---
 
-## 2. Executive Kernel (`apex-kernel.py`)
+## 2. Executive Kernel (`skills/apex-infinity/scripts/apex-kernel.py`)
 
 Entry point: [`skills/apex-infinity/scripts/apex-kernel.py`](../skills/apex-infinity/scripts/apex-kernel.py)
 
 | Subcommand | Description |
 |---|---|
 | `schema-check --list` | Verify canonical contract registry (`96` contracts, schema `7.0`) |
-| `fsm --help` | Inspect or run Cognitive FSM state transitions |
-| `pipeline --help` | Execute or inspect the unified cognitive pipeline |
-| `gate --help` | Run deterministic authorization / boundary checks |
-| `status` | Report kernel, schema, and active state health |
+| `fsm` / `cog-fsm` | Validate task lifecycle and cognitive FSM state transitions |
+| `auth-fsm` | Validate operation authorization transitions (`R0..R3`) |
+| `formal-spec` / `program-manifest` | Compile formal task specifications and proof-carrying program manifests |
+| `context-pack` | Pack context into 4-tier bounded token envelopes |
+| `reason` / `strategy` | Select adaptive reasoning modes and evaluate Pareto / Minimax Regret strategies |
+| `assurance-graph` / `delegation-assure` | Validate evidence assurance graphs and bounded delegation contracts |
 
 ---
 
-## 3. Experience, Learning & Retrieval (`apex-learn.py`)
+## 3. Experience, Learning & Retrieval (`skills/apex-infinity/scripts/apex-learn.py`)
 
 Entry point: [`skills/apex-infinity/scripts/apex-learn.py`](../skills/apex-infinity/scripts/apex-learn.py)
 
 | Subcommand | Description |
 |---|---|
-| `experience record ...` | Record a privacy-filtered, bounded invocation experience (separate from lesson admission) |
-| `experience list` | List recorded invocation experiences |
-| `lesson admit ...` | Admit a generalized lesson candidate only after evidence & privacy checks pass |
-| `retrieve --query "..."` | Run BM25 / FTS5 retrieval over generalized lessons with applicability filtering |
-| `stats` | Inspect experience, lesson, and negative-transfer counters |
+| `experience record` | Record a privacy-filtered, bounded invocation experience (separate from lesson admission) |
+| `experience query` | Query recorded invocation experiences |
+| `after-action` | Submit a privacy-filtered lesson candidate from an invocation outcome |
+| `learning-assure admit` | Admit a generalized lesson candidate only after evidence, provenance, and privacy checks pass |
+| `retrieve --query "..."` | Run BM25 / FTS5 retrieval over generalized lessons with applicability & health re-ranking |
+| `evaluate` / `retire` | Track applied lesson effectiveness and retire stale/harmful lessons |
 
 Default persistence path: `skills/apex-infinity/state/` (SQLite WAL mode with `0700` dir / `0600` file permissions when initialized at runtime).
 
 ---
 
-## 4. Machine Learning & Calibration (`apex-ml.py`)
+## 4. Machine Learning & Calibration (`skills/apex-infinity/scripts/apex-ml.py`)
 
 Entry point: [`skills/apex-infinity/scripts/apex-ml.py`](../skills/apex-infinity/scripts/apex-ml.py)
 
 | Subcommand | Description |
 |---|---|
-| `predict ...` | Score strategy/policy candidates with uncertainty bounds |
-| `calibrate ...` | Compute signed prediction residual (`predicted_score - actual_score`), small-sample conservative bias correction, and drift checks |
-| `policy-eval ...` | Evaluate policy routing against held-out outcomes |
+| `predict-method record` / `recommend` | Record method outcomes and compute signed prediction residual (`predicted_score - actual_score`) with conservative `n / (n + 4)` shrinkage calibration |
+| `calibrate` | Compute Brier score and Expected Calibration Error (ECE) diagnostics |
+| `policy evaluate` | Evaluate policy routing and fail-closed promotion/rollback gates |
+| `evaluate` | Run ML policy and prediction evaluation checks |
 
 ---
 
-## 5. Cognitive Efficiency & CETIE (`apex-cetie.py`)
+## 5. Cognitive Efficiency & CETIE (`skills/apex-infinity/scripts/apex-cetie.py`)
 
 Entry point: [`skills/apex-infinity/scripts/apex-cetie.py`](../skills/apex-infinity/scripts/apex-cetie.py)
 
 | Subcommand | Description |
 |---|---|
-| `preflight` | Run single-shot token budget, complexity, and context-tier preflight |
-| `settle` | Settle invocation resource accounting and experience-recording eligibility |
-| `budget --help` | Inspect or compute Pareto token allocation across reasoning tiers |
+| `preflight` | Single-shot startup: select profile, pipeline stages, FTS5 lessons, and skill routing |
+| `settle` | Single-shot teardown: efficiency reflection, stop gate, and privacy-safe experience/lesson telemetry |
+| `budget` | Evaluate hierarchical 9-bucket or ACISO 10-bucket token budgets |
+| `aciso-metacog` | Run 10-question / 7-stage ACISO metacognitive anti-bloat and utility gate |
 
 ---
 

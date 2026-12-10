@@ -4,7 +4,7 @@
 
 In Gemini CLI environments, APEX INFINITY is manually invoked via `/apex-infinity`. All behavior is self-contained inside [`SKILL.md`](../skills/apex-infinity/SKILL.md); no global hooks or background monitoring daemons exist.
 
-Standard execution lifecycle:
+Standard execution lifecycle (run CLI commands from `skills/apex-infinity/`, or prefix `skills/apex-infinity/` from the repo root):
 1. **NANO Fast Path**: Answer trivial read-only requests directly without CLI overhead.
 2. **Preflight**: Select adaptive profile, pipeline stages, optional FTS5 lessons, and skill routing in one command:
    ```bash

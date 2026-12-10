@@ -46,18 +46,29 @@ jobs:
 
       - name: Check for committed databases or private paths
         run: |
-          if find . -maxdepth 4 -not -path './.git/*' \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \) | grep -q .; then
+          if find . -not -path './.git/*' \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \) | grep -q .; then
             echo "ERROR: SQLite database files must not be committed."
             exit 1
           fi
-          if grep -rnE '/home/samudra/|/Users/[^/]+/' \
-            --exclude-dir=.git \
-            --exclude-dir=.venv \
-            --exclude-dir=__pycache__ \
-            .; then
-            echo "ERROR: Machine-specific home path detected."
-            exit 1
-          fi
+          python3 - <<'PY'
+          import os, re, sys
+          root = os.getcwd()
+          pattern = re.compile(r'/(?:home|Users)/(?!user/|example_user/|alice/|bob/)[A-Za-z0-9._-]+/')
+          leaks = []
+          for dirpath, dirnames, filenames in os.walk(root):
+              dirnames[:] = [d for d in dirnames if d not in {'.git', '.github', '.venv', '__pycache__'}]
+              for fn in filenames:
+                  fp = os.path.join(dirpath, fn)
+                  if fn.endswith(('.py', '.sh', '.md', '.json', '.yml', '.yaml', '.svg')):
+                      with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
+                          for i, line in enumerate(f, 1):
+                              if pattern.search(line):
+                                  leaks.append(f"{os.path.relpath(fp, root)}:{i}")
+          if leaks:
+              print("ERROR: Machine-specific home path detected:", leaks)
+              sys.exit(1)
+          print("No machine-specific home paths or committed DBs found.")
+          PY
 
       - name: Check relative markdown links
         run: |

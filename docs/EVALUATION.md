@@ -2,22 +2,22 @@
 
 APEX INFINITY separates unit/contract checks, adversarial security probes, matched deterministic baselines, IR relevance metrics, and real-world evidence boundaries.
 
-## Verification Commands
+## Verification Commands (From Repository Root)
 
 ```bash
 # Bytecode compile check
-python3 -m compileall -q scripts
+python3 -m compileall -q skills/apex-infinity/scripts
 
 # Metadata, contract parity (96), skill-local roles, symlink & SKILL.md size gate (<= 2500B)
-bash scripts/skill-health.sh
+bash skills/apex-infinity/scripts/skill-health.sh
 
-# Full Evaluation Lab + Preserved Suites (isolated /tmp fixtures)
-bash tests/eval-lab.sh
+# Full Repository Suite: compile + health + installer lifecycle + 290 Evaluation Lab suites
+bash tests/run-all.sh
 
 # Controlled matched comparisons
-python3 scripts/apex-eval.py bench list
-python3 scripts/apex-eval.py bench v16-vs-v17
-python3 scripts/apex-eval.py bench v17-vs-v18
+python3 skills/apex-infinity/scripts/apex-eval.py bench list
+python3 skills/apex-infinity/scripts/apex-eval.py bench v16-vs-v17
+python3 skills/apex-infinity/scripts/apex-eval.py bench v17-vs-v18
 ```
 
 ## Suite Breakdown (Verified Source Baseline)
