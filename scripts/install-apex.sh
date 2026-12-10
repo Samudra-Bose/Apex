@@ -1,17 +1,41 @@
 #!/usr/bin/env bash
-# Safe, deterministic installer for APEX INFINITY (skills/apex-infinity/).
+# Transactional, deterministic installer for APEX INFINITY (skills/apex-infinity/).
 # Never modifies global GEMINI.md, ASOS, hooks, or unrelated agent configurations.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SKILL_SRC="$REPO_ROOT/skills/apex-infinity"
-VERIFY_SCRIPT="$SCRIPT_DIR/verify-install.sh"
+VERIFY_SCRIPT="${APEX_VERIFY_SCRIPT:-$SCRIPT_DIR/verify-install.sh}"
 
 SCOPE="global"
 TARGET_BASE=""
 ACTION="install"
+ACTION_SET=0
 DRY_RUN=0
+
+STAGE_DIR=""
+SWAP_OLD=""
+DEST_DIR=""
+BACKUP_DIR=""
+ROLLBACK_ARMED=0
+
+cleanup() {
+  local rc=$?
+  if [[ "$rc" -ne 0 && "$ROLLBACK_ARMED" -eq 1 && -n "$SWAP_OLD" && -d "$SWAP_OLD" ]]; then
+    echo "Installation/replacement failed (rc=$rc); restoring previous installation to $DEST_DIR" >&2
+    rm -rf "$DEST_DIR" 2>/dev/null || true
+    mv "$SWAP_OLD" "$DEST_DIR" 2>/dev/null || true
+  fi
+  if [[ -n "$STAGE_DIR" && -d "$STAGE_DIR" ]]; then
+    rm -rf "$STAGE_DIR" 2>/dev/null || true
+  fi
+  if [[ -n "$SWAP_OLD" && -d "$SWAP_OLD" ]]; then
+    rm -rf "$SWAP_OLD" 2>/dev/null || true
+  fi
+  return "$rc"
+}
+trap cleanup EXIT
 
 usage() {
   cat <<'EOF'
@@ -28,18 +52,50 @@ Options:
 EOF
 }
 
+set_action() {
+  local new_action="$1"
+  if [[ "$ACTION_SET" -eq 1 ]]; then
+    echo "Error: incompatible action options (--$ACTION and --$new_action cannot be combined)" >&2
+    exit 2
+  fi
+  ACTION="$new_action"
+  ACTION_SET=1
+}
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --scope) SCOPE="$2"; shift 2 ;;
-    --target) TARGET_BASE="$2"; shift 2 ;;
-    --reinstall) ACTION="reinstall"; shift ;;
-    --upgrade) ACTION="upgrade"; shift ;;
-    --remove) ACTION="remove"; shift ;;
+    --scope)
+      if [[ $# -lt 2 || -z "${2:-}" || "${2:-}" == -* ]]; then
+        echo "Error: --scope requires a value (global or project)" >&2
+        exit 2
+      fi
+      SCOPE="$2"
+      shift 2
+      ;;
+    --target)
+      if [[ $# -lt 2 || -z "${2:-}" || "${2:-}" == -* ]]; then
+        echo "Error: --target requires a directory path" >&2
+        exit 2
+      fi
+      TARGET_BASE="$2"
+      shift 2
+      ;;
+    --reinstall) set_action "reinstall"; shift ;;
+    --upgrade) set_action "upgrade"; shift ;;
+    --remove) set_action "remove"; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+case "$SCOPE" in
+  global|project) ;;
+  *)
+    echo "Error: unsupported --scope '$SCOPE' (expected 'global' or 'project')" >&2
+    exit 2
+    ;;
+esac
 
 if [[ ! -f "$SKILL_SRC/SKILL.md" ]]; then
   echo "Error: skill source missing at $SKILL_SRC" >&2
@@ -62,9 +118,28 @@ if [[ -z "$TARGET_BASE" ]]; then
   fi
 fi
 
-DEST_DIR="${TARGET_BASE%/}/apex-infinity"
+# Path & symlink hazard checks
+TARGET_BASE="${TARGET_BASE%/}"
+if [[ -z "$TARGET_BASE" || "$TARGET_BASE" == "/" ]]; then
+  echo "Error: unsafe target base '$TARGET_BASE'" >&2
+  exit 2
+fi
+if [[ -L "$TARGET_BASE" ]]; then
+  echo "Error: refusing symlink target base '$TARGET_BASE'" >&2
+  exit 1
+fi
+
+DEST_DIR="${TARGET_BASE}/apex-infinity"
+if [[ -L "$DEST_DIR" ]]; then
+  echo "Error: refusing symlink destination '$DEST_DIR'" >&2
+  exit 1
+fi
+
 TS="$(date +%Y%m%d_%H%M%S)"
 BACKUP_DIR="${DEST_DIR}.bak-${TS}"
+if [[ -e "$BACKUP_DIR" ]]; then
+  BACKUP_DIR="${DEST_DIR}.bak-${TS}-$$"
+fi
 
 echo "APEX INFINITY Installer"
 echo "  Source: $SKILL_SRC"
@@ -103,26 +178,17 @@ fi
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "[dry-run] Would ensure $TARGET_BASE exists"
-  [[ -e "$DEST_DIR" ]] && echo "[dry-run] Would back up $DEST_DIR -> $BACKUP_DIR"
-  echo "[dry-run] Would copy $SKILL_SRC -> $DEST_DIR (excluding runtime DBs and __pycache__)"
-  echo "[dry-run] Would run $VERIFY_SCRIPT $DEST_DIR"
+  echo "[dry-run] Would stage copy $SKILL_SRC -> sibling temp dir (excluding runtime DBs and __pycache__)"
+  [[ -e "$DEST_DIR" ]] && echo "[dry-run] Would preserve $DEST_DIR/state and back up $DEST_DIR -> $BACKUP_DIR"
+  echo "[dry-run] Would verify staged installation via $VERIFY_SCRIPT before atomic swap"
   exit 0
 fi
 
 mkdir -p "$TARGET_BASE"
-if [[ -e "$DEST_DIR" ]]; then
-  cp -a "$DEST_DIR" "$BACKUP_DIR"
-  echo "Backed up existing installation to $BACKUP_DIR"
-  # Preserve user state/*.db* across upgrade/reinstall if present
-  TMP_STATE=""
-  if [[ -d "$DEST_DIR/state" ]]; then
-    TMP_STATE="$(mktemp -d)"
-    cp -a "$DEST_DIR/state" "$TMP_STATE/state"
-  fi
-  rm -rf "$DEST_DIR"
-fi
+STAGE_DIR="$(mktemp -d "${TARGET_BASE}/.apex-infinity-stage.XXXXXX")"
+STAGED_DEST="$STAGE_DIR/apex-infinity"
 
-python3 - "$SKILL_SRC" "$DEST_DIR" <<'PY'
+python3 - "$SKILL_SRC" "$STAGED_DEST" <<'PY'
 import shutil, sys
 from pathlib import Path
 
@@ -134,10 +200,29 @@ shutil.copytree(
 )
 PY
 
-if [[ -n "${TMP_STATE:-}" && -d "$TMP_STATE/state" ]]; then
-  cp -a "$TMP_STATE/state/." "$DEST_DIR/state/"
-  rm -rf "$TMP_STATE"
+if [[ -e "$DEST_DIR" && -d "$DEST_DIR/state" ]]; then
+  mkdir -p "$STAGED_DEST/state"
+  cp -a "$DEST_DIR/state/." "$STAGED_DEST/state/"
 fi
 
+# Verify the staged installation BEFORE touching the active destination
+bash "$VERIFY_SCRIPT" "$STAGED_DEST"
+
+if [[ -e "$DEST_DIR" ]]; then
+  cp -a "$DEST_DIR" "$BACKUP_DIR"
+  echo "Backed up existing installation to $BACKUP_DIR"
+  SWAP_OLD="${TARGET_BASE}/.apex-infinity-old.$$"
+  rm -rf "$SWAP_OLD"
+  mv "$DEST_DIR" "$SWAP_OLD"
+  ROLLBACK_ARMED=1
+fi
+
+mv "$STAGED_DEST" "$DEST_DIR"
 bash "$VERIFY_SCRIPT" "$DEST_DIR"
+ROLLBACK_ARMED=0
+if [[ -n "$SWAP_OLD" && -d "$SWAP_OLD" ]]; then
+  rm -rf "$SWAP_OLD"
+  SWAP_OLD=""
+fi
+
 echo "APEX INFINITY installed and verified at $DEST_DIR"
