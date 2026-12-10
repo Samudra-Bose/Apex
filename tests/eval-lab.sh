@@ -3548,7 +3548,7 @@ def bench_v17_gov_reg():
 
 def bench_v17_ext_bound():
     state_root = os.path.join(os.path.dirname(K), "..", "state")
-    assert not os.path.exists(state_root) or not [f for _, _, fs in os.walk(state_root) for f in fs]
+    assert not os.path.exists(state_root) or not [f for _, _, fs in os.walk(state_root) for f in fs if f != ".gitkeep"]
     jro = os.path.join(TMP, "v17_missing_ae.db")
     lro = os.path.join(TMP, "v17_missing_la.db")
     assert _j_json(jro, "assurance-event", "query")[0].returncode == 0 and not os.path.exists(jro)
