@@ -1,0 +1,47 @@
+{
+  "schema_version": "7.0",
+  "owner": "apex-infinity/agents/roles.json",
+  "delegation_invariants": {
+    "can_expand_authority": false,
+    "require_independent_verification_for": ["R2", "R3"],
+    "uses_native_subagents": true
+  },
+  "roles": [
+    {
+      "agent": "repo-architect",
+      "tier": "Intelligence",
+      "domains": ["architecture", "dependencies", "boundaries", "planning"],
+      "capability_verified": true,
+      "family": "readonly_structural",
+      "reliability": 0.92,
+      "cost": 1.0,
+      "allowed_tools": ["read_file", "run_command(read-only)"],
+      "prohibited_actions": ["edit_file", "write_file", "git_mutation"],
+      "spec_file": "agents/repo-architect.md"
+    },
+    {
+      "agent": "research-specialist",
+      "tier": "Intelligence",
+      "domains": ["research", "docs", "apis", "verification"],
+      "capability_verified": true,
+      "family": "readonly_research",
+      "reliability": 0.90,
+      "cost": 1.0,
+      "allowed_tools": ["read_file", "search_web", "call_mcp_tool(context7|firecrawl)"],
+      "prohibited_actions": ["edit_file", "write_file", "execute_untrusted_code"],
+      "spec_file": "agents/research-specialist.md"
+    },
+    {
+      "agent": "quality-verifier",
+      "tier": "Assurance",
+      "domains": ["security", "testing", "verification", "audit"],
+      "capability_verified": true,
+      "family": "independent_assurance",
+      "reliability": 0.95,
+      "cost": 1.2,
+      "allowed_tools": ["read_file", "run_command(tests/read-only)"],
+      "prohibited_actions": ["edit_file", "write_file", "self_certify_own_code"],
+      "spec_file": "agents/quality-verifier.md"
+    }
+  ]
+}

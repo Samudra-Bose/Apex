@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "APEX INFINITY"
+message: "If you reference this software or architecture, please cite it using the metadata below once a release license and author contact are finalized."
+type: software
+abstract: >-
+  APEX INFINITY (V18, Stage 26) is a self-contained, manually invoked cognitive intelligence
+  and proof-carrying assurance architecture integrating ACISO (Autonomous Cognitive Intelligence
+  & Strategic Orchestration), resource-aware token budgeting, privacy-filtered cross-invocation
+  experience learning, empirical-Bayes prediction calibration, and deterministic verification gates.
+version: "V18-Stage26"
+repository-code: ""
+license-url: "./LICENSING_DECISION.md"
+authors:
+  - name: "Project Owner (attribution pending release confirmation)"
+keywords:
+  - cognitive-architecture
+  - decision-intelligence
+  - assurance
+  - meta-learning
+  - python-stdlib

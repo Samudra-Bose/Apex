@@ -1,0 +1,31 @@
+# Runtime state & local SQLite stores
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+state/**/*.db*
+!state/**/.gitkeep
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local secrets, environment files & editor artifacts
+.env
+.env.*
+credentials.json
+*.pem
+*.key
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+dist/
+build/
+*.egg-info/
