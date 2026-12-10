@@ -2,7 +2,7 @@
 
 ## Manual Invocation Model
 
-In Gemini CLI environments, APEX INFINITY is manually invoked via `/apex-infinity`. All behavior is self-contained inside [`SKILL.md`](../SKILL.md); no global hooks or background monitoring daemons exist.
+In Gemini CLI environments, APEX INFINITY is manually invoked via `/apex-infinity`. All behavior is self-contained inside [`SKILL.md`](../skills/apex-infinity/SKILL.md); no global hooks or background monitoring daemons exist.
 
 Standard execution lifecycle:
 1. **NANO Fast Path**: Answer trivial read-only requests directly without CLI overhead.

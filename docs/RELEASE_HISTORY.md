@@ -19,4 +19,4 @@ APEX INFINITY tracks five distinct technical dimensions independently:
 - **Stage 25 (`V18`)**: Added `invocation_experiences`, cross-context `transfer-eval`, OR-token FTS5 retrieval, `V18_ERROR_TAXONOMY`, and `bench v17-vs-v18` (`289` suites, `1202/1202` checks).
 - **Stage 26 (`V18` Operational Hardening)**: Wired `settle --record-experience -> preflight --context -> settle --applied-improved`, hardened `exp_id` privacy and `duplicate_exp_id` checks, added composite BM25+applicability+health re-ranking, implemented `n/(n+4)` shrinkage prediction calibration, and expanded metacog utility/contradiction gates (`290` suites, `1221/1221` checks).
 
-For full per-stage matrices, see [`references/APEX_IMPLEMENTATION_ROADMAP.md`](../references/APEX_IMPLEMENTATION_ROADMAP.md).
+For full per-stage matrices, see [`references/APEX_IMPLEMENTATION_ROADMAP.md`](../skills/apex-infinity/references/APEX_IMPLEMENTATION_ROADMAP.md).

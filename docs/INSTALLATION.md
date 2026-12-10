@@ -6,13 +6,38 @@
 - **Shell / OS**: POSIX/Linux with `bash`.
 - **Mandatory External Packages**: None (standard library only). Optional `tiktoken` enhances exact token measurement when installed locally.
 
-## Installing as a Gemini CLI Skill
+## Option 1: Install via `skills` CLI (Recommended)
 
-1. Copy the repository into a standard skill directory (excluding local runtime DBs and `.git` if desired):
+APEX INFINITY follows the standard Agent Skills repository layout (`skills/apex-infinity/SKILL.md`), compatible with Gemini CLI, Claude Code, Codex CLI, Cursor, Windsurf, and Antigravity:
+
+```bash
+npx skills add Samudra-Bose/Apex --skill apex-infinity -g
+```
+
+To preview discovered skills without installing:
+
+```bash
+npx skills add Samudra-Bose/Apex --list
+```
+
+## Option 2: Install via `scripts/install-apex.sh`
+
+From a local clone of this repository:
+
+```bash
+bash scripts/install-apex.sh --scope global
+bash scripts/verify-install.sh
+```
+
+Supports `--scope global|project`, `--target DIR`, `--upgrade`, `--reinstall`, `--remove`, and `--dry-run`. Existing `state/` directories are preserved across upgrades and pre-overwrite backups are created automatically.
+
+## Option 3: Manual Skill Copy
+
+1. Copy `skills/apex-infinity` into a standard skill directory:
 
 ```bash
 mkdir -p ~/.gemini/config/skills/apex-infinity
-cp -a SKILL.md scripts schemas agents references tests state ~/.gemini/config/skills/apex-infinity/
+cp -a skills/apex-infinity/. ~/.gemini/config/skills/apex-infinity/
 ```
 
 2. Verify skill health and full tests from the installed directory:
@@ -31,12 +56,13 @@ Expected health output:
 
 ## Running Directly from a Local Checkout
 
-All Python and shell entrypoints resolve paths relative to their script location:
+From the repository root:
 
 ```bash
-python3 scripts/apex-kernel.py --help
-python3 scripts/apex-cetie.py --help
-bash scripts/skill-health.sh
+python3 skills/apex-infinity/scripts/apex-kernel.py --help
+python3 skills/apex-infinity/scripts/apex-cetie.py --help
+bash skills/apex-infinity/scripts/skill-health.sh
+bash tests/run-all.sh
 ```
 
 ## Persistent State Locations, Backups & Recovery

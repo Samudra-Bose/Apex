@@ -35,4 +35,4 @@ python3 scripts/apex-eval.py bench v17-vs-v18
 
 - `bench v17-vs-v18` evaluates 4 matched deterministic axes (`cross_invocation_memory_and_transfer`, `recalibrated_method_selection`, `delegation_economics`, `metacog_antibloat_and_bias`) in isolated `/tmp` fixtures and explicitly reports `synthetic_matched_comparison=true` and `real_world_task_evidence=false`.
 - Passing deterministic benchmarks proves contract, invariant, ranking, calibration, and adversarial containment properties—it does **not** claim artificial general intelligence or underlying LLM weight improvement.
-- Detailed benchmark timing records are maintained in [`references/APEX_EVALUATION.md`](../references/APEX_EVALUATION.md).
+- Detailed benchmark timing records are maintained in [`references/APEX_EVALUATION.md`](../skills/apex-infinity/references/APEX_EVALUATION.md).
