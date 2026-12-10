@@ -53,13 +53,16 @@ Invoke `/apex-infinity` manually inside Gemini CLI, Claude Code, Codex CLI, Curs
 
 ---
 
-## Supported Coding Agents
+## Supported Coding Agents & Compatibility
 
-APEX INFINITY ships in standard Agent Skills layout (`skills/apex-infinity/SKILL.md`, `2374` bytes) and works with:
+APEX INFINITY ships in standard Agent Skills layout ([`skills/apex-infinity/SKILL.md`](skills/apex-infinity/SKILL.md), `2492` bytes). Format discovery (`npx skills add . --list`) and isolated external-CWD CLI execution are verified; live host-specific UI invocation on third-party editors is marked unverified until tested on those hosts:
 
-- **Gemini CLI** (`/apex-infinity` manual invocation)
-- **Claude Code** / **Codex CLI** / **Antigravity**
-- **Cursor** / **Windsurf** (via `npx skills add` or `scripts/install-apex.sh --scope project`)
+| Host | Distribution | Format Discovery | Installation Tested | Invocation / Runtime Tested |
+|---|---|---|---|---|
+| **Gemini CLI** | `npx skills add` / `install-apex.sh` | Verified (`apex-infinity`) | Verified | Verified (`/apex-infinity` + external-CWD CLI) |
+| **Antigravity** | `npx skills add` / `install-apex.sh` | Verified (`npx skills add . --list`) | Verified | Verified (external-CWD CLI + `tests/run-all.sh`) |
+| **Claude Code / Codex CLI** | `npx skills add` / `install-apex.sh --scope project` | Verified (Agent Skills layout) | Unverified on live host | Unverified on live host (format-compatible) |
+| **Cursor / Windsurf** | `npx skills add` / `install-apex.sh --scope project` | Verified (Agent Skills layout) | Unverified on live host | Unverified on live host (format-compatible) |
 
 ---
 

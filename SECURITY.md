@@ -13,10 +13,16 @@ APEX INFINITY enforces strict fail-closed invariants across its Python stdlib ke
 
 Before sending a report, verify that the issue is inside APEX INFINITY rather than an external host environment.
 
-Please **do not open public GitHub issues** containing live exploits, credentials, private paths, or personal database contents. When a private maintainer security contact or repository advisory workflow is published by the repository owner, report:
+Please **do not open public GitHub issues** containing live exploits, credentials, private paths, or personal database contents.
 
-- Affected module/CLI path and command line inputs.
-- Reproduction steps using isolated `/tmp` synthetic fixtures.
-- Observed vs expected fail-closed behavior and security impact.
+### Private Reporting Channel
 
-Maintainers aim to acknowledge verified reports promptly, reproduce using isolated tests, add adversarial regression cases to `tests/eval-lab.sh`, and ship a patch with independent verification.
+1. **GitHub Private Vulnerability Reporting (Security Advisories)**:
+   - Submit a private report at: `https://github.com/Samudra-Bose/Apex/security/advisories/new`
+   - *Owner Setup Note*: If GitHub Private Vulnerability Reporting is not yet enabled on the repository, the repository owner must enable **Settings → Code security and analysis → Private vulnerability reporting** in GitHub before external reporters can submit advisories.
+2. Include in your report:
+   - Affected module/CLI path and command line inputs.
+   - Reproduction steps using isolated `/tmp` synthetic fixtures.
+   - Observed vs. expected fail-closed behavior and security impact.
+
+Maintainers aim to acknowledge verified reports promptly, reproduce using isolated tests, add adversarial regression cases to `skills/apex-infinity/tests/eval-lab.sh` or `tests/run-all.sh`, and ship a patch with independent verification.

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    name: Build, Health, Lab & Portability Checks
+    name: Build, Health, Lab, Security & Portability Checks
     runs-on: ubuntu-latest
 
     steps:
@@ -30,7 +30,7 @@ jobs:
 
       - name: Python bytecode compilation check
         run: |
-          python3 -m compileall -q skills/apex-infinity/scripts
+          python3 -B -m compileall -q skills/apex-infinity/scripts
 
       - name: Skill health check
         run: |
@@ -44,31 +44,9 @@ jobs:
         run: |
           npx --yes skills add . --list | grep -q "apex-infinity"
 
-      - name: Check for committed databases or private paths
+      - name: Security, privacy, DB, WAL/SHM & backup scan
         run: |
-          if find . -not -path './.git/*' \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \) | grep -q .; then
-            echo "ERROR: SQLite database files must not be committed."
-            exit 1
-          fi
-          python3 - <<'PY'
-          import os, re, sys
-          root = os.getcwd()
-          pattern = re.compile(r'/(?:home|Users)/(?!user/|example_user/|alice/|bob/)[A-Za-z0-9._-]+/')
-          leaks = []
-          for dirpath, dirnames, filenames in os.walk(root):
-              dirnames[:] = [d for d in dirnames if d not in {'.git', '.github', '.venv', '__pycache__'}]
-              for fn in filenames:
-                  fp = os.path.join(dirpath, fn)
-                  if fn.endswith(('.py', '.sh', '.md', '.json', '.yml', '.yaml', '.svg')):
-                      with open(fp, 'r', encoding='utf-8', errors='ignore') as f:
-                          for i, line in enumerate(f, 1):
-                              if pattern.search(line):
-                                  leaks.append(f"{os.path.relpath(fp, root)}:{i}")
-          if leaks:
-              print("ERROR: Machine-specific home path detected:", leaks)
-              sys.exit(1)
-          print("No machine-specific home paths or committed DBs found.")
-          PY
+          python3 -B scripts/security-scan.py .
 
       - name: Check relative markdown links
         run: |
