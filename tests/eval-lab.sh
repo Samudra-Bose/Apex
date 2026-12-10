@@ -914,9 +914,46 @@ def bench_unfamiliar_v8_vs_v9():
     assert cmp9["valid"] is True and cmp9["v9_discover_and_refine_solved"] == 3 and cmp9["v9_discover_and_refine_solved"] > cmp9["v8_single_path_solved"]; c += 1
     return c
 
+def _fixture_skills_dir():
+    base = os.path.join(TMP, "fixture_skills")
+    if not os.path.isdir(base):
+        os.makedirs(base, exist_ok=True)
+        specs = [
+            ("ui-ux-pro-max", "UI UX direction and responsive architecture"),
+            ("frontend-design", "Visual typography, color, layout, and component polish"),
+            ("creative-ui", "Creative interactive landing experience"),
+            ("threejs-react-three-fiber", "React Three Fiber 3D WebGL scene builder"),
+            ("gsap-react", "GSAP scroll and motion animations for React"),
+            ("gsap-frameworks", "GSAP animations for Vue and Svelte frameworks"),
+            ("ui-styling", "Responsive Tailwind UI components and modal primitives"),
+            ("tailwind-design-system", "Tailwind v4 tokens and component system"),
+            ("responsive-design", "Responsive CSS grid, breakpoints, and modal layout"),
+            ("playwright-qa", "Playwright end-to-end browser QA automation"),
+            ("accessibility-audit", "WCAG accessibility contrast and keyboard audit"),
+            ("verify-and-stop", "Independent verification gate prior to completion"),
+            ("architecture-review", "Monorepo module boundary verification"),
+            ("asos", "External global orchestration tool"),
+            ("apex-infinity", "Self skill recursive entry"),
+            ("global-tooling-orchestrator", "External recursive orchestrator"),
+            ("code-review", "Static bug and quality review"),
+            ("security-audit", "Security boundary and secrets audit"),
+            ("perf-bench", "Latency and memory profiling benchmark"),
+            ("docs-writer", "Technical documentation authoring"),
+            ("sql-tuning", "SQLite FTS5 indexing and query optimization"),
+            ("api-design", "Typed HTTP API contract design"),
+        ]
+        for sname, sdesc in specs:
+            sd = os.path.join(base, sname)
+            os.makedirs(sd, exist_ok=True)
+            with open(os.path.join(sd, "SKILL.md"), "w", encoding="utf-8") as fh:
+                fh.write(f"---\nname: {sname}\ndescription: {sdesc}\n---\n# {sname}\n")
+    return base
+
+
 def bench_skill_composition_v9():
     c = 0
-    sr = json.loads(run(["python3", K, "-c", "skill-route", "--profile", "DEEP", "--risk", "R2", "--stack", "react", "--query", "Build 3D interactive landing dashboard with React Three Fiber, GSAP motion, and run Playwright accessibility audit"]).stdout)
+    fdir = _fixture_skills_dir()
+    sr = json.loads(run(["python3", K, "-c", "skill-route", "--skills-dir", fdir, "--profile", "DEEP", "--risk", "R2", "--stack", "react", "--query", "Build 3D interactive landing dashboard with React Three Fiber, GSAP motion, and run Playwright accessibility audit"]).stdout)
     assert sr["multi_skill"] is True and sr["catalog_scanned"] > 20 and len(set(sr["selected_skills"])) == len(sr["selected_skills"]); c += 1
     assert not any(x in sr["selected_skills"] for x in ("asos", "apex-infinity", "global-tooling-orchestrator", "gsap-frameworks")) and "go" not in sr.get("missing_capabilities", []); c += 1
     assert any(x["skill"] == "gsap-frameworks" for x in sr["excluded_conflicts"]) and len(sr["waves"]["wave_1_direction"]) >= 1 and len(sr["waves"]["wave_2_implementation"]) >= 1 and len(sr["waves"]["wave_3_verification"]) >= 1 and sr["est_skill_tokens"] > 0; c += 1
@@ -928,7 +965,7 @@ def bench_skill_composition_v9():
     ]), "--query", "Build rust kubernetes backend with e2e test", "--profile", "STANDARD", "--risk", "R2"]).stdout)
     assert len([x for x in sr_gap["selected_skills"] if x in ("playwright-qa", "webapp-testing")]) == 1 and "rust" in sr_gap["missing_capabilities"] and "kubernetes" in sr_gap["missing_capabilities"]; c += 1
 
-    pf_sk = json.loads(run(["python3", CETIE, "-c", "preflight", "--complexity", "complex", "--risk", "R2", "--discover-skills", "--stack", "react", "--query", "Build dashboard UI with Playwright QA audit"]).stdout)
+    pf_sk = json.loads(run(["python3", CETIE, "-c", "preflight", "--skills-dir", fdir, "--complexity", "complex", "--risk", "R2", "--discover-skills", "--stack", "react", "--query", "Build dashboard UI with Playwright QA audit"]).stdout)
     assert "skills_plan" in pf_sk and len(pf_sk["skills_plan"]["selected"]) >= 2; c += 1
 
     # V9 Quality-Verifier Fixes verified in V10
@@ -1142,7 +1179,7 @@ def bench_autonomous_skill_orchestration_v10_1():
     sr_emp = json.loads(run(["python3", K, "skill-route", "--catalog", cat_full, "--ml-db", sk_mldb, "--query", "creative landing website hero", "--profile", "STANDARD", "--risk", "R1"]).stdout)
     assert any(w["skill"] == "creative-ui" and w["frontier_level"] == "DEGRADED" for w in sr_emp["empirical_warnings"]) and sr_emp["waves"]["wave_3_verification"] and sr_emp["selected_skills"][0] == "ui-ux-pro-max"; c += 1
 
-    pf_cwd = json.loads(run(["python3", CETIE, "-c", "preflight", "--cwd", proj_dir, "--ml-db", sk_mldb, "--complexity", "complex", "--risk", "R2", "--discover-skills", "--query", "responsive modal"]).stdout)
+    pf_cwd = json.loads(run(["python3", CETIE, "-c", "preflight", "--skills-dir", _fixture_skills_dir(), "--cwd", proj_dir, "--ml-db", sk_mldb, "--complexity", "complex", "--risk", "R2", "--discover-skills", "--query", "responsive modal"]).stdout)
     sp = pf_cwd["skills_plan"]
     assert sp["mode"] == "MULTI_SKILL_WAVE_DAG" and "react" in sp["sensed_stack"] and len(sp["dag"]) >= 2; c += 1
     return c
