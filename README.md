@@ -1,129 +1,119 @@
 # APEX INFINITY
 
-**APEX INFINITY** (Architecture **V18, Stage 26**) is a self-contained, manually invoked cognitive intelligence, strategic decision, and proof-carrying assurance architecture implemented in pure Python standard library (`96` canonical contracts, `SCHEMA_VERSION = "7.0"`).
+**A standalone, proof-carrying cognitive intelligence and strategic orchestration skill for coding agents.**
 
-> **Licensing Notice**: No open-source license has been assigned yet by the repository owner. See [LICENSE](./LICENSE) and [LICENSING_DECISION.md](./LICENSING_DECISION.md) (**`PUBLIC_READY_PENDING_LICENSE`**).
-
----
-
-## 1. Product Identity & Relationship to ACISO and ASOS
-
-- **APEX INFINITY** is the standalone product (`SKILL.md` skill name: `apex-infinity`).
-- **ACISO** (*Autonomous Cognitive Intelligence & Strategic Orchestration*) is an internal architectural layer **inside** APEX INFINITY (integrated in Stage 24): four-tier context budgeting (`TIER_0..TIER_3`), 10-bucket token accounting with reserved verification capacity, compact protocol envelopes, validated caching (`HIT`/`STALE`/`INVALIDATED`/`UNAUTHORIZED`), and 10-question metacognitive evaluation (`aciso-metacog`). ACISO is neither a separate product nor an external dependency.
-- **ASOS** (user-specific global tooling/hook environments where installed) is completely external to APEX INFINITY. APEX has **zero dependency on ASOS** (`depends_on_asos=false`), installs no global hooks or daemons, and operates solely inside explicit `/apex-infinity` or CLI invocations.
+> **Release Status:** `UNIFIED_RELEASE_READY_PENDING_LICENSE` — Architecture **V18 (Stage 26)**, Schema **`7.0`** (`96` canonical contracts), **`1221/1221`** verified checks (`FAIL=0`). Licensing terms are pending explicit owner selection in [LICENSE](LICENSE) and [LICENSING_DECISION.md](LICENSING_DECISION.md).
 
 ---
 
-## 2. Problems APEX INFINITY Addresses
-
-1. **Unverified AI Execution**: Enforces deterministic pre-execution contract validation, graph cycle/authority checks (`assurance-graph`, `dag`), `R0..R3` risk gating, and fail-closed distinction between bounded deterministic checks and language-model reasoning.
-2. **Token & Context Bloat**: Uses single-shot `apex-cetie.py preflight` / `settle`, 4-tier context packing (`context-pack`), compressed tool logs (`compress-output`), and adaptive depth profiles (`NANO` through `MISSION_CRITICAL`) so trivial tasks take a lightweight path while high-risk tasks preserve independent verification.
-3. **Ephemeral, Unvalidated Learning**: Captures compact, privacy-filtered experience records (`invocation_experiences`) separately from universal lessons (`learnings`), enforces multi-observation admission, ranks retrieval using BM25 + applicability context + health scores, detects negative transfer (`NEGATIVE_TRANSFER_ROLLED_BACK`), and applies empirical-Bayes shrinkage (`n / (n + 4)`) to method prediction residuals.
+![APEX INFINITY Six-Plane Architecture](docs/assets/architecture.svg)
 
 ---
 
-## 3. Architecture & Major Capabilities
+## Why APEX INFINITY?
 
-APEX INFINITY uses a modular monolith built around one authoritative deterministic control plane:
+Coding agents are strong at local code edits, yet often struggle on unfamiliar, multi-step engineering problems: jumping into edits without formalizing constraints, overflowing context windows, repeating past mistakes, or overclaiming unverified results.
 
-| Module | Ownership | Highlights |
-| :--- | :--- | :--- |
-| [`scripts/apex_common.py`](./scripts/apex_common.py) | Shared zero-dependency core | Strict non-finite JSON guard (`NaN`/`Inf` rejected), privacy/secret regexes, SQLite WAL `0700`/`0600` connectors, compact handoff envelopes, validated cache checking, cached sibling imports |
-| [`scripts/apex-kernel.py`](./scripts/apex-kernel.py) | Deterministic control & policy plane | `96` contracts (`schema-check`), `16`-state `cog-fsm`, `formal-spec`, `program-manifest`, `assurance-graph`, `delegation-assure`, `invariant-monitor`, `assurance-case`, 4-tier `context-pack`, 18-mode `reason`, Minimax Regret & Pareto `strategy`, lazy `scripts/v11/`..`scripts/v17/` dispatch |
-| [`scripts/apex-cetie.py`](./scripts/apex-cetie.py) & [`scripts/efficiency/`](./scripts/efficiency/) | Resource, token & metacog intelligence | Adaptive profiles (`NANO`..`MISSION_CRITICAL`), `preflight --context`, `settle --record-experience`, 9-bucket & 10-bucket (`--aciso`) token budgets, `aciso-metacog` (10 questions, 7 epistemic stages, utility-vs-cost & kernel immutability gates), `cache-check`, log `compress-output` |
-| [`scripts/apex-learn.py`](./scripts/apex-learn.py) | Persistent cross-invocation learning | Privacy-filtered `invocation_experiences` + `after-action` `learnings` (FTS5 BM25 + applicability/health re-ranking), `transfer-eval`, negative-transfer retirement, `playbook`, `learning-assure` |
-| [`scripts/apex-ml.py`](./scripts/apex-ml.py) | Empirical ML & policy governance | Method outcome tracking, UCB1/regret `policy-select`, `predict-method` (`prediction_residual = predicted_score - actual_score`, `n / (n + 4)` shrinkage, drift flagging), fail-closed policy promotion |
-| [`scripts/apex-eval.py`](./scripts/apex-eval.py) | Evaluation & failure diagnostics | `13`-category benchmark runner (`schemas/benchmarks.v8.json`), matched comparators (`bench v16-vs-v17`, `bench v17-vs-v18`), `outcome-eval`, RCA `failure` clustering, `fault-propagate` |
-| [`scripts/apex-journal.py`](./scripts/apex-journal.py) | Hash-chained state & world/belief store | Append-only event ledger, temporal state tracking, belief updates, knowledge records/graphs, bounded resource leases, forecasts |
+**APEX INFINITY** wraps an explicit, manually invoked cognitive control plane (`/apex-infinity`) around coding-agent execution using pure Python standard library + SQLite FTS5:
 
-For deep module maps see [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) and [`docs/ACISO.md`](./docs/ACISO.md).
+- **Deterministic Control & Assurance**: Enforces `96` canonical schema contracts (`SCHEMA_VERSION = "7.0"`), finite-state invocation lifecycles (`cog-fsm`, `auth-fsm`), formal specifications, and proof-carrying program manifests.
+- **ACISO Strategic Orchestration**: Integrates **Autonomous Cognitive Intelligence & Strategic Orchestration** (`ACISO`) natively for risk-aware planning, Pareto/Minimax Regret strategy evaluation, and 10-bucket token budgeting.
+- **Privacy-Filtered Persistent Learning**: Separates raw `invocation_experiences` from vetted generalized `learnings`, retrieves prior lessons via BM25 + applicability + health re-ranking, and blocks credentials, paths, or raw transcripts from durable storage.
+- **Empirical-Bayes Calibration & Anti-Bloat Metacognition**: Tracks signed prediction residuals (`predicted_score - actual_score`), applies conservative `n / (n + 4)` shrinkage, and rejects contradictory or low-utility self-modification proposals.
+- **Zero External Dependencies**: Runs on Python `3.10+` standard library and POSIX `bash` with zero background daemons, zero global hooks, and full independence from external orchestration suites.
 
 ---
 
-## 4. Evolution History (`V17` -> `V18 Stage 26`)
+## Quickstart
 
-| Milestone | Scope | Verified Baseline |
-| :--- | :--- | :--- |
-| **V17 (Stage 22)** | Formal specs, program manifests, decision/assurance graphs, delegation assurance, runtime invariant monitors (`scripts/v17/`) | `96` canonical contracts, `SCHEMA_VERSION = "7.0"` |
-| **Stage 23 Revision** | Unified `apex_common.py`, V17 P0 fixes, `37` SQLite indexes, read-only `0`-DB-create invariants, lazy `v11..v17` imports | `286` suites, `1166/1166` checks |
-| **Stage 24 ACISO** | Compact protocol envelopes, validated caching, 4-tier `context-pack`, adaptive `reason`, 10-bucket `--aciso` budget, 10-question `aciso-metacog` | `287` suites, `1183/1183` checks |
-| **V18 Stage 25** | `invocation_experiences` table, cross-context `transfer-eval`, OR-token FTS5 retrieval fix, `V18_ERROR_TAXONOMY`, `bench v17-vs-v18` | `289` suites, `1202/1202` checks |
-| **V18 Stage 26** | Operational `settle --record-experience -> preflight --context -> settle --applied-improved` loop, `_validate_exp_id` & `duplicate_exp_id` hardening, precision BM25+applicability re-ranking, empirical-Bayes `n/(n+4)` shrinkage calibration, contradiction/utility-cost metacog gates | `290` Evaluation Lab suites (`1026/1026`) + `195/195` preserved = **`1221/1221`** checks |
-
----
-
-## 5. Requirements & Compatibility
-
-- **Runtime**: Python `3.10+` with SQLite FTS5 enabled (verified on Python `3.14.10`).
-- **Shell / OS**: POSIX / Linux environment with `bash`.
-- **Dependencies**: Pure Python standard library (`0` mandatory third-party packages). Optional `tiktoken` support is guarded by `try ... except ImportError` in [`scripts/efficiency/optimizers.py`](./scripts/efficiency/optimizers.py).
-- **LLM Relationship**: Host LLM execution provides natural-language understanding and generation; APEX scripts provide deterministic validation, orchestration contracts, resource accounting, and SQLite state persistence. Persistent learning **does not fine-tune LLM weights**.
-
----
-
-## 6. Installation & Verification
-
-Copy the skill into your Gemini CLI skills directory (for example `~/.gemini/config/skills/apex-infinity/`) or run directly from a local clone:
+### 1. Install Globally for Coding Agents
 
 ```bash
-# 1. Verify syntax, self-containment, contracts (96), and SKILL.md <= 2500 bytes
-python3 -m compileall -q scripts
-bash scripts/skill-health.sh
-
-# 2. Run the full Evaluation Lab (290 lab suites + 195 preserved checks in isolated /tmp fixtures)
-bash tests/eval-lab.sh
+npx skills add Samudra-Bose/Apex --skill apex-infinity -g
 ```
 
-See [`docs/INSTALLATION.md`](./docs/INSTALLATION.md) for portable skill installation, default state paths (`XDG_STATE_HOME`/skill `state/`), and clean-install verification.
-
----
-
-## 7. Quick Usage Examples
-
-Invoke manually inside Gemini CLI with `/apex-infinity`, or run the deterministic CLIs directly in isolated temporary fixtures:
+Or install from a local clone with backup & verification:
 
 ```bash
-# Single-shot preflight: profile + pipeline + FTS5 retrieval
-python3 scripts/apex-cetie.py -c preflight --complexity moderate --risk R1 --query "sqlite WAL" --context "persistence"
-
-# Coordinate 4-tier context packing within TIER_1
-python3 scripts/apex-kernel.py context-pack --max-context-tier TIER_1 --items '[{"id":"a","context_tier":"TIER_0","content":"goal"},{"id":"b","context_tier":"TIER_3","content":"raw dump"}]'
-
-# Evaluate ACISO 10-bucket token budget
-python3 scripts/apex-cetie.py budget --profile STANDARD --aciso --spent '{"static_skill_instructions":100,"task_context":500}'
-
-# Record privacy-filtered experience & outcome without inventing universal lessons
-python3 scripts/apex-cetie.py -c settle --profile STANDARD --risk R1 --est-tokens 400 --verified-passed --no-lesson --record-experience --category procedural --source-domain local_cli
-
-# Matched deterministic V17 vs V18 benchmark comparison
-python3 scripts/apex-eval.py bench v17-vs-v18
+git clone https://github.com/Samudra-Bose/Apex.git
+cd Apex
+bash scripts/install-apex.sh --scope global
+bash scripts/verify-install.sh
 ```
 
-See [`docs/USAGE.md`](./docs/USAGE.md) for full CLI workflows and subcommand references.
+### 2. Run the Full Verification Suite
+
+```bash
+bash tests/run-all.sh
+```
+
+### 3. Invoke in Your Coding Agent
+
+Invoke `/apex-infinity` manually inside Gemini CLI, Claude Code, Codex CLI, Cursor, Windsurf, or Antigravity when tackling complex debugging, architecture, or multi-file engineering tasks. See [AGENTS.md](AGENTS.md) and [docs/USAGE.md](docs/USAGE.md) for the `preflight -> specify -> reason -> strategize -> verify -> settle` lifecycle.
 
 ---
 
-## 8. Persistent Learning, Security & Privacy
+## Supported Coding Agents
 
-- Raw conversation transcripts (`transcript`, `raw_messages`, `raw_conversation`, `chain_of_thought`), credentials, private keys, OS file paths, UUIDs, and caller-supplied `--project-terms` are rejected fail-closed **before** any DB creation or write.
-- A single observation creates only an `admitted_provisional_candidate` (never a universal rule); cross-context `transfer-eval` requires `target_domain != source_domain` and `sample_size >= 3` before validating transfer, and automatically rolls back/retires negative transfer (`delta < -0.05`).
-- Read-only queries never create missing database files; database directories use `0700` permissions and DB/`-wal`/`-shm` files use `0600`.
-- See [`docs/LEARNING.md`](./docs/LEARNING.md), [`docs/SECURITY_MODEL.md`](./docs/SECURITY_MODEL.md), and [`SECURITY.md`](./SECURITY.md).
+APEX INFINITY ships in standard Agent Skills layout (`skills/apex-infinity/SKILL.md`, `2374` bytes) and works with:
 
----
-
-## 9. Limitations & Maturity Status
-
-- **Synthetic vs. Real-World Evidence**: Automated suites (`1221/1221`) and `bench v17-vs-v18` (`4/4` vs `0`) verify deterministic contracts, regressions, IR precision/recall, shrinkage calibration, and separate-process persistence in isolated fixtures. They do **not** claim unrestricted AGI, LLM accuracy gains without host model evaluation, or large-scale multi-user production telemetry.
-- **Calibration Scope**: `apex-ml.py` applies empirical-Bayes mean residual shrinkage (`mean_signed_bias_only_not_full_probabilistic`), not full Bayesian posterior density estimation.
-- **Manual Boundary**: Preflight/settle automation is instruction-mediated via [`SKILL.md`](./SKILL.md) rather than enforced by global background hooks.
-- **Deferred Items**: External SMT/theorem provers, non-shadow online RL, and remote signing remain deferred (`references/APEX_IMPLEMENTATION_ROADMAP.md`).
+- **Gemini CLI** (`/apex-infinity` manual invocation)
+- **Claude Code** / **Codex CLI** / **Antigravity**
+- **Cursor** / **Windsurf** (via `npx skills add` or `scripts/install-apex.sh --scope project`)
 
 ---
 
-## 10. Contributing, License & Documentation Index
+## Architecture & Core Modules
 
-- **Contributing**: See [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
-- **License**: **Pending owner approval** — see [`LICENSE`](./LICENSE) and [`LICENSING_DECISION.md`](./LICENSING_DECISION.md).
-- **Docs**: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | [`docs/INSTALLATION.md`](./docs/INSTALLATION.md) | [`docs/USAGE.md`](./docs/USAGE.md) | [`docs/ACISO.md`](./docs/ACISO.md) | [`docs/LEARNING.md`](./docs/LEARNING.md) | [`docs/EVALUATION.md`](./docs/EVALUATION.md) | [`docs/SECURITY_MODEL.md`](./docs/SECURITY_MODEL.md) | [`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md) | [`docs/RELEASE_HISTORY.md`](./docs/RELEASE_HISTORY.md).
-# Apex
+All runtime modules live under [`skills/apex-infinity/`](skills/apex-infinity/):
+
+| Subsystem | Location | Responsibility |
+|---|---|---|
+| **Skill Entrypoint** | [`skills/apex-infinity/SKILL.md`](skills/apex-infinity/SKILL.md) | Concise (`2374B`) manual invocation instructions & invariants |
+| **Shared Primitives** | [`skills/apex-infinity/scripts/apex_common.py`](skills/apex-infinity/scripts/apex_common.py) | Strict JSON validation (`NaN`/`Infinity` rejection), DB permissions (`0700`/`0600`), token estimation |
+| **Executive Kernel** | [`skills/apex-infinity/scripts/apex-kernel.py`](skills/apex-infinity/scripts/apex-kernel.py) | `96` contracts (`SCHEMA_VERSION = "7.0"`), FSMs, formal specs, 4-tier context packing, lazy `v11..v17` dispatch |
+| **CETIE & ACISO** | [`skills/apex-infinity/scripts/apex-cetie.py`](skills/apex-infinity/scripts/apex-cetie.py) & [`efficiency/`](skills/apex-infinity/scripts/efficiency/) | `NANO..MISSION_CRITICAL` profiles, 9/10-bucket budgets, `preflight`/`settle`, `aciso-metacog` |
+| **Experience & Learning** | [`skills/apex-infinity/scripts/apex-learn.py`](skills/apex-infinity/scripts/apex-learn.py) | `invocation_experiences`, privacy-filtered `learnings`, FTS5 BM25+applicability retrieval, `transfer-eval` |
+| **ML & Calibration** | [`skills/apex-infinity/scripts/apex-ml.py`](skills/apex-infinity/scripts/apex-ml.py) | Method stats, UCB1/regret selection, `n/(n+4)` shrinkage calibration, fail-closed policy governance |
+| **Journal & World Model** | [`skills/apex-infinity/scripts/apex-journal.py`](skills/apex-infinity/scripts/apex-journal.py) | Hash-chained event ledger, temporal world state, beliefs, leases |
+| **Evaluation Lab** | [`skills/apex-infinity/scripts/apex-eval.py`](skills/apex-infinity/scripts/apex-eval.py) & [`tests/eval-lab.sh`](skills/apex-infinity/tests/eval-lab.sh) | `290` test suites (`1221/1221` checks), `bench v17-vs-v18`, FMEA/RCA |
+
+---
+
+## ACISO vs. ASOS (Identity Boundary)
+
+- **APEX INFINITY**: The standalone, self-contained cognitive intelligence skill in this repository.
+- **ACISO** (*Autonomous Cognitive Intelligence & Strategic Orchestration*): An integrated architectural capability *inside* APEX INFINITY (strategic budgets, 4-tier context packing, metacognitive gating).
+- **ASOS**: An external personal tooling/orchestration setup unrelated to this distribution. APEX INFINITY has **zero** dependency on ASOS (`depends_on_asos=false`) and modifies no global hooks, configs, or external skills.
+
+---
+
+## Evaluation Evidence & Known Limitations
+
+- **Evaluation Lab (`bash tests/run-all.sh`)**: `290` suites, `1026/1026` new lab assertions + `195/195` preserved checks = **`1221/1221` PASS (`FAIL=0`)**.
+- **Matched Benchmark (`apex-eval.py bench v17-vs-v18`)**: Evaluates 4 deterministic axes (`cross_invocation_memory_and_transfer`, `recalibrated_method_selection`, `delegation_economics`, `metacog_antibloat_and_bias`) in isolated `/tmp` fixtures.
+- **Methodological Honesty**: `bench v17-vs-v18` explicitly reports `synthetic_matched_comparison=true` and `real_world_task_evidence=false`. Deterministic checks verify contracts, invariants, ranking, calibration math, and adversarial containment; they do **not** claim AGI or underlying LLM weight training.
+
+---
+
+## Roadmap
+
+1. **Owner License Finalization**: Confirm and publish final open-source license terms in [LICENSE](LICENSE).
+2. **Real-World Task Telemetry**: Collect opt-in, privacy-filtered production benchmark baselines alongside existing synthetic suites.
+3. **Extended Agent Presets**: Add turnkey project-level templates for additional agent runtimes while keeping `SKILL.md <= 2500` bytes.
+
+---
+
+## Documentation & Community
+
+- [AGENTS.md](AGENTS.md) — Coding-agent onboarding and architectural invariants
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Six-plane architecture and module map
+- [docs/INSTALLATION.md](docs/INSTALLATION.md) — `npx skills add`, `install-apex.sh`, and runtime state paths
+- [docs/USAGE.md](docs/USAGE.md) — Manual `/apex-infinity` workflow and command examples
+- [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) — Complete CLI and script reference
+- [docs/ACISO.md](docs/ACISO.md) — ACISO strategic orchestration & ASOS independence
+- [docs/LEARNING.md](docs/LEARNING.md) — Experience learning, FTS5 retrieval & calibration
+- [docs/EVALUATION.md](docs/EVALUATION.md) — Evaluation Lab & benchmark methodology
+- [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) — Threat model, privacy gates & SQLite hardening
+- [docs/COMMUNITY_AND_RELEASE.md](docs/COMMUNITY_AND_RELEASE.md) — Release checklist, rollback & community onboarding
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)

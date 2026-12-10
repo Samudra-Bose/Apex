@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a reproducible bug, regression, or security invariant issue in APEX INFINITY
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproducible Steps (Isolated Fixture)
+      description: Exact CLI commands using /tmp fixtures (never paste secrets, credentials, or private DB files).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g., Ubuntu 24.04, Python 3.12, commit SHA"
+    validations:
+      required: true

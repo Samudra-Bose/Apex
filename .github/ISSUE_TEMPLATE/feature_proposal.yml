@@ -1,0 +1,26 @@
+name: Feature or Architecture Proposal
+description: Propose an evidence-backed improvement to APEX INFINITY
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Concrete Deficiency or Use Case
+      description: Explain what is missing or inefficient and why existing V18 modules cannot cover it as-is.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Minimal Design & Single Owner
+      description: Identify which existing module owns this change and how invariants/contracts remain preserved.
+    validations:
+      required: true
+  - type: textarea
+    id: eval
+    attributes:
+      label: Evaluation Plan
+      description: How will improvement be measured without synthetic inflation or weakening assertions?
+    validations:
+      required: true
