@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="showcase/styles.css" />
 </head>
 <body>
+  <div class="aurora-field" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+  </div>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -148,32 +152,32 @@
 
         <div class="arch-layout">
           <div class="plane-grid" role="tablist" aria-label="Architecture planes">
-            <button class="plane-btn" type="button" role="tab" aria-selected="true" data-plane="control">
+            <button class="plane-btn spotlight-card" type="button" role="tab" aria-selected="true" data-plane="control">
               <span class="plane-tag">PLANE 01</span>
               <span class="plane-title">Control &amp; Assurance</span>
               <span class="plane-sub">cog-fsm, auth-fsm (R0–R3), 96 contracts</span>
             </button>
-            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="world">
+            <button class="plane-btn spotlight-card" type="button" role="tab" aria-selected="false" data-plane="world">
               <span class="plane-tag">PLANE 02</span>
               <span class="plane-title">World &amp; Evidence</span>
               <span class="plane-sub">Hash-chained journal, temporal state, beliefs</span>
             </button>
-            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="strategic">
+            <button class="plane-btn spotlight-card" type="button" role="tab" aria-selected="false" data-plane="strategic">
               <span class="plane-tag">PLANE 03</span>
               <span class="plane-title">Strategic &amp; Counterfactual</span>
               <span class="plane-sub">Pareto frontier, Minimax Regret, VoI</span>
             </button>
-            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="agentic">
+            <button class="plane-btn spotlight-card" type="button" role="tab" aria-selected="false" data-plane="agentic">
               <span class="plane-tag">PLANE 04</span>
               <span class="plane-title">Adaptive Agentic Orchestration</span>
               <span class="plane-sub">Single-path bias, roles.json, SQLite leases</span>
             </button>
-            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="learning">
+            <button class="plane-btn spotlight-card" type="button" role="tab" aria-selected="false" data-plane="learning">
               <span class="plane-tag">PLANE 05</span>
               <span class="plane-title">Persistent Learning &amp; Calibration</span>
               <span class="plane-sub">FTS5 BM25 retrieval, n/(n+4) shrinkage</span>
             </button>
-            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="aciso">
+            <button class="plane-btn spotlight-card" type="button" role="tab" aria-selected="false" data-plane="aciso">
               <span class="plane-tag">PLANE 06</span>
               <span class="plane-title">ACISO &amp; Resource Economics</span>
               <span class="plane-sub">7 profiles, 10-bucket budgets, 4-tier packing</span>
@@ -210,7 +214,28 @@
 
         <div class="lifecycle-bar">
           <span class="notice-badge">Illustrative Architectural Demonstration (Not a Live Runtime Trace)</span>
-          <button id="lifecycle-toggle" class="btn btn-secondary" type="button" aria-pressed="true">Pause demonstration</button>
+          <div class="lifecycle-controls">
+            <button id="lifecycle-prev" class="btn btn-secondary" type="button">Prev</button>
+            <button id="lifecycle-next" class="btn btn-secondary" type="button">Next</button>
+            <button id="lifecycle-toggle" class="btn btn-secondary" type="button" aria-pressed="true">Pause demonstration</button>
+          </div>
+        </div>
+
+        <div class="sim-panel" aria-label="Interactive scenario trace simulator">
+          <div class="sim-top">
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #e2e8f0; font-weight: 700;">SIMULATED TRACE PRESET</span>
+            <div class="sim-presets" role="group" aria-label="Scenario presets">
+              <button class="sim-btn" type="button" data-sim-preset="simple" aria-pressed="false">Simple Check (NANO)</button>
+              <button class="sim-btn" type="button" data-sim-preset="feature" aria-pressed="true">Feature Build (BALANCED)</button>
+              <button class="sim-btn" type="button" data-sim-preset="critical" aria-pressed="false">Critical Migration (R2)</button>
+            </div>
+          </div>
+          <div class="sim-telemetry">
+            <div class="sim-kv"><span>Profile &amp; Risk Gate</span><strong id="sim-profile">BALANCED · R1</strong></div>
+            <div class="sim-kv"><span>Token Budget</span><strong id="sim-budget">10-bucket ACISO · 4-tier cap</strong></div>
+            <div class="sim-kv"><span>Selection &amp; Recall</span><strong id="sim-math">UCB1 + FTS5 BM25+Health Top-3</strong></div>
+            <div class="sim-kv"><span>Assurance Boundary</span><strong id="sim-gate">cog-fsm + Skill Health Verified</strong></div>
+          </div>
         </div>
 
         <figure style="margin: 0 0 1.35rem;">
@@ -284,7 +309,7 @@
         </figure>
 
         <div class="visual-charts-grid">
-          <div class="visual-chart-card">
+          <div class="visual-chart-card spotlight-card">
             <h3>Empirical-Bayes Shrinkage Curve: n / (n + 4)</h3>
             <p>Dampens small-sample confidence bias before trusting residual updates.</p>
             <svg viewBox="0 0 420 155" width="100%" role="img" aria-label="Empirical-Bayes shrinkage curve showing weight from n=1 to n=20">
@@ -315,7 +340,7 @@
             </svg>
           </div>
 
-          <div class="visual-chart-card">
+          <div class="visual-chart-card spotlight-card">
             <h3>ACISO Context &amp; Token Budget Allocation</h3>
             <p>Bounded allocation prevents uncontrolled prompt inflation across tiers.</p>
             <svg viewBox="0 0 420 155" width="100%" role="img" aria-label="Horizontal bars showing ACISO budget distribution across control, context, tools, and verification">
@@ -350,44 +375,74 @@
         </div>
 
         <div class="cap-grid">
-          <article class="cap-card" data-cap-group="math">
-            <h3>Cognitive Intelligence</h3>
+          <article class="cap-card spotlight-card" data-cap-group="math">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <h3>Cognitive Intelligence</h3>
+            </div>
             <p>Finite-state cognitive transitions (<code>cog-fsm</code>), explicit assumption tracking, and 4-tier context packing in <code>apex-kernel.py</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="strategy">
-            <h3>Agentic Coordination</h3>
+          <article class="cap-card spotlight-card" data-cap-group="strategy">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 8.6l6.8 6.8"/><circle cx="18" cy="6" r="3"/><path d="M15.4 8.6l-6.8 6.8"/></svg></span>
+              <h3>Agentic Coordination</h3>
+            </div>
             <p>Default single-path bias, <code>evaluate_agent_cost</code> gates, skill-local role manifests (<code>agents/roles.json</code>), and bounded SQLite leases.</p>
           </article>
-          <article class="cap-card" data-cap-group="math">
-            <h3>Mathematical Optimization</h3>
+          <article class="cap-card spotlight-card" data-cap-group="math">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
+              <h3>Mathematical Optimization</h3>
+            </div>
             <p>Pareto dominance filtering, Minimax Regret scoring, and Value of Information (VoI) analysis across competing execution paths.</p>
           </article>
-          <article class="cap-card" data-cap-group="math">
-            <h3>Machine Learning</h3>
+          <article class="cap-card spotlight-card" data-cap-group="math">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="4" width="4" height="16"/></svg></span>
+              <h3>Machine Learning</h3>
+            </div>
             <p>UCB1 and regret-minimizing method selection, plus empirical-Bayes <code>n / (n + 4)</code> shrinkage calibration in <code>apex-ml.py</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="math">
-            <h3>Scientific Discovery</h3>
+          <article class="cap-card spotlight-card" data-cap-group="math">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v4l4 8a4 4 0 0 1-3.6 5.8H8.6A4 4 0 0 1 5 15l4-8V3z"/></svg></span>
+              <h3>Scientific Discovery</h3>
+            </div>
             <p>Epistemic gap detection, hypothesis comparison, and claim contradiction tracking in <code>scripts/v15/</code> and <code>apex-journal.py</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="math">
-            <h3>Causal &amp; Counterfactual Reasoning</h3>
+          <article class="cap-card spotlight-card" data-cap-group="math">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></span>
+              <h3>Causal &amp; Counterfactual Reasoning</h3>
+            </div>
             <p>Counterfactual prediction error tracking and temporal state modeling in <code>scripts/v14/causal_dynamics.py</code> and <code>temporal_world.py</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="strategy">
-            <h3>Strategic Planning</h3>
+          <article class="cap-card spotlight-card" data-cap-group="strategy">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></span>
+              <h3>Strategic Planning</h3>
+            </div>
             <p>ACISO 10-bucket token budgets, 7 complexity profiles (<code>NANO</code>..<code>MISSION_CRITICAL</code>), and stopping controllers in <code>apex-cetie.py</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="assurance">
-            <h3>Formal Verification</h3>
+          <article class="cap-card spotlight-card" data-cap-group="assurance">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <h3>Formal Verification</h3>
+            </div>
             <p>Formal task specs, program manifests, runtime invariant monitoring, and assurance graphs in <code>scripts/v17/</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="assurance">
-            <h3>Memory &amp; Continual Learning</h3>
+          <article class="cap-card spotlight-card" data-cap-group="assurance">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg></span>
+              <h3>Memory &amp; Continual Learning</h3>
+            </div>
             <p>Separate <code>invocation_experiences</code> and generalized <code>learnings</code> with FTS5 BM25 + applicability + health ranking in <code>apex-learn.py</code>.</p>
           </article>
-          <article class="cap-card" data-cap-group="assurance">
-            <h3>Governance &amp; Assurance</h3>
+          <article class="cap-card spotlight-card" data-cap-group="assurance">
+            <div class="cap-head">
+              <span class="cap-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <h3>Governance &amp; Assurance</h3>
+            </div>
             <p><code>auth-fsm</code> (<code>R0</code>–<code>R3</code>), <code>0700</code>/<code>0600</code> SQLite WAL, read-only zero-DB-create, and secret/path filtering via <code>security-scan.py</code>.</p>
           </article>
         </div>
@@ -400,7 +455,7 @@
         <div class="section-header">
           <p class="section-kicker">EVOLUTION TIMELINE</p>
           <h2>Verified release progression and candidate research boundary.</h2>
-          <p>Publicly released capabilities (V1–V18 Stage 26) are strictly separated from isolated candidate research architectures (V20–V32).</p>
+          <p>Publicly released capabilities (V1–V18) are strictly separated from isolated candidate research architectures (V20–V33).</p>
         </div>
 
         <div class="filter-row" role="group" aria-label="Filter evolution milestones">
@@ -411,16 +466,25 @@
 
         <div class="timeline-list">
           <article class="timeline-item" data-status="released">
-            <div class="timeline-ver">V3–V16 · Stages 0–21</div>
+            <div class="timeline-ver">V1–V10</div>
             <div>
-              <strong>Foundational Kernel, CETIE &amp; Decision Engines</strong>
-              <p style="margin: 0.25rem 0 0;">Deterministic kernel, epistemic beliefs, CETIE resource profiles, empirical ML routing, and causal/decision modules (250 suites, 1,066/1,066 checks).</p>
+              <strong>Foundational Kernel, CETIE &amp; Empirical Routing</strong>
+              <p style="margin: 0.25rem 0 0;">Deterministic kernel, epistemic beliefs, CETIE resource profiles, and empirical ML routing baseline.</p>
             </div>
             <span class="badge-released">RELEASED</span>
           </article>
 
           <article class="timeline-item" data-status="released">
-            <div class="timeline-ver">V17 · Stage 22</div>
+            <div class="timeline-ver">V11–V16</div>
+            <div>
+              <strong>Adaptive Autonomy, Causal Dynamics &amp; Decision Math</strong>
+              <p style="margin: 0.25rem 0 0;">Temporal world state, causal dynamics, epistemic gap discovery, Pareto frontier, and Minimax Regret (250 suites, 1,066/1,066 checks).</p>
+            </div>
+            <span class="badge-released">RELEASED</span>
+          </article>
+
+          <article class="timeline-item" data-status="released">
+            <div class="timeline-ver">V17</div>
             <div>
               <strong>Proof-Carrying Assurance &amp; Contracts</strong>
               <p style="margin: 0.25rem 0 0;">Assurance graphs, formal program manifests, runtime invariant monitoring, and 96 canonical contracts (Schema v7.0).</p>
@@ -429,28 +493,19 @@
           </article>
 
           <article class="timeline-item" data-status="released">
-            <div class="timeline-ver">Stage 23–24</div>
+            <div class="timeline-ver">V18</div>
             <div>
-              <strong>Engineering Revision &amp; ACISO Integration</strong>
-              <p style="margin: 0.25rem 0 0;"><code>apex_common.py</code> consolidation, 0700/0600 SQLite WAL with 37 indexes, lazy <code>v11..v17</code> loading, 10-bucket ACISO budgets, and <code>aciso-metacog</code> (1,183/1,183 checks).</p>
-            </div>
-            <span class="badge-released">RELEASED</span>
-          </article>
-
-          <article class="timeline-item" data-status="released">
-            <div class="timeline-ver">V18 · Stages 25–26</div>
-            <div>
-              <strong>Operational Cross-Invocation Learning</strong>
-              <p style="margin: 0.25rem 0 0;"><code>invocation_experiences</code>, privacy-filtered FTS5 BM25+applicability+health retrieval, <code>n/(n+4)</code> shrinkage calibration, and 290 Lab suites + 195 checks (1,221/1,221 passing).</p>
+              <strong>ACISO Integration &amp; Cross-Invocation Learning</strong>
+              <p style="margin: 0.25rem 0 0;">10-bucket ACISO budgets, <code>invocation_experiences</code>, privacy-filtered FTS5 BM25+applicability+health retrieval, <code>n/(n+4)</code> calibration, and 290 Lab suites + 195 checks (1,221/1,221 passing).</p>
             </div>
             <span class="badge-released">CURRENT RELEASE</span>
           </article>
 
           <article class="timeline-item" data-status="candidate">
-            <div class="timeline-ver">V20–V32 · Omega</div>
+            <div class="timeline-ver">V20–V33 · Omega</div>
             <div>
               <strong>Candidate Research Architecture (Isolated Workspace)</strong>
-              <p style="margin: 0.25rem 0 0;">Experimental bitemporal memory, belief-space control, causal counterfactuals, and mathematical optimization engines developed in an isolated candidate workspace. Not part of the public V18 Stage 26 release.</p>
+              <p style="margin: 0.25rem 0 0;">Experimental bitemporal memory, belief-space control, causal counterfactuals, and mathematical optimization engines developed in an isolated candidate workspace. Not part of the public V18 release.</p>
             </div>
             <span class="badge-candidate">CANDIDATE ONLY</span>
           </article>
@@ -475,29 +530,29 @@ bash tests/run-all.sh</code></pre>
         </div>
 
         <div class="docs-grid">
-          <a class="doc-card" href="README.md">
+          <a class="doc-card spotlight-card" href="README.md">
             <strong>Documentation Hub</strong>
             <span>Complete index of guides, references, and reading paths.</span>
           </a>
-          <a class="doc-card" href="ARCHITECTURE.md">
+          <a class="doc-card spotlight-card" href="ARCHITECTURE.md">
             <strong>Architecture Guide</strong>
             <span>Six cooperating planes, lazy dispatch, and single control plane.</span>
           </a>
-          <a class="doc-card" href="ACISO.md">
+          <a class="doc-card spotlight-card" href="ACISO.md">
             <strong>ACISO Subsystem</strong>
             <span>Token economics, 10-bucket budgets, and metacognition.</span>
           </a>
-          <a class="doc-card" href="SECURITY_MODEL.md">
+          <a class="doc-card spotlight-card" href="SECURITY_MODEL.md">
             <strong>Security Model</strong>
             <span>R0–R3 authorization, DB permissions, and threat boundaries.</span>
           </a>
-          <a class="doc-card" href="EVALUATION.md">
+          <a class="doc-card spotlight-card" href="EVALUATION.md">
             <strong>Evaluation Lab</strong>
             <span>290 benchmark suites and 1,221 verification checks.</span>
           </a>
-          <a class="doc-card" href="../LICENSING_DECISION.md">
+          <a class="doc-card spotlight-card" href="../LICENSING_DECISION.md">
             <strong>Licensing &amp; Provenance</strong>
-            <span>MIT audit record and pending owner sign-off details.</span>
+            <span>MIT audit record and owner sign-off details.</span>
           </a>
         </div>
       </div>
