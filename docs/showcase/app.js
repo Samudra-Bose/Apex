@@ -208,6 +208,21 @@
     });
   });
 
+  const prevBtn = document.getElementById("lifecycle-prev");
+  const nextBtn = document.getElementById("lifecycle-next");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      stopAutoPlay();
+      setStage((activeStage - 1 + LIFECYCLE_STAGES.length) % LIFECYCLE_STAGES.length);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      stopAutoPlay();
+      setStage(activeStage + 1);
+    });
+  }
+
   if (playBtn) {
     if (prefersReduced) {
       playBtn.textContent = "Manual step mode (reduced motion)";
@@ -282,6 +297,67 @@
       } catch (_e) {
         copyBtn.textContent = "Copy";
       }
+    });
+  }
+
+  // Scenario Simulator Presets (Illustrative Demonstration)
+  const SCENARIOS = {
+    simple: {
+      profile: "NANO · R0",
+      budget: "2,400 tokens (minimal)",
+      math: "Single-path fast skip · 0 subagents",
+      gate: "Read-only Zero-DB-Create",
+      phase: 3
+    },
+    feature: {
+      profile: "BALANCED · R1",
+      budget: "10-bucket ACISO · 4-tier cap",
+      math: "UCB1 + FTS5 BM25+Health Top-3",
+      gate: "cog-fsm + Skill Health Verified",
+      phase: 5
+    },
+    critical: {
+      profile: "MISSION_CRITICAL · R2",
+      budget: "Full Spec + Bounded Lease",
+      math: "Pareto + Minimax Regret + n/(n+4)",
+      gate: "auth-fsm R2 + Assurance Graph",
+      phase: 7
+    }
+  };
+
+  const simButtons = document.querySelectorAll("[data-sim-preset]");
+  const simProfile = document.getElementById("sim-profile");
+  const simBudget = document.getElementById("sim-budget");
+  const simMath = document.getElementById("sim-math");
+  const simGate = document.getElementById("sim-gate");
+
+  simButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const s = SCENARIOS[btn.dataset.simPreset];
+      if (!s) return;
+      simButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      if (simProfile) simProfile.textContent = s.profile;
+      if (simBudget) simBudget.textContent = s.budget;
+      if (simMath) simMath.textContent = s.math;
+      if (simGate) simGate.textContent = s.gate;
+      stopAutoPlay();
+      setStage(s.phase);
+    });
+  });
+
+  // Mouse-tracking spotlight hover (rAF throttled, disabled under reduced motion)
+  if (!prefersReduced) {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      let rafId = null;
+      card.addEventListener("pointermove", (e) => {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          rafId = null;
+        });
+      });
     });
   }
 
