@@ -1,6 +1,6 @@
 # APEX INFINITY — Adaptive Cognitive, Predictive & Assurance Architecture
 
-**Scope**: Skill-local executive control, workspace, attention, working memory, metacognition, and CETIE (`~/.gemini/config/skills/apex-infinity/`).
+**Scope**: Skill-local executive control, workspace, attention, working memory, metacognition, and CETIE (self-contained inside the active `apex-infinity` skill root).
 
 ## 1. Adaptive Profiles (`scripts/apex-cetie.py profile` + `scripts/efficiency/profiles.py`)
 Selects the least expensive safe profile among `NANO | LITE | STANDARD | RESEARCH | DEEP | STRATEGIC | MISSION_CRITICAL`:

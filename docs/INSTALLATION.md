@@ -50,7 +50,7 @@ bash tests/eval-lab.sh
 ```
 
 Expected health output:
-- `SKILL: apex-infinity (bytes=2374, self_contained=true, depends_on_asos=false)`
+- `SKILL: apex-infinity (bytes=2492, self_contained=true, depends_on_asos=false)`
 - `CONTRACTS: 96 schema=contracts.v7.json`
 - `DANGLING_SYMLINKS: 0`
 
@@ -65,19 +65,34 @@ bash skills/apex-infinity/scripts/skill-health.sh
 bash tests/run-all.sh
 ```
 
-## Persistent State Locations, Backups & Recovery
+## Persistent State Locations, Upgrade Safety & Recovery
 
 Runtime databases are created **only on explicit write operations** (never by read-only queries) and use `0700` directory + `0600` DB/`-wal`/`-shm` permissions:
 
-| Store | Default Location | Purpose |
-| :--- | :--- | :--- |
-| Learning & Experience DB | `state/learning/learning.db` (relative to skill root) | `learnings`, `learnings_fts`, `learning_effectiveness`, `invocation_experiences`, `playbooks`, `decision_patterns`, `learning_assurance_v17` |
-| Journal & ML DB | `${XDG_STATE_HOME:-~/.local/state}/apex/journal.db` | Hash-chained `events`, `evidence`, `belief`, `knowledge`, `learning_outcomes`, `predictive_method_stats` |
-| Evaluation DB | `state/observability/v8_eval.db` (relative to skill root) | Traces, FMEA failure records, controlled experiment records |
+| Store | Default Location | Scope & Ownership | Purpose |
+| :--- | :--- | :--- | :--- |
+| Learning & Experience DB | `state/learning/learning.db` (+ `-wal`, `-shm`) | Skill-local (preserved by `install-apex.sh`) | `learnings`, `learnings_fts`, `learning_effectiveness`, `invocation_experiences`, `playbooks`, `decision_patterns`, `learning_assurance_v17` |
+| Journal & ML DB | `${XDG_STATE_HOME:-~/.local/state}/apex/journal.db` (+ `-wal`, `-shm`) | User-local (outside skill dir) | Hash-chained `events`, `evidence`, `belief`, `knowledge`, `learning_outcomes`, `predictive_method_stats` |
+| Evaluation DB | `state/observability/v8_eval.db` (+ `-wal`, `-shm`) | Skill-local (preserved by `install-apex.sh`) | Traces, FMEA failure records, controlled experiment records |
 
 You can override any DB path explicitly with `--db <path>` or `--learn-db <path>` / `--ml-db <path>`.
 
+### Custom Installer vs. `npx skills` Update Safety
+
+- **`bash scripts/install-apex.sh --upgrade` / `--reinstall`**: Stages the new version in a temporary sibling directory, copies existing `state/` into the staged copy, verifies the staged copy via `scripts/verify-install.sh`, creates a timestamped `.bak-*` backup, and swaps atomically (rolling back automatically if verification fails).
+- **`npx skills add ...` updates**: The generic `skills` CLI replaces the skill directory as a package and does **not** guarantee preservation of skill-local `state/` databases. If you update via `npx skills add`, either store durable state outside the skill directory using `--learn-db` / `--ml-db` (e.g. under `${XDG_STATE_HOME:-~/.local/state}/apex/`) or back up `state/` before updating.
+
 **Backup & Recovery**: Because SQLite runs in WAL mode, stop active APEX CLI commands before copying state directories, or use `sqlite3 ... ".backup ..."` to snapshot consistently.
+
+## Coding-Agent Compatibility Matrix
+
+| Host | Distribution | Format Discovery | Installation Tested | Invocation / Runtime Tested |
+|---|---|---|---|---|
+| **Gemini CLI** | `npx skills add` / `install-apex.sh` | Verified (`apex-infinity`) | Verified (`install-apex.sh` + `/tmp`) | Verified (manual `/apex-infinity` + external-CWD CLI) |
+| **Antigravity** | `npx skills add` / `install-apex.sh` | Verified (`npx skills add . --list`) | Verified (`install-apex.sh` + `/tmp`) | Verified (external-CWD CLI + `tests/run-all.sh`) |
+| **Claude Code** | `npx skills add` / `install-apex.sh --scope project` | Verified (standard `skills/<name>/SKILL.md`) | Unverified on live host | Unverified on live host (format-compatible) |
+| **Codex CLI** | `npx skills add` / `install-apex.sh --scope project` | Verified (standard `skills/<name>/SKILL.md`) | Unverified on live host | Unverified on live host (format-compatible) |
+| **Cursor / Windsurf** | `npx skills add` / `install-apex.sh --scope project` | Verified (standard `skills/<name>/SKILL.md`) | Unverified on live host | Unverified on live host (format-compatible) |
 
 ## Troubleshooting
 

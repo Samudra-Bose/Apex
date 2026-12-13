@@ -45,4 +45,4 @@ Tables maintained via shared `scripts/apex_common.py` (`WAL` journal mode, `sync
 
 - **Forward Migration (Automatic, Non-Destructive)**: `_connect()` runs `CREATE TABLE IF NOT EXISTS` for `capabilities` and `leases`, and inspects `PRAGMA table_info(experiments)` to `ALTER TABLE` missing `lineage`, `iteration`, and `max_iterations` columns while leaving existing rows intact (`RecoveryBench` verifies `old_v6.db` preservation).
 - **Historical `events.schema_version` Preservation**: Existing `v6.0` rows retain `schema_version = '6.0'`; new events/responses write `'7.0'`.
-- **Rollback Procedure**: Remove only `~/.gemini/config/skills/apex-infinity/` if rolling back the self-contained skill (`rm -rf` is never needed on active global files since zero global files are modified).
+- **Rollback Procedure**: Remove only the installed `apex-infinity` skill directory (or use `scripts/install-apex.sh --remove` to create a backup first); `rm -rf` is never needed on active global files since zero global files are modified.

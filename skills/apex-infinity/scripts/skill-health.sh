@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-contained read-only health check for ~/.gemini/config/skills/apex-infinity/.
+# Self-contained read-only health check for the installed apex-infinity skill root.
 # Validates skill metadata, internal directories, schemas, skill-local agents, and ASOS independence.
 set -euo pipefail
 
