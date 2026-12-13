@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APEX INFINITY — Proof-Carrying Cognitive Intelligence for Coding Agents</title>
+  <meta name="description" content="APEX INFINITY (V18 Stage 26) is a standalone, proof-carrying cognitive intelligence and ACISO strategic orchestration skill for coding agents." />
+  <link rel="stylesheet" href="showcase/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AX</span>
+        <span>APEX INFINITY</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#lifecycle">Lifecycle</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#evolution">Evolution</a></li>
+        <li><a href="#docs">Documentation</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- A. Hero Section -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>V18 (Stage 26) · Schema v7.0 · 96 Contracts</span>
+          </div>
+          <h1>Proof-carrying cognitive intelligence for coding agents.</h1>
+          <p class="hero-lead">
+            APEX INFINITY wraps an explicit, manually invoked control plane (<code>/apex-infinity</code>) around coding-agent execution—combining formal specifications, ACISO token economics, privacy-filtered FTS5 learning, and empirical calibration in pure Python 3.10+ stdlib.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#architecture">Explore Architecture</a>
+            <a class="btn btn-secondary" href="README.md">Read Documentation</a>
+            <a class="btn btn-secondary" href="#quickstart">Quickstart</a>
+          </div>
+          <div class="identity-strip">
+            <div>
+              <strong>APEX INFINITY</strong>
+              <span>Standalone skill product (<code>skills/apex-infinity/</code>)</span>
+            </div>
+            <div>
+              <strong>ACISO Subsystem</strong>
+              <span>Integrated internal cognitive &amp; budget layer</span>
+            </div>
+            <div>
+              <strong>ASOS Independence</strong>
+              <span>External &amp; optional (<code>depends_on_asos=false</code>)</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Verified system specifications">
+          <h2 style="font-size: 1.05rem; margin-bottom: 1rem;">Verified Release Baseline</h2>
+          <ul class="spec-list">
+            <li><span class="spec-key">Architecture</span><span class="spec-val">V18 (Stage 26)</span></li>
+            <li><span class="spec-key">Schema Version</span><span class="spec-val">7.0 (96 contracts)</span></li>
+            <li><span class="spec-key">Evaluation Suite</span><span class="spec-val">1,221 / 1,221 PASS</span></li>
+            <li><span class="spec-key">Skill Entrypoint</span><span class="spec-val">SKILL.md (&le; 2,500 B)</span></li>
+            <li><span class="spec-key">Runtime Stack</span><span class="spec-val">Python 3.10+ · SQLite FTS5</span></li>
+            <li><span class="spec-key">DB Hardening</span><span class="spec-val">0700/0600 · WAL · 37 indexes</span></li>
+            <li><span class="spec-key">License Status</span><span class="spec-val">Pending MIT Sign-off</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- B. Interactive Architecture Explorer -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">ARCHITECTURE EXPLORER</p>
+          <h2>One deterministic control plane, six cooperating planes.</h2>
+          <p>Select any plane below to inspect its module ownership, functional responsibilities, and strict authority boundaries.</p>
+        </div>
+
+        <div class="arch-layout">
+          <div class="plane-grid" role="tablist" aria-label="Architecture planes">
+            <button class="plane-btn" type="button" role="tab" aria-selected="true" data-plane="control">
+              <span class="plane-tag">PLANE 01</span>
+              <span class="plane-title">Control &amp; Assurance</span>
+              <span class="plane-sub">cog-fsm, auth-fsm (R0–R3), 96 contracts</span>
+            </button>
+            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="world">
+              <span class="plane-tag">PLANE 02</span>
+              <span class="plane-title">World &amp; Evidence</span>
+              <span class="plane-sub">Hash-chained journal, temporal state, beliefs</span>
+            </button>
+            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="strategic">
+              <span class="plane-tag">PLANE 03</span>
+              <span class="plane-title">Strategic &amp; Counterfactual</span>
+              <span class="plane-sub">Pareto frontier, Minimax Regret, VoI</span>
+            </button>
+            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="agentic">
+              <span class="plane-tag">PLANE 04</span>
+              <span class="plane-title">Adaptive Agentic Orchestration</span>
+              <span class="plane-sub">Single-path bias, roles.json, SQLite leases</span>
+            </button>
+            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="learning">
+              <span class="plane-tag">PLANE 05</span>
+              <span class="plane-title">Persistent Learning &amp; Calibration</span>
+              <span class="plane-sub">FTS5 BM25 retrieval, n/(n+4) shrinkage</span>
+            </button>
+            <button class="plane-btn" type="button" role="tab" aria-selected="false" data-plane="aciso">
+              <span class="plane-tag">PLANE 06</span>
+              <span class="plane-title">ACISO &amp; Resource Economics</span>
+              <span class="plane-sub">7 profiles, 10-bucket budgets, 4-tier packing</span>
+            </button>
+          </div>
+
+          <div class="detail-panel" aria-live="polite">
+            <h3 id="plane-detail-title">1. Control &amp; Assurance Plane</h3>
+            <p id="plane-detail-boundary">Authoritative deterministic gate; R0-R3 auth-fsm &amp; 96 contracts (v7.0).</p>
+            <div id="plane-detail-modules" class="detail-meta">
+              <span class="chip">scripts/apex-kernel.py</span>
+              <span class="chip">scripts/v17/*</span>
+              <span class="chip">scripts/apex_common.py</span>
+            </div>
+            <ul id="plane-detail-points" class="detail-list">
+              <li>Enforces finite-state invocation lifecycles (cog-fsm and auth-fsm).</li>
+              <li>Validates formal specifications, program manifests, and assurance graphs.</li>
+              <li>Enforces read-only zero-DB-create invariants on non-mutating queries.</li>
+              <li>Blocks unauthorized mutations and preserves bounded delegation containment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Animated Intelligence Lifecycle -->
+    <section id="lifecycle">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">INTELLIGENCE LIFECYCLE</p>
+          <h2>Ten-stage bounded cognitive &amp; verification loop.</h2>
+          <p>Click any stage to inspect its role, or toggle the step demonstration.</p>
+        </div>
+
+        <div class="lifecycle-bar">
+          <span class="notice-badge">Illustrative Architectural Demonstration (Not a Live Runtime Trace)</span>
+          <button id="lifecycle-toggle" class="btn btn-secondary" type="button" aria-pressed="true">Pause demonstration</button>
+        </div>
+
+        <div class="lifecycle-track">
+          <button class="stage-node is-active" type="button" aria-pressed="true">
+            <span class="stage-num">01</span>
+            <span class="stage-name">USER OBJECTIVE</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">02</span>
+            <span class="stage-name">PERCEPTION &amp; PROBLEM MODELING</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">03</span>
+            <span class="stage-name">BELIEF &amp; COGNITIVE STATE</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">04</span>
+            <span class="stage-name">MEMORY &amp; KNOWLEDGE</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">05</span>
+            <span class="stage-name">REASONING &amp; MATH ANALYSIS</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">06</span>
+            <span class="stage-name">STRATEGY SYNTHESIS</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">07</span>
+            <span class="stage-name">WORKFLOW CONSTRUCTION</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">08</span>
+            <span class="stage-name">GOVERNED EXECUTION</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">09</span>
+            <span class="stage-name">EVIDENCE &amp; VERIFICATION</span>
+          </button>
+          <button class="stage-node" type="button" aria-pressed="false">
+            <span class="stage-num">10</span>
+            <span class="stage-name">LEARNING &amp; IMPROVEMENT</span>
+          </button>
+        </div>
+
+        <div class="stage-detail-box" aria-live="polite">
+          <h3 id="lifecycle-stage-title" style="font-size: 1rem; margin-bottom: 0.35rem;">Stage 1: User Objective</h3>
+          <p id="lifecycle-stage-summary" style="margin-bottom: 0;">Explicit manual /apex-infinity invocation enters SKILL.md (&le; 2500B) with user intent and workspace scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Capability Explorer -->
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CAPABILITY EXPLORER</p>
+          <h2>Ten verified capability domains in V18 Stage 26.</h2>
+          <p>All listed capabilities correspond directly to modules and test suites shipped in the public repository.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>Cognitive Intelligence</h3>
+            <p>Finite-state cognitive transitions (<code>cog-fsm</code>), explicit assumption tracking, and 4-tier context packing in <code>apex-kernel.py</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Agentic Coordination</h3>
+            <p>Default single-path bias, <code>evaluate_agent_cost</code> gates, skill-local role manifests (<code>agents/roles.json</code>), and bounded SQLite leases.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Mathematical Optimization</h3>
+            <p>Pareto dominance filtering, Minimax Regret scoring, and Value of Information (VoI) analysis across competing execution paths.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Machine Learning</h3>
+            <p>UCB1 and regret-minimizing method selection, plus empirical-Bayes <code>n / (n + 4)</code> shrinkage calibration in <code>apex-ml.py</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Scientific Discovery</h3>
+            <p>Epistemic gap detection, hypothesis comparison, and claim contradiction tracking in <code>scripts/v15/</code> and <code>apex-journal.py</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Causal &amp; Counterfactual Reasoning</h3>
+            <p>Counterfactual prediction error tracking and temporal state modeling in <code>scripts/v14/causal_dynamics.py</code> and <code>temporal_world.py</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Strategic Planning</h3>
+            <p>ACISO 10-bucket token budgets, 7 complexity profiles (<code>NANO</code>..<code>MISSION_CRITICAL</code>), and stopping controllers in <code>apex-cetie.py</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Formal Verification</h3>
+            <p>Formal task specs, program manifests, runtime invariant monitoring, and assurance graphs in <code>scripts/v17/</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Memory &amp; Continual Learning</h3>
+            <p>Separate <code>invocation_experiences</code> and generalized <code>learnings</code> with FTS5 BM25 + applicability + health ranking in <code>apex-learn.py</code>.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Governance &amp; Assurance</h3>
+            <p><code>auth-fsm</code> (<code>R0</code>–<code>R3</code>), <code>0700</code>/<code>0600</code> SQLite WAL, read-only zero-DB-create, and secret/path filtering via <code>security-scan.py</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Evolution Timeline -->
+    <section id="evolution">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">EVOLUTION TIMELINE</p>
+          <h2>Verified release progression and candidate research boundary.</h2>
+          <p>Publicly released capabilities (V1–V18 Stage 26) are strictly separated from isolated candidate research architectures (V20–V32).</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter evolution milestones">
+          <button class="filter-btn" type="button" data-timeline-filter="all" aria-pressed="true">All milestones</button>
+          <button class="filter-btn" type="button" data-timeline-filter="released" aria-pressed="false">Publicly released (V1–V18)</button>
+          <button class="filter-btn" type="button" data-timeline-filter="candidate" aria-pressed="false">Candidate research (not released)</button>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-item" data-status="released">
+            <div class="timeline-ver">V3–V16 · Stages 0–21</div>
+            <div>
+              <strong>Foundational Kernel, CETIE &amp; Decision Engines</strong>
+              <p style="margin: 0.25rem 0 0;">Deterministic kernel, epistemic beliefs, CETIE resource profiles, empirical ML routing, and causal/decision modules (250 suites, 1,066/1,066 checks).</p>
+            </div>
+            <span class="badge-released">RELEASED</span>
+          </article>
+
+          <article class="timeline-item" data-status="released">
+            <div class="timeline-ver">V17 · Stage 22</div>
+            <div>
+              <strong>Proof-Carrying Assurance &amp; Contracts</strong>
+              <p style="margin: 0.25rem 0 0;">Assurance graphs, formal program manifests, runtime invariant monitoring, and 96 canonical contracts (Schema v7.0).</p>
+            </div>
+            <span class="badge-released">RELEASED</span>
+          </article>
+
+          <article class="timeline-item" data-status="released">
+            <div class="timeline-ver">Stage 23–24</div>
+            <div>
+              <strong>Engineering Revision &amp; ACISO Integration</strong>
+              <p style="margin: 0.25rem 0 0;"><code>apex_common.py</code> consolidation, 0700/0600 SQLite WAL with 37 indexes, lazy <code>v11..v17</code> loading, 10-bucket ACISO budgets, and <code>aciso-metacog</code> (1,183/1,183 checks).</p>
+            </div>
+            <span class="badge-released">RELEASED</span>
+          </article>
+
+          <article class="timeline-item" data-status="released">
+            <div class="timeline-ver">V18 · Stages 25–26</div>
+            <div>
+              <strong>Operational Cross-Invocation Learning</strong>
+              <p style="margin: 0.25rem 0 0;"><code>invocation_experiences</code>, privacy-filtered FTS5 BM25+applicability+health retrieval, <code>n/(n+4)</code> shrinkage calibration, and 290 Lab suites + 195 checks (1,221/1,221 passing).</p>
+            </div>
+            <span class="badge-released">CURRENT RELEASE</span>
+          </article>
+
+          <article class="timeline-item" data-status="candidate">
+            <div class="timeline-ver">V20–V32 · Omega</div>
+            <div>
+              <strong>Candidate Research Architecture (Isolated Workspace)</strong>
+              <p style="margin: 0.25rem 0 0;">Experimental bitemporal memory, belief-space control, causal counterfactuals, and mathematical optimization engines developed in an isolated candidate workspace. Not part of the public V18 Stage 26 release.</p>
+            </div>
+            <span class="badge-candidate">CANDIDATE ONLY</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Documentation, Quickstart & Community -->
+    <section id="docs">
+      <div class="container">
+        <div class="section-header" id="quickstart">
+          <p class="section-kicker">QUICKSTART &amp; DOCUMENTATION</p>
+          <h2>Install, verify, and explore the architecture.</h2>
+          <p>APEX INFINITY installs cleanly in standard Agent Skills layout with transactional staging and rollback support.</p>
+          <pre class="code-block"><code>npx skills add Samudra-Bose/Apex --skill apex-infinity -g
+# Or from a local clone:
+bash scripts/install-apex.sh --scope global &amp;&amp; bash scripts/verify-install.sh
+bash tests/run-all.sh</code></pre>
+        </div>
+
+        <div class="docs-grid">
+          <a class="doc-card" href="README.md">
+            <strong>Documentation Hub</strong>
+            <span>Complete index of guides, references, and reading paths.</span>
+          </a>
+          <a class="doc-card" href="ARCHITECTURE.md">
+            <strong>Architecture Guide</strong>
+            <span>Six cooperating planes, lazy dispatch, and single control plane.</span>
+          </a>
+          <a class="doc-card" href="ACISO.md">
+            <strong>ACISO Subsystem</strong>
+            <span>Token economics, 10-bucket budgets, and metacognition.</span>
+          </a>
+          <a class="doc-card" href="SECURITY_MODEL.md">
+            <strong>Security Model</strong>
+            <span>R0–R3 authorization, DB permissions, and threat boundaries.</span>
+          </a>
+          <a class="doc-card" href="EVALUATION.md">
+            <strong>Evaluation Lab</strong>
+            <span>290 benchmark suites and 1,221 verification checks.</span>
+          </a>
+          <a class="doc-card" href="../LICENSING_DECISION.md">
+            <strong>Licensing &amp; Provenance</strong>
+            <span>MIT audit record and pending owner sign-off details.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin: 0;">APEX INFINITY (V18 Stage 26) · Pure Python 3.10+ Stdlib &amp; SQLite FTS5 · <a href="../CONTRIBUTING.md">Contributing</a> · <a href="../SECURITY.md">Security Policy</a> · <a href="../LICENSE">License Status</a></p>
+    </div>
+  </footer>
+
+  <script src="showcase/app.js" defer></script>
+</body>
+</html>
