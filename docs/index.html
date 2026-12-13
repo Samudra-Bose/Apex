@@ -62,23 +62,65 @@
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Verified system specifications">
-          <h2 style="font-size: 1.05rem; margin-bottom: 1rem;">Verified Release Baseline</h2>
-          <ul class="spec-list">
-            <li><span class="spec-key">Architecture</span><span class="spec-val">V18</span></li>
-            <li><span class="spec-key">Schema Version</span><span class="spec-val">7.0 (96 contracts)</span></li>
-            <li><span class="spec-key">Evaluation Suite</span><span class="spec-val">1,221 / 1,221 PASS</span></li>
-            <li><span class="spec-key">Skill Entrypoint</span><span class="spec-val">SKILL.md (&le; 2,500 B)</span></li>
-            <li><span class="spec-key">Runtime Stack</span><span class="spec-val">Python 3.10+ · SQLite FTS5</span></li>
-            <li><span class="spec-key">DB Hardening</span><span class="spec-val">0700/0600 · WAL · 37 indexes</span></li>
-            <li><span class="spec-key">License</span><span class="spec-val">MIT License</span></li>
-          </ul>
+        <aside class="hero-card" aria-label="Interactive architecture topology and baseline specs">
+          <svg class="hero-constellation" viewBox="0 0 360 256" role="img" aria-label="Interactive six-plane cognitive constellation">
+            <g class="orbit-ring">
+              <circle cx="180" cy="128" r="96" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5 6"/>
+            </g>
+            <circle cx="180" cy="128" r="68" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+
+            <!-- Animated flow spokes -->
+            <line class="flow-spoke" x1="180" y1="36" x2="180" y2="96" stroke="#06b6d4" stroke-width="1.6"/>
+            <line class="flow-spoke" x1="260" y1="82" x2="208" y2="112" stroke="#3b82f6" stroke-width="1.6"/>
+            <line class="flow-spoke" x1="260" y1="174" x2="208" y2="144" stroke="#6366f1" stroke-width="1.6"/>
+            <line class="flow-spoke" x1="180" y1="220" x2="180" y2="160" stroke="#8b5cf6" stroke-width="1.6"/>
+            <line class="flow-spoke" x1="100" y1="174" x2="152" y2="144" stroke="#10b981" stroke-width="1.6"/>
+            <line class="flow-spoke" x1="100" y1="82" x2="152" y2="112" stroke="#f59e0b" stroke-width="1.6"/>
+
+            <!-- Kernel Core -->
+            <circle cx="180" cy="128" r="32" fill="#0b1324" stroke="#3b82f6" stroke-width="1.6"/>
+            <text x="180" y="125" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">KERNEL</text>
+            <text x="180" y="139" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="9">v7.0 · 96</text>
+
+            <!-- Clickable Plane Nodes -->
+            <g class="constellation-node" data-target-plane="control" style="color: #06b6d4">
+              <circle cx="180" cy="36" r="14" fill="#0d1b2e" stroke="#06b6d4" stroke-width="1.6"/>
+              <text x="180" y="39" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">FSM</text>
+            </g>
+            <g class="constellation-node" data-target-plane="world" style="color: #3b82f6">
+              <circle cx="260" cy="82" r="14" fill="#0f172a" stroke="#3b82f6" stroke-width="1.6"/>
+              <text x="260" y="85" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">EVD</text>
+            </g>
+            <g class="constellation-node" data-target-plane="strategic" style="color: #6366f1">
+              <circle cx="260" cy="174" r="14" fill="#13162d" stroke="#6366f1" stroke-width="1.6"/>
+              <text x="260" y="177" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">VOI</text>
+            </g>
+            <g class="constellation-node" data-target-plane="agentic" style="color: #8b5cf6">
+              <circle cx="180" cy="220" r="14" fill="#17142e" stroke="#8b5cf6" stroke-width="1.6"/>
+              <text x="180" y="223" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">DAG</text>
+            </g>
+            <g class="constellation-node" data-target-plane="learning" style="color: #10b981">
+              <circle cx="100" cy="174" r="14" fill="#0d2122" stroke="#10b981" stroke-width="1.6"/>
+              <text x="100" y="177" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">FTS</text>
+            </g>
+            <g class="constellation-node" data-target-plane="aciso" style="color: #f59e0b">
+              <circle cx="100" cy="82" r="14" fill="#1c1921" stroke="#f59e0b" stroke-width="1.6"/>
+              <text x="100" y="85" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">ECO</text>
+            </g>
+          </svg>
+
+          <div class="hero-metrics">
+            <div class="metric-tile"><span>Architecture</span><strong>V18 · Schema 7.0</strong></div>
+            <div class="metric-tile"><span>Checks</span><strong>1,221 / 1,221</strong></div>
+            <div class="metric-tile"><span>Runtime</span><strong>Python Stdlib</strong></div>
+            <div class="metric-tile"><span>License</span><strong>MIT License</strong></div>
+          </div>
         </aside>
       </div>
     </section>
 
     <!-- B. Interactive Architecture Explorer -->
-    <section id="architecture">
+    <section id="architecture" class="reveal-section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">ARCHITECTURE EXPLORER</p>
@@ -140,7 +182,7 @@
     </section>
 
     <!-- C. Animated Intelligence Lifecycle -->
-    <section id="lifecycle">
+    <section id="lifecycle" class="reveal-section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">INTELLIGENCE LIFECYCLE</p>
@@ -201,14 +243,17 @@
         </div>
 
         <div class="stage-detail-box" aria-live="polite">
-          <h3 id="lifecycle-stage-title" style="font-size: 1rem; margin-bottom: 0.35rem;">Stage 1: User Objective</h3>
+          <div class="lifecycle-progress-track" aria-hidden="true">
+            <div id="lifecycle-progress-fill" class="lifecycle-progress-fill"></div>
+          </div>
+          <h3 id="lifecycle-stage-title" style="font-size: 1rem; margin-bottom: 0.35rem;">Phase 1: User Objective</h3>
           <p id="lifecycle-stage-summary" style="margin-bottom: 0;">Explicit manual /apex-infinity invocation enters SKILL.md (&le; 2500B) with user intent and workspace scope.</p>
         </div>
       </div>
     </section>
 
     <!-- D. Capability Explorer -->
-    <section id="capabilities">
+    <section id="capabilities" class="reveal-section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">CAPABILITY EXPLORER</p>
@@ -273,7 +318,7 @@
     </section>
 
     <!-- E. Evolution Timeline -->
-    <section id="evolution">
+    <section id="evolution" class="reveal-section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">EVOLUTION TIMELINE</p>
@@ -337,16 +382,19 @@
     </section>
 
     <!-- F. Documentation, Quickstart & Community -->
-    <section id="docs">
+    <section id="docs" class="reveal-section">
       <div class="container">
         <div class="section-header" id="quickstart">
           <p class="section-kicker">QUICKSTART &amp; DOCUMENTATION</p>
           <h2>Install, verify, and explore the architecture.</h2>
           <p>APEX INFINITY installs cleanly in standard Agent Skills layout with transactional staging and rollback support.</p>
-          <pre class="code-block"><code>npx skills add Samudra-Bose/Apex --skill apex-infinity -g
+          <div class="code-wrap">
+            <button id="copy-quickstart" class="copy-btn" type="button">Copy</button>
+            <pre class="code-block"><code id="quickstart-code">npx skills add Samudra-Bose/Apex --skill apex-infinity -g
 # Or from a local clone:
 bash scripts/install-apex.sh --scope global &amp;&amp; bash scripts/verify-install.sh
 bash tests/run-all.sh</code></pre>
+          </div>
         </div>
 
         <div class="docs-grid">
