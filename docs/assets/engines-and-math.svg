@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" role="img" aria-labelledby="mathTitle mathDesc">
+  <title id="mathTitle">APEX INFINITY — Cognitive Engines &amp; Mathematical Foundations</title>
+  <desc id="mathDesc">Visual breakdown of APEX INFINITY V18 engines across Decision Theory, Empirical ML, Formal Assurance, and ACISO Economics.</desc>
+  <defs>
+    <linearGradient id="mBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#101522"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="cardViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="430" rx="14" fill="url(#mBg)" stroke="#232B3E" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="700">Cognitive Engines &amp; Mathematical Foundations</text>
+  <text x="36" y="64" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Deterministic Decision Math · Empirical Online Calibration · Formal Verification · Pure Python 3.10+ Stdlib</text>
+
+  <!-- 2x2 Engine Matrix -->
+  <!-- Card 1: Decision & Game Theory -->
+  <g transform="translate(36, 88)">
+    <rect x="0" y="0" width="504" height="148" rx="10" fill="#111622" stroke="#26324B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="504" height="36" rx="10" fill="url(#cardBlue)"/>
+    <text x="16" y="23" fill="#93C5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700">1. Decision &amp; Strategic Optimization (V16)</text>
+    <text x="16" y="62" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Pareto Frontier: non-dominated multi-objective filtering</text>
+    <text x="16" y="84" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Minimax Regret: min_a max_s (U*(s) - U(a, s))</text>
+    <text x="16" y="106" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Value of Information (VoI) &amp; sensitivity bounds</text>
+    <text x="16" y="130" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Modules: apex-kernel.py (strategy, reason) · scripts/v16/*</text>
+  </g>
+
+  <!-- Card 2: Empirical ML & Retrieval -->
+  <g transform="translate(560, 88)">
+    <rect x="0" y="0" width="504" height="148" rx="10" fill="#111622" stroke="#26324B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="504" height="36" rx="10" fill="url(#cardViolet)"/>
+    <text x="16" y="23" fill="#C4B5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700">2. Empirical ML &amp; FTS5 Retrieval (V18)</text>
+    <text x="16" y="62" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• UCB1 Bandit Selection: mean_r + c * sqrt(ln(N) / n_i)</text>
+    <text x="16" y="84" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Shrinkage Calibration: (n / (n + 4)) * residual_mean</text>
+    <text x="16" y="106" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Composite FTS5: BM25 + applicability + health ranking</text>
+    <text x="16" y="130" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Modules: apex-ml.py · apex-learn.py · 37 SQLite indexes</text>
+  </g>
+
+  <!-- Card 3: Formal Assurance & Causal World -->
+  <g transform="translate(36, 254)">
+    <rect x="0" y="0" width="504" height="148" rx="10" fill="#111622" stroke="#26324B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="504" height="36" rx="10" fill="url(#cardViolet)"/>
+    <text x="16" y="23" fill="#67E8F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700">3. Formal Assurance &amp; Causal Modeling (V14–V17)</text>
+    <text x="16" y="62" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Finite-State Machines: cog-fsm &amp; auth-fsm (R0..R3)</text>
+    <text x="16" y="84" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Proof-Carrying Specs: manifests &amp; assurance graphs</text>
+    <text x="16" y="106" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Temporal &amp; Causal: counterfactual prediction error</text>
+    <text x="16" y="130" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Modules: scripts/v14/* · scripts/v15/* · scripts/v17/*</text>
+  </g>
+
+  <!-- Card 4: ACISO Economics & Provenance -->
+  <g transform="translate(560, 254)">
+    <rect x="0" y="0" width="504" height="148" rx="10" fill="#111622" stroke="#26324B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="504" height="36" rx="10" fill="url(#cardBlue)"/>
+    <text x="16" y="23" fill="#93C5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700">4. ACISO Token Economics &amp; Provenance (V18)</text>
+    <text x="16" y="62" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• 7 Profiles: NANO -&gt; MISSION_CRITICAL adaptive depth</text>
+    <text x="16" y="84" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• 10-Bucket Token Budgets &amp; 4-tier context packing</text>
+    <text x="16" y="106" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">• Hash-Chained Journal &amp; 0700/0600 WAL persistence</text>
+    <text x="16" y="130" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Modules: apex-cetie.py · apex-journal.py · efficiency/*</text>
+  </g>
+</svg>
