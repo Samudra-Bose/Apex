@@ -37,8 +37,9 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 82% 8%, rgba(59, 130, 246, 0.12), transparent 38%),
-    radial-gradient(circle at 18% 22%, rgba(139, 92, 246, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 8%, rgba(59, 130, 246, 0.18), transparent 40%),
+    radial-gradient(circle at 18% 22%, rgba(139, 92, 246, 0.14), transparent 44%),
+    radial-gradient(circle at 52% 65%, rgba(6, 182, 212, 0.08), transparent 45%),
     var(--bg-base);
   min-height: 100vh;
 }
@@ -187,6 +188,10 @@ h3 {
 h1 {
   font-size: clamp(2.1rem, 4.4vw, 3.35rem);
   margin-bottom: 1rem;
+  background: linear-gradient(120deg, #f8fafc 0%, #bae6fd 55%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 h2 {
@@ -230,6 +235,19 @@ p {
   height: 7px;
   border-radius: 50%;
   background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: statusPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
 }
 
 .hero-lead {
@@ -552,10 +570,25 @@ p {
 }
 
 .cap-card {
-  background: var(--bg-surface);
+  background: linear-gradient(180deg, rgba(21, 27, 41, 0.9), rgba(15, 19, 29, 0.95));
   border: 1px solid var(--border);
+  border-top: 2px solid var(--accent-blue);
   border-radius: var(--radius-md);
   padding: 1.15rem;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.cap-card:nth-child(3n+2) {
+  border-top-color: var(--accent-violet);
+}
+
+.cap-card:nth-child(3n) {
+  border-top-color: var(--accent-cyan);
+}
+
+.cap-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
 }
 
 .cap-card h3 {

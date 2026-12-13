@@ -1,82 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280" role="img" aria-labelledby="pipeTitle pipeDesc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 284" width="1100" height="284" role="img" aria-labelledby="pipeTitle pipeDesc">
   <title id="pipeTitle">APEX INFINITY — Closed-Loop Intelligence Lifecycle</title>
-  <desc id="pipeDesc">Seven-step closed-loop execution pipeline from Preflight to Settle with Read-Only Zero-DB-Create, R0-R3 Authorization, and Privacy Filter gates.</desc>
+  <desc id="pipeDesc">Animated seven-step closed-loop execution pipeline from Preflight to Settle with Read-Only Zero-DB-Create, R0-R3 Authorization, and Privacy Filter gates.</desc>
   <defs>
     <linearGradient id="pBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090B10"/>
-      <stop offset="100%" stop-color="#101522"/>
+      <stop offset="0%" stop-color="#07090F"/>
+      <stop offset="100%" stop-color="#111728"/>
+    </linearGradient>
+    <linearGradient id="pipeTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="35%" stop-color="#3B82F6"/>
+      <stop offset="70%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
     </marker>
   </defs>
 
-  <rect width="1100" height="280" rx="14" fill="url(#pBg)" stroke="#232B3E" stroke-width="1.5"/>
-  <text x="36" y="38" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700">Closed-Loop Intelligence &amp; Verification Lifecycle</text>
+  <rect width="1100" height="284" rx="14" fill="url(#pBg)" stroke="#232B3E" stroke-width="1.5"/>
+  <text x="36" y="38" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" font-weight="700">Closed-Loop Intelligence &amp; Verification Lifecycle</text>
   <text x="36" y="58" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Manual /apex-infinity invocation · Bounded FSM transitions · Fail-closed assurance</text>
 
-  <!-- 7 Pipeline Nodes -->
+  <!-- Flowing signal line behind nodes -->
+  <line x1="66" y1="127" x2="1028" y2="127" stroke="url(#pipeTrack)" stroke-width="2" stroke-opacity="0.35"/>
+
+  <!-- 7 Colorful Pipeline Nodes -->
   <g transform="translate(36, 86)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
     <!-- 1 -->
-    <rect x="0" y="0" width="132" height="82" rx="8" fill="#111726" stroke="#06B6D4" stroke-width="1.3"/>
-    <text x="12" y="24" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01 PREFLIGHT</text>
-    <text x="12" y="44" fill="#E2E8F0" font-size="12">ACISO 10-bucket</text>
-    <text x="12" y="62" fill="#94A3B8" font-size="11">FTS5 lesson recall</text>
-    <line x1="132" y1="41" x2="148" y2="41" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="0" y="0" width="132" height="82" rx="9" fill="#0F1829" stroke="#06B6D4" stroke-width="1.4"/>
+    <rect x="0" y="0" width="132" height="4" rx="2" fill="#06B6D4"/>
+    <text x="12" y="25" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">01 PREFLIGHT</text>
+    <text x="12" y="45" fill="#F1F5F9" font-size="12">ACISO 10-bucket</text>
+    <text x="12" y="63" fill="#94A3B8" font-size="11">FTS5 lesson recall</text>
+    <line x1="132" y1="41" x2="148" y2="41" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- 2 -->
-    <rect x="150" y="0" width="132" height="82" rx="8" fill="#111726" stroke="#2D3E63" stroke-width="1.2"/>
-    <text x="162" y="24" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02 SPECIFY</text>
-    <text x="162" y="44" fill="#E2E8F0" font-size="12">Formal task spec</text>
-    <text x="162" y="62" fill="#94A3B8" font-size="11">cog-fsm invariants</text>
-    <line x1="282" y1="41" x2="298" y2="41" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="150" y="0" width="132" height="82" rx="9" fill="#0F1829" stroke="#3B82F6" stroke-width="1.4"/>
+    <rect x="150" y="0" width="132" height="4" rx="2" fill="#3B82F6"/>
+    <text x="162" y="25" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">02 SPECIFY</text>
+    <text x="162" y="45" fill="#F1F5F9" font-size="12">Formal task spec</text>
+    <text x="162" y="63" fill="#94A3B8" font-size="11">cog-fsm invariants</text>
+    <line x1="282" y1="41" x2="298" y2="41" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- 3 -->
-    <rect x="300" y="0" width="132" height="82" rx="8" fill="#111726" stroke="#2D3E63" stroke-width="1.2"/>
-    <text x="312" y="24" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03 REASON</text>
-    <text x="312" y="44" fill="#E2E8F0" font-size="12">Causal &amp; epistemic</text>
-    <text x="312" y="62" fill="#94A3B8" font-size="11">gap/belief checks</text>
-    <line x1="432" y1="41" x2="448" y2="41" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="300" y="0" width="132" height="82" rx="9" fill="#13162D" stroke="#6366F1" stroke-width="1.4"/>
+    <rect x="300" y="0" width="132" height="4" rx="2" fill="#6366F1"/>
+    <text x="312" y="25" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="11" font-weight="700">03 REASON</text>
+    <text x="312" y="45" fill="#F1F5F9" font-size="12">Causal &amp; epistemic</text>
+    <text x="312" y="63" fill="#94A3B8" font-size="11">gap/belief checks</text>
+    <line x1="432" y1="41" x2="448" y2="41" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- 4 -->
-    <rect x="450" y="0" width="132" height="82" rx="8" fill="#111726" stroke="#2D3E63" stroke-width="1.2"/>
-    <text x="462" y="24" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04 STRATEGIZE</text>
-    <text x="462" y="44" fill="#E2E8F0" font-size="12">Pareto &amp; Regret</text>
-    <text x="462" y="62" fill="#94A3B8" font-size="11">UCB1 method pick</text>
-    <line x1="582" y1="41" x2="598" y2="41" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="450" y="0" width="132" height="82" rx="9" fill="#15152F" stroke="#8B5CF6" stroke-width="1.4"/>
+    <rect x="450" y="0" width="132" height="4" rx="2" fill="#8B5CF6"/>
+    <text x="462" y="25" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04 STRATEGIZE</text>
+    <text x="462" y="45" fill="#F1F5F9" font-size="12">Pareto &amp; Regret</text>
+    <text x="462" y="63" fill="#94A3B8" font-size="11">UCB1 method pick</text>
+    <line x1="582" y1="41" x2="598" y2="41" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- 5 -->
-    <rect x="600" y="0" width="132" height="82" rx="8" fill="#111726" stroke="#8B5CF6" stroke-width="1.3"/>
-    <text x="612" y="24" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05 EXECUTE</text>
-    <text x="612" y="44" fill="#E2E8F0" font-size="12">auth-fsm R0–R3</text>
-    <text x="612" y="62" fill="#94A3B8" font-size="11">bounded leases</text>
-    <line x1="732" y1="41" x2="748" y2="41" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="600" y="0" width="132" height="82" rx="9" fill="#19142E" stroke="#A855F7" stroke-width="1.4"/>
+    <rect x="600" y="0" width="132" height="4" rx="2" fill="#A855F7"/>
+    <text x="612" y="25" fill="#D8B4FE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">05 EXECUTE</text>
+    <text x="612" y="45" fill="#F1F5F9" font-size="12">auth-fsm R0–R3</text>
+    <text x="612" y="63" fill="#94A3B8" font-size="11">bounded leases</text>
+    <line x1="732" y1="41" x2="748" y2="41" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- 6 -->
-    <rect x="750" y="0" width="132" height="82" rx="8" fill="#111726" stroke="#10B981" stroke-width="1.3"/>
-    <text x="762" y="24" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">06 VERIFY</text>
-    <text x="762" y="44" fill="#E2E8F0" font-size="12">Assurance graph</text>
-    <text x="762" y="62" fill="#94A3B8" font-size="11">evidence proofs</text>
-    <line x1="882" y1="41" x2="898" y2="41" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="750" y="0" width="132" height="82" rx="9" fill="#0E2023" stroke="#10B981" stroke-width="1.4"/>
+    <rect x="750" y="0" width="132" height="4" rx="2" fill="#10B981"/>
+    <text x="762" y="25" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">06 VERIFY</text>
+    <text x="762" y="45" fill="#F1F5F9" font-size="12">Assurance graph</text>
+    <text x="762" y="63" fill="#94A3B8" font-size="11">evidence proofs</text>
+    <line x1="882" y1="41" x2="898" y2="41" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
     <!-- 7 -->
-    <rect x="900" y="0" width="128" height="82" rx="8" fill="#111726" stroke="#06B6D4" stroke-width="1.3"/>
-    <text x="912" y="24" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">07 SETTLE</text>
-    <text x="912" y="44" fill="#E2E8F0" font-size="12">n/(n+4) calibrate</text>
-    <text x="912" y="62" fill="#94A3B8" font-size="11">privacy-filtered</text>
+    <rect x="900" y="0" width="128" height="82" rx="9" fill="#0E1D28" stroke="#06B6D4" stroke-width="1.4"/>
+    <rect x="900" y="0" width="128" height="4" rx="2" fill="#06B6D4"/>
+    <text x="912" y="25" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">07 SETTLE</text>
+    <text x="912" y="45" fill="#F1F5F9" font-size="12">n/(n+4) calibrate</text>
+    <text x="912" y="63" fill="#94A3B8" font-size="11">privacy-filtered</text>
   </g>
 
+  <!-- Animated traveling signal dot -->
+  <circle r="4.5" fill="#67E8F9">
+    <animateMotion path="M 66,127 L 1028,127" dur="5.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;1;1;0.3" dur="5.2s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Bottom Safety Gates -->
-  <g transform="translate(36, 194)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
-    <rect x="0" y="0" width="328" height="54" rx="8" fill="#0E1420" stroke="#1E293B" stroke-width="1.2"/>
+  <g transform="translate(36, 196)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    <rect x="0" y="0" width="328" height="54" rx="8" fill="#0D1626" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="1.2"/>
     <text x="16" y="23" fill="#67E8F9" font-weight="700">GATE 1 · ZERO-DB-CREATE</text>
     <text x="16" y="41" fill="#94A3B8">Read-only queries never mutate state</text>
 
-    <rect x="350" y="0" width="328" height="54" rx="8" fill="#0E1420" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="350" y="0" width="328" height="54" rx="8" fill="#141329" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1.2"/>
     <text x="366" y="23" fill="#C4B5FD" font-weight="700">GATE 2 · R0–R3 AUTHORIZATION</text>
     <text x="366" y="41" fill="#94A3B8">Analytical outputs never grant execution</text>
 
-    <rect x="700" y="0" width="328" height="54" rx="8" fill="#0E1420" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="700" y="0" width="328" height="54" rx="8" fill="#0D1F21" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.2"/>
     <text x="716" y="23" fill="#6EE7B7" font-weight="700">GATE 3 · PRIVACY &amp; ANTI-BLOAT</text>
     <text x="716" y="41" fill="#94A3B8">Secrets, paths &amp; raw transcripts blocked</text>
   </g>
