@@ -153,6 +153,10 @@
           <button id="lifecycle-toggle" class="btn btn-secondary" type="button" aria-pressed="true">Pause demonstration</button>
         </div>
 
+        <figure style="margin: 0 0 1.35rem;">
+          <img src="assets/lifecycle-pipeline.svg" alt="APEX INFINITY Closed-Loop Intelligence Lifecycle" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+        </figure>
+
         <div class="lifecycle-track">
           <button class="stage-node is-active" type="button" aria-pressed="true">
             <span class="stage-num">01</span>
@@ -212,48 +216,55 @@
           <p>All listed capabilities correspond directly to modules and test suites shipped in the public repository.</p>
         </div>
 
-        <figure style="margin: 0 0 1.75rem;">
+        <figure style="margin: 0 0 1.5rem;">
           <img src="assets/engines-and-math.svg" alt="APEX INFINITY Cognitive Engines and Mathematical Foundations" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
         </figure>
 
+        <div class="filter-row" role="group" aria-label="Filter capability domains">
+          <button class="filter-btn" type="button" data-cap-filter="all" aria-pressed="true">All domains (10)</button>
+          <button class="filter-btn" type="button" data-cap-filter="math" aria-pressed="false">Intelligence &amp; Math</button>
+          <button class="filter-btn" type="button" data-cap-filter="strategy" aria-pressed="false">Agents &amp; Strategy</button>
+          <button class="filter-btn" type="button" data-cap-filter="assurance" aria-pressed="false">Assurance &amp; Memory</button>
+        </div>
+
         <div class="cap-grid">
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="math">
             <h3>Cognitive Intelligence</h3>
             <p>Finite-state cognitive transitions (<code>cog-fsm</code>), explicit assumption tracking, and 4-tier context packing in <code>apex-kernel.py</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="strategy">
             <h3>Agentic Coordination</h3>
             <p>Default single-path bias, <code>evaluate_agent_cost</code> gates, skill-local role manifests (<code>agents/roles.json</code>), and bounded SQLite leases.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="math">
             <h3>Mathematical Optimization</h3>
             <p>Pareto dominance filtering, Minimax Regret scoring, and Value of Information (VoI) analysis across competing execution paths.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="math">
             <h3>Machine Learning</h3>
             <p>UCB1 and regret-minimizing method selection, plus empirical-Bayes <code>n / (n + 4)</code> shrinkage calibration in <code>apex-ml.py</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="math">
             <h3>Scientific Discovery</h3>
             <p>Epistemic gap detection, hypothesis comparison, and claim contradiction tracking in <code>scripts/v15/</code> and <code>apex-journal.py</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="math">
             <h3>Causal &amp; Counterfactual Reasoning</h3>
             <p>Counterfactual prediction error tracking and temporal state modeling in <code>scripts/v14/causal_dynamics.py</code> and <code>temporal_world.py</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="strategy">
             <h3>Strategic Planning</h3>
             <p>ACISO 10-bucket token budgets, 7 complexity profiles (<code>NANO</code>..<code>MISSION_CRITICAL</code>), and stopping controllers in <code>apex-cetie.py</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="assurance">
             <h3>Formal Verification</h3>
             <p>Formal task specs, program manifests, runtime invariant monitoring, and assurance graphs in <code>scripts/v17/</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="assurance">
             <h3>Memory &amp; Continual Learning</h3>
             <p>Separate <code>invocation_experiences</code> and generalized <code>learnings</code> with FTS5 BM25 + applicability + health ranking in <code>apex-learn.py</code>.</p>
           </article>
-          <article class="cap-card">
+          <article class="cap-card" data-cap-group="assurance">
             <h3>Governance &amp; Assurance</h3>
             <p><code>auth-fsm</code> (<code>R0</code>–<code>R3</code>), <code>0700</code>/<code>0600</code> SQLite WAL, read-only zero-DB-create, and secret/path filtering via <code>security-scan.py</code>.</p>
           </article>
