@@ -185,22 +185,7 @@
       window.clearInterval(timerId);
       timerId = null;
     }
-    const prevBtn = document.getElementById("lifecycle-prev");
-  const nextBtn = document.getElementById("lifecycle-next");
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      stopAutoPlay();
-      setStage((activeStage - 1 + LIFECYCLE_STAGES.length) % LIFECYCLE_STAGES.length);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      stopAutoPlay();
-      setStage(activeStage + 1);
-    });
-  }
-
-  if (playBtn) {
+    if (playBtn) {
       playBtn.textContent = "Play demonstration";
       playBtn.setAttribute("aria-pressed", "false");
     }
@@ -210,22 +195,7 @@
     if (prefersReduced) return;
     stopAutoPlay();
     timerId = window.setInterval(() => setStage(activeStage + 1), 2200);
-    const prevBtn = document.getElementById("lifecycle-prev");
-  const nextBtn = document.getElementById("lifecycle-next");
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      stopAutoPlay();
-      setStage((activeStage - 1 + LIFECYCLE_STAGES.length) % LIFECYCLE_STAGES.length);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      stopAutoPlay();
-      setStage(activeStage + 1);
-    });
-  }
-
-  if (playBtn) {
+    if (playBtn) {
       playBtn.textContent = "Pause demonstration";
       playBtn.setAttribute("aria-pressed", "true");
     }

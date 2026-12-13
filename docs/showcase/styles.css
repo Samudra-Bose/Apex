@@ -647,7 +647,8 @@ p {
 .cap-head h3 {
   margin: 0;
 }
-.arch-layout {
+
+/* Architecture Explorer */
 .arch-layout {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
