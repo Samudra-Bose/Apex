@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" width="1100" height="390" role="img" aria-labelledby="demoTitle demoDesc">
+  <title id="demoTitle">APEX INFINITY — Animated Invocation Walkthrough</title>
+  <desc id="demoDesc">Illustrative animated terminal demonstrating a manual /apex-infinity lifecycle from preflight and FTS5 recall through Pareto strategy, R1 execution, and empirical calibration.</desc>
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090F"/>
+      <stop offset="100%" stop-color="#0D1322"/>
+    </linearGradient>
+    <linearGradient id="termBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#161F33"/>
+    </linearGradient>
+    <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Terminal Window -->
+  <rect width="1100" height="390" rx="14" fill="url(#termBg)" stroke="#29354F" stroke-width="1.5"/>
+  <path d="M 14 0 H 1086 A 14 14 0 0 1 1100 14 V 40 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="url(#termBar)"/>
+  <line x1="0" y1="40" x2="1100" y2="40" stroke="#222E46" stroke-width="1"/>
+
+  <!-- Window Dots -->
+  <circle cx="24" cy="20" r="6" fill="#EF4444" opacity="0.85"/>
+  <circle cx="44" cy="20" r="6" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="64" cy="20" r="6" fill="#10B981" opacity="0.85"/>
+  <text x="550" y="24" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">apex-infinity · illustrative invocation walkthrough (V18 · Schema v7.0)</text>
+
+  <!-- Animated Terminal Lines -->
+  <g transform="translate(28, 72)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <!-- Line 1: Command -->
+    <g opacity="1">
+      <text x="0" y="0" fill="#10B981" font-weight="700">$</text>
+      <text x="18" y="0" fill="#F8FAFC" font-weight="600">/apex-infinity "Refactor auth middleware without breaking session invariants"</text>
+      <rect x="652" y="-12" width="8" height="15" fill="#06B6D4">
+        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Line 2: Preflight (appears at 0.8s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.08;0.12;0.92;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="0" y="24" width="102" height="22" rx="5" fill="#0E2233" stroke="#06B6D4" stroke-opacity="0.5"/>
+      <text x="10" y="39" fill="#67E8F9" font-size="11.5" font-weight="700">PREFLIGHT</text>
+      <text x="116" y="39" fill="#CBD5E1">ACISO profile=<tspan fill="#93C5FD">BALANCED</tspan> · 10-bucket budget allocated · FTS5 recall: <tspan fill="#6EE7B7">3 vetted lessons</tspan></text>
+    </g>
+
+    <!-- Line 3: Specify (appears at 2.0s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.20;0.24;0.92;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="0" y="60" width="102" height="22" rx="5" fill="#111C36" stroke="#3B82F6" stroke-opacity="0.5"/>
+      <text x="18" y="75" fill="#93C5FD" font-size="11.5" font-weight="700">SPECIFY</text>
+      <text x="116" y="75" fill="#CBD5E1">cog-fsm initialized · formal spec locked (96 contracts v7.0) · assumptions explicit</text>
+    </g>
+
+    <!-- Line 4: Reason & Strategize (appears at 3.4s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.34;0.38;0.92;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="0" y="96" width="102" height="22" rx="5" fill="#1B1638" stroke="#8B5CF6" stroke-opacity="0.5"/>
+      <text x="9" y="111" fill="#C4B5FD" font-size="11.5" font-weight="700">STRATEGIZE</text>
+      <text x="116" y="111" fill="#CBD5E1">Pareto frontier pruned 2 dominated paths · Minimax Regret + UCB1 selected <tspan fill="#C4B5FD">single-path</tspan></text>
+    </g>
+
+    <!-- Line 5: Governed Execute (appears at 4.8s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.52;0.92;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="0" y="132" width="102" height="22" rx="5" fill="#211829" stroke="#F59E0B" stroke-opacity="0.5"/>
+      <text x="14" y="147" fill="#FCD34D" font-size="11.5" font-weight="700">EXECUTE</text>
+      <text x="116" y="147" fill="#CBD5E1">auth-fsm <tspan fill="#FCD34D">R1</tspan> gate cleared · surgical patch applied · hash-chained journal appended</text>
+    </g>
+
+    <!-- Line 6: Verify (appears at 6.2s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.62;0.66;0.92;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="0" y="168" width="102" height="22" rx="5" fill="#0C2421" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="19" y="183" fill="#6EE7B7" font-size="11.5" font-weight="700">VERIFY</text>
+      <text x="116" y="183" fill="#CBD5E1">Assurance graph invariants=<tspan fill="#6EE7B7">PASS</tspan> · security-scan=<tspan fill="#6EE7B7">0 findings</tspan> · zero-DB-create=<tspan fill="#6EE7B7">OK</tspan></text>
+    </g>
+
+    <!-- Line 7: Settle & Learn (appears at 7.4s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.74;0.78;0.92;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="0" y="204" width="102" height="22" rx="5" fill="#0E2233" stroke="#06B6D4" stroke-opacity="0.5"/>
+      <text x="19" y="219" fill="#67E8F9" font-size="11.5" font-weight="700">SETTLE</text>
+      <text x="116" y="219" fill="#CBD5E1">Experience stored (secrets/paths filtered) · calibration residual updated via <tspan fill="#67E8F9">n/(n+4)</tspan></text>
+    </g>
+  </g>
+
+  <!-- Animated Progress Bar at Bottom of Terminal -->
+  <rect x="28" y="344" width="1044" height="6" rx="3" fill="#172033"/>
+  <rect x="28" y="344" width="0" height="6" rx="3" fill="url(#progGrad)">
+    <animate attributeName="width" values="0;180;360;560;760;920;1044;1044;0" keyTimes="0;0.1;0.24;0.38;0.52;0.66;0.8;0.92;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="28" y="370" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">Illustrative execution trace · Read-only queries never create SQLite files · MIT Licensed</text>
+</svg>
