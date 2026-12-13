@@ -3,6 +3,7 @@
 
   const PLANES = {
     control: {
+      color: "#06b6d4",
       title: "1. Control & Assurance Plane",
       modules: ["scripts/apex-kernel.py", "scripts/v17/*", "scripts/apex_common.py"],
       boundary: "Authoritative deterministic gate; R0-R3 auth-fsm & 96 contracts (v7.0).",
@@ -14,6 +15,7 @@
       ]
     },
     world: {
+      color: "#3b82f6",
       title: "2. World & Evidence Plane",
       modules: ["scripts/apex-journal.py", "scripts/v14/temporal_world.py", "scripts/v15/*"],
       boundary: "Append-only hash-chained provenance; no unverified claims promoted.",
@@ -24,6 +26,7 @@
       ]
     },
     strategic: {
+      color: "#6366f1",
       title: "3. Strategic & Counterfactual Plane",
       modules: ["scripts/apex-kernel.py", "scripts/v16/*", "scripts/v14/causal_dynamics.py"],
       boundary: "Advisory decision analysis; never bypasses auth-fsm approval.",
@@ -34,6 +37,7 @@
       ]
     },
     agentic: {
+      color: "#8b5cf6",
       title: "4. Adaptive Agentic Orchestration Plane",
       modules: ["agents/roles.json", "scripts/efficiency/optimizers.py", "scripts/v11/*", "scripts/v13/*"],
       boundary: "Default single-path bias; skill-local roles with bounded SQLite leases.",
@@ -44,6 +48,7 @@
       ]
     },
     learning: {
+      color: "#10b981",
       title: "5. Persistent Learning & Calibration Plane",
       modules: ["scripts/apex-learn.py", "scripts/apex-ml.py", "37 SQLite indexes"],
       boundary: "Privacy-filtered storage; secrets, home paths, and raw transcripts blocked.",
@@ -54,6 +59,7 @@
       ]
     },
     aciso: {
+      color: "#f59e0b",
       title: "6. ACISO & Resource Economics Plane",
       modules: ["scripts/apex-cetie.py", "scripts/efficiency/profiles.py", "scripts/efficiency/token_budget.py"],
       boundary: "Internal ACISO subsystem; ASOS remains external and optional.",
@@ -125,12 +131,16 @@
   const detailModules = document.getElementById("plane-detail-modules");
   const detailPoints = document.getElementById("plane-detail-points");
 
+  const detailPanel = document.querySelector(".detail-panel");
   function selectPlane(key) {
     const data = PLANES[key];
     if (!data || !detailTitle) return;
     planeButtons.forEach((btn) => {
       btn.setAttribute("aria-selected", String(btn.dataset.plane === key));
     });
+    if (detailPanel && data.color) {
+      detailPanel.style.setProperty("--active-plane-color", data.color);
+    }
     detailTitle.textContent = data.title;
     detailBoundary.textContent = data.boundary;
     detailModules.innerHTML = data.modules
@@ -209,6 +219,22 @@
       startAutoPlay();
     }
   }
+
+  // Capability filter
+  const capFilterBtns = document.querySelectorAll("[data-cap-filter]");
+  const capCards = document.querySelectorAll(".cap-card");
+  capFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.capFilter;
+      capFilterBtns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn))
+      );
+      capCards.forEach((card) => {
+        const show = filter === "all" || card.dataset.capGroup === filter;
+        card.hidden = !show;
+      });
+    });
+  });
 
   // Timeline filter
   const timelineFilterBtns = document.querySelectorAll("[data-timeline-filter]");
