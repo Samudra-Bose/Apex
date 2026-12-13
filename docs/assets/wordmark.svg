@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 128" width="880" height="128" role="img" aria-labelledby="wmTitle">
+  <title id="wmTitle">APEX INFINITY</title>
+  <style>
+    .wm-title {
+      fill: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .wm-sub {
+      fill: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    @media (prefers-color-scheme: dark) {
+      .wm-title { fill: #f8fafc; }
+      .wm-sub { fill: #94a3b8; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Kinetic 6-Plane Emblem -->
+  <g transform="translate(158, 64)">
+    <g>
+      <circle cx="0" cy="0" r="36" fill="none" stroke="url(#wmGrad)" stroke-width="1.6" stroke-dasharray="6 6"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="28s" repeatCount="indefinite"/>
+    </g>
+    <polygon points="0,-24 20.8,-12 20.8,12 0,24 -20.8,12 -20.8,-12" fill="none" stroke="#3b82f6" stroke-opacity="0.65" stroke-width="1.4"/>
+    <circle cx="0" cy="-24" r="3.2" fill="#06b6d4"/>
+    <circle cx="20.8" cy="-12" r="3.2" fill="#3b82f6"/>
+    <circle cx="20.8" cy="12" r="3.2" fill="#6366f1"/>
+    <circle cx="0" cy="24" r="3.2" fill="#8b5cf6"/>
+    <circle cx="-20.8" cy="12" r="3.2" fill="#10b981"/>
+    <circle cx="-20.8" cy="-12" r="3.2" fill="#f59e0b"/>
+    <circle cx="0" cy="0" r="9" fill="url(#wmGrad)">
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Adaptive Wordmark -->
+  <text x="218" y="66" class="wm-title">APEX INFINITY</text>
+  <text x="220" y="96" class="wm-sub">V18 · PROOF-CARRYING COGNITIVE CONTROL PLANE</text>
+</svg>
