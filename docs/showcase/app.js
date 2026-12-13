@@ -157,6 +157,7 @@
   const stageNodes = document.querySelectorAll(".stage-node");
   const stageTitle = document.getElementById("lifecycle-stage-title");
   const stageSummary = document.getElementById("lifecycle-stage-summary");
+  const progressFill = document.getElementById("lifecycle-progress-fill");
   const playBtn = document.getElementById("lifecycle-toggle");
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let activeStage = 0;
@@ -171,8 +172,11 @@
     });
     const st = LIFECYCLE_STAGES[activeStage];
     if (stageTitle && stageSummary && st) {
-      stageTitle.textContent = `Stage ${activeStage + 1}: ${st.name}`;
+      stageTitle.textContent = `Phase ${activeStage + 1}: ${st.name}`;
       stageSummary.textContent = st.summary;
+    }
+    if (progressFill) {
+      progressFill.style.width = `${((activeStage + 1) / LIFECYCLE_STAGES.length) * 100}%`;
     }
   }
 
@@ -251,4 +255,67 @@
       });
     });
   });
+
+  // Hero Constellation clicks jump to Architecture plane
+  document.querySelectorAll(".constellation-node").forEach((node) => {
+    node.addEventListener("click", () => {
+      const planeKey = node.dataset.targetPlane;
+      if (planeKey) {
+        selectPlane(planeKey);
+        const arch = document.getElementById("architecture");
+        if (arch) arch.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+      }
+    });
+  });
+
+  // Copy quickstart commands
+  const copyBtn = document.getElementById("copy-quickstart");
+  const quickCode = document.getElementById("quickstart-code");
+  if (copyBtn && quickCode && navigator.clipboard) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(quickCode.textContent.trim());
+        copyBtn.textContent = "Copied!";
+        window.setTimeout(() => {
+          copyBtn.textContent = "Copy";
+        }, 1600);
+      } catch (_e) {
+        copyBtn.textContent = "Copy";
+      }
+    });
+  }
+
+  // Lightweight scroll reveal & navbar scrollspy
+  const sections = document.querySelectorAll("main section[id]");
+  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal-section").forEach((el) => revealObs.observe(el));
+
+    const spyObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navAnchors.forEach((a) => {
+              a.classList.toggle("is-current", a.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((sec) => spyObs.observe(sec));
+  } else {
+    document.querySelectorAll(".reveal-section").forEach((el) => el.classList.add("is-visible"));
+  }
 })();
