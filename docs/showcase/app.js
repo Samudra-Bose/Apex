@@ -1,0 +1,228 @@
+(() => {
+  "use strict";
+
+  const PLANES = {
+    control: {
+      title: "1. Control & Assurance Plane",
+      modules: ["scripts/apex-kernel.py", "scripts/v17/*", "scripts/apex_common.py"],
+      boundary: "Authoritative deterministic gate; R0-R3 auth-fsm & 96 contracts (v7.0).",
+      points: [
+        "Enforces finite-state invocation lifecycles (cog-fsm and auth-fsm).",
+        "Validates formal specifications, program manifests, and assurance graphs.",
+        "Enforces read-only zero-DB-create invariants on non-mutating queries.",
+        "Blocks unauthorized mutations and preserves bounded delegation containment."
+      ]
+    },
+    world: {
+      title: "2. World & Evidence Plane",
+      modules: ["scripts/apex-journal.py", "scripts/v14/temporal_world.py", "scripts/v15/*"],
+      boundary: "Append-only hash-chained provenance; no unverified claims promoted.",
+      points: [
+        "Records hash-chained audit events in SQLite with 0700/0600 permissions.",
+        "Tracks temporal world state, epistemic gaps, and belief contradictions.",
+        "Distinguishes verified observations from unsupported hypotheses."
+      ]
+    },
+    strategic: {
+      title: "3. Strategic & Counterfactual Plane",
+      modules: ["scripts/apex-kernel.py", "scripts/v16/*", "scripts/v14/causal_dynamics.py"],
+      boundary: "Advisory decision analysis; never bypasses auth-fsm approval.",
+      points: [
+        "Computes Pareto frontiers and Minimax Regret across competing strategies.",
+        "Evaluates Value of Information (VoI) and sensitivity before committing.",
+        "Tracks counterfactual prediction error against observed outcomes."
+      ]
+    },
+    agentic: {
+      title: "4. Adaptive Agentic Orchestration Plane",
+      modules: ["agents/roles.json", "scripts/efficiency/optimizers.py", "scripts/v11/*", "scripts/v13/*"],
+      boundary: "Default single-path bias; skill-local roles with bounded SQLite leases.",
+      points: [
+        "Runs cost-vs-gain checks (evaluate_agent_cost) before spawning subagents.",
+        "Uses skill-local role manifests (repo-architect, research-specialist, quality-verifier).",
+        "Enforces bounded SQLite leases and conflict detection across concurrent tasks."
+      ]
+    },
+    learning: {
+      title: "5. Persistent Learning & Calibration Plane",
+      modules: ["scripts/apex-learn.py", "scripts/apex-ml.py", "37 SQLite indexes"],
+      boundary: "Privacy-filtered storage; secrets, home paths, and raw transcripts blocked.",
+      points: [
+        "Separates raw invocation_experiences from vetted generalized learnings.",
+        "Retrieves prior lessons via composite FTS5 BM25 + applicability + health ranking.",
+        "Applies n/(n+4) empirical-Bayes shrinkage to prediction residuals and anti-bloat gates."
+      ]
+    },
+    aciso: {
+      title: "6. ACISO & Resource Economics Plane",
+      modules: ["scripts/apex-cetie.py", "scripts/efficiency/profiles.py", "scripts/efficiency/token_budget.py"],
+      boundary: "Internal ACISO subsystem; ASOS remains external and optional.",
+      points: [
+        "Selects from 7 execution profiles (NANO to MISSION_CRITICAL).",
+        "Allocates 9/10-bucket ACISO token budgets and 4-tier context packing.",
+        "Runs validated caching and stopping controllers to prevent context bloat."
+      ]
+    }
+  };
+
+  const LIFECYCLE_STAGES = [
+    {
+      name: "User Objective",
+      summary: "Explicit manual /apex-infinity invocation enters SKILL.md (<= 2500B) with user intent and workspace scope."
+    },
+    {
+      name: "Perception & Problem Modeling",
+      summary: "Preflight inspects workspace constraints, complexity profile (NANO..MISSION_CRITICAL), and risk tier."
+    },
+    {
+      name: "Belief & Cognitive State",
+      summary: "cog-fsm initializes structured beliefs, open unknowns, and explicit assumptions under schema v7.0."
+    },
+    {
+      name: "Memory & Knowledge",
+      summary: "Read-only FTS5 BM25 + applicability + health ranking retrieves eligible generalized lessons (zero DB creation)."
+    },
+    {
+      name: "Reasoning & Mathematical Analysis",
+      summary: "Evaluates hypotheses, causal dependencies, counterfactuals, and UCB1 method priors."
+    },
+    {
+      name: "Strategy Synthesis",
+      summary: "Pareto frontier and Minimax Regret compare alternative solution paths under 10-bucket ACISO budgets."
+    },
+    {
+      name: "Workflow Construction",
+      summary: "Builds formal specifications, program manifests, and single-path vs. bounded delegation plans."
+    },
+    {
+      name: "Governed Execution",
+      summary: "auth-fsm enforces R0-R3 authorization gates before any mutating command or delegation lease."
+    },
+    {
+      name: "Evidence & Verification",
+      summary: "Independent checks, runtime invariants, and skill-health / security-scan gates validate outcomes."
+    },
+    {
+      name: "Learning & Improvement",
+      summary: "settle records compact experiences, filters secrets/paths, and updates n/(n+4) shrinkage calibration."
+    }
+  ];
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  // Architecture Explorer
+  const planeButtons = document.querySelectorAll(".plane-btn");
+  const detailTitle = document.getElementById("plane-detail-title");
+  const detailBoundary = document.getElementById("plane-detail-boundary");
+  const detailModules = document.getElementById("plane-detail-modules");
+  const detailPoints = document.getElementById("plane-detail-points");
+
+  function selectPlane(key) {
+    const data = PLANES[key];
+    if (!data || !detailTitle) return;
+    planeButtons.forEach((btn) => {
+      btn.setAttribute("aria-selected", String(btn.dataset.plane === key));
+    });
+    detailTitle.textContent = data.title;
+    detailBoundary.textContent = data.boundary;
+    detailModules.innerHTML = data.modules
+      .map((m) => `<span class="chip">${m}</span>`)
+      .join("");
+    detailPoints.innerHTML = data.points.map((p) => `<li>${p}</li>`).join("");
+  }
+
+  planeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => selectPlane(btn.dataset.plane));
+  });
+
+  // Animated Lifecycle
+  const stageNodes = document.querySelectorAll(".stage-node");
+  const stageTitle = document.getElementById("lifecycle-stage-title");
+  const stageSummary = document.getElementById("lifecycle-stage-summary");
+  const playBtn = document.getElementById("lifecycle-toggle");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeStage = 0;
+  let timerId = null;
+
+  function setStage(idx) {
+    activeStage = idx % LIFECYCLE_STAGES.length;
+    stageNodes.forEach((node, i) => {
+      const active = i === activeStage;
+      node.classList.toggle("is-active", active);
+      node.setAttribute("aria-pressed", String(active));
+    });
+    const st = LIFECYCLE_STAGES[activeStage];
+    if (stageTitle && stageSummary && st) {
+      stageTitle.textContent = `Stage ${activeStage + 1}: ${st.name}`;
+      stageSummary.textContent = st.summary;
+    }
+  }
+
+  function stopAutoPlay() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    if (playBtn) {
+      playBtn.textContent = "Play demonstration";
+      playBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function startAutoPlay() {
+    if (prefersReduced) return;
+    stopAutoPlay();
+    timerId = window.setInterval(() => setStage(activeStage + 1), 2200);
+    if (playBtn) {
+      playBtn.textContent = "Pause demonstration";
+      playBtn.setAttribute("aria-pressed", "true");
+    }
+  }
+
+  stageNodes.forEach((node, idx) => {
+    node.addEventListener("click", () => {
+      stopAutoPlay();
+      setStage(idx);
+    });
+  });
+
+  if (playBtn) {
+    if (prefersReduced) {
+      playBtn.textContent = "Manual step mode (reduced motion)";
+      playBtn.disabled = true;
+    } else {
+      playBtn.addEventListener("click", () => {
+        if (timerId !== null) {
+          stopAutoPlay();
+        } else {
+          startAutoPlay();
+        }
+      });
+      startAutoPlay();
+    }
+  }
+
+  // Timeline filter
+  const timelineFilterBtns = document.querySelectorAll("[data-timeline-filter]");
+  const timelineItems = document.querySelectorAll(".timeline-item");
+  timelineFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.timelineFilter;
+      timelineFilterBtns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn))
+      );
+      timelineItems.forEach((item) => {
+        const show = filter === "all" || item.dataset.status === filter;
+        item.hidden = !show;
+      });
+    });
+  });
+})();
