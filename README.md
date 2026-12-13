@@ -1,49 +1,47 @@
-<div align="center">
-
-<a href="https://samudra-bose.github.io/Apex/">
-  <img src="docs/assets/wordmark.svg" alt="APEX INFINITY" width="680" />
-</a>
-
-<p>
-  <strong>Deterministic cognitive control, ACISO token economics &amp; privacy-filtered learning for coding agents.</strong>
+<p align="center">
+  <a href="https://samudra-bose.github.io/Apex/">
+    <img src="docs/assets/wordmark.svg" alt="APEX INFINITY" width="660" />
+  </a>
 </p>
 
-<p>
+<p align="center">
+  <strong>A proof-carrying cognitive control plane and token-budgeted orchestration skill for coding agents.</strong>
+</p>
+
+<p align="center">
   <a href="https://samudra-bose.github.io/Apex/">Live Showcase</a> &nbsp;&bull;&nbsp;
-  <a href="#quickstart">Quickstart</a> &nbsp;&bull;&nbsp;
-  <a href="#architecture">Architecture</a> &nbsp;&bull;&nbsp;
+  <a href="#install">Install</a> &nbsp;&bull;&nbsp;
+  <a href="#how-it-works">How it works</a> &nbsp;&bull;&nbsp;
   <a href="docs/README.md">Docs</a>
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/release-V18-0D1117?style=flat-square&labelColor=0D1117&color=3B82F6" alt="Release V18" />
-  <img src="https://img.shields.io/badge/schema-v7.0_(96_contracts)-0D1117?style=flat-square&labelColor=0D1117&color=06B6D4" alt="Schema v7.0" />
-  <img src="https://img.shields.io/badge/checks-1%2C221%2F1%2C221_passing-0D1117?style=flat-square&labelColor=0D1117&color=10B981" alt="1221/1221 Checks" />
-  <img src="https://img.shields.io/badge/deps-zero_(python_stdlib)-0D1117?style=flat-square&labelColor=0D1117&color=64748B" alt="Zero External Dependencies" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0D1117?style=flat-square&labelColor=0D1117&color=8B5CF6" alt="MIT License" /></a>
+<p align="center">
+  <img src="https://img.shields.io/badge/V18-Schema_v7.0-18181B?style=flat-square&labelColor=18181B&color=FF6B35" alt="V18 Schema v7.0" />
+  <img src="https://img.shields.io/badge/tests-1%2C221%2F1%2C221_passing-18181B?style=flat-square&labelColor=18181B&color=22C55E" alt="1221/1221 Passing" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181B?style=flat-square&labelColor=18181B&color=F59E0B" alt="MIT License" /></a>
 </p>
 
 <br />
 
-<a href="https://samudra-bose.github.io/Apex/">
-  <img src="docs/assets/apex-showcase.gif" alt="APEX INFINITY Interactive Control Plane Showcase" width="100%" />
-</a>
-
-</div>
+<p align="center">
+  <a href="https://samudra-bose.github.io/Apex/">
+    <img src="docs/assets/apex-showcase.gif" alt="APEX INFINITY Interactive Showcase" width="100%" />
+  </a>
+</p>
 
 <br />
 
-Most coding agents start editing files immediately—losing constraints, blowing through context budgets, and repeating past mistakes. **APEX INFINITY** wraps an explicit `/apex-infinity` control plane around agent runs using only the **Python 3.10+ standard library** and **SQLite FTS5**, with zero external dependencies or background daemons.
+Coding agents are good at writing patches, yet they routinely jump into edits before checking constraints, burn through context budgets, or repeat the same mistakes across sessions. **APEX INFINITY** wraps an explicit `/apex-infinity` lifecycle around agent runs using only the **Python 3.10+ standard library** and **SQLite FTS5**—no external packages, no background daemons, and no host lock-in.
 
-> **Scope:** **APEX INFINITY** is the standalone skill ([`skills/apex-infinity/`](skills/apex-infinity/)). **ACISO** is its built-in token-economics &amp; metacognitive subsystem ([`docs/ACISO.md`](docs/ACISO.md)). **ASOS** is external and optional (`depends_on_asos=false`).
+> **ACISO** is built into APEX INFINITY for token budgeting and metacognitive checks ([`docs/ACISO.md`](docs/ACISO.md)). **ASOS** is separate and optional (`depends_on_asos=false`).
 
-## Quickstart
+## Install
 
 ```bash
 npx skills add Samudra-Bose/Apex --skill apex-infinity -g
 ```
 
-Or install from source with transactional staging, automatic backup, and the full verification suite (`1,221/1,221` checks):
+Or install from a local clone and run the full `1,221`-check suite:
 
 ```bash
 git clone https://github.com/Samudra-Bose/Apex.git && cd Apex
@@ -52,28 +50,17 @@ bash scripts/verify-install.sh
 bash tests/run-all.sh
 ```
 
-Invoke `/apex-infinity` manually in **Gemini CLI** or **Antigravity** (verified), or **Claude Code / Codex CLI / Cursor / Windsurf** (Agent Skills layout compatible).
+Invoke `/apex-infinity` manually in **Gemini CLI** or **Antigravity** (verified), or **Claude Code / Codex CLI / Cursor / Windsurf** (standard Agent Skills layout).
 
-## What's Inside
+## How it works
 
-| Layer | How It Works |
-| :--- | :--- |
-| **Finite-State Control** | Enforces `cog-fsm` &amp; `auth-fsm` (`R0`–`R3`) across `96` canonical contracts (`SCHEMA_VERSION = "7.0"`). |
-| **ACISO Token Budgets** | Scales depth across `NANO`–`MISSION_CRITICAL` profiles, 4-tier context packing, and 10-bucket budgets. |
-| **Decision &amp; Empirical Math** | Prunes dominated plans via Pareto frontiers &amp; Minimax Regret, routes with UCB1, and calibrates residuals via `n/(n+4)` shrinkage. |
-| **Privacy-Filtered FTS5** | Separates raw `invocation_experiences` from vetted `learnings`, ranked by BM25 + applicability + health (`0700`/`0600` WAL). |
-| **Read-Only Guarantees** | Non-mutating queries never create missing SQLite files; secrets, private paths, and raw transcripts are blocked. |
-
-## Architecture
-
-One control plane ([`apex-kernel.py`](skills/apex-infinity/scripts/apex-kernel.py)) and shared primitive library ([`apex_common.py`](skills/apex-infinity/scripts/apex_common.py)) coordinate six cooperating planes while lazy-loading `V11`–`V17` modules on demand.
-
-<p align="center">
-  <img src="docs/assets/architecture.svg" alt="APEX INFINITY Six-Plane Architecture" width="100%" />
-</p>
+- **Finite-state control:** [`apex-kernel.py`](skills/apex-infinity/scripts/apex-kernel.py) enforces `cog-fsm` and `auth-fsm` (`R0`–`R3`) transitions across `96` canonical schema contracts (`v7.0`). Read-only queries never create missing SQLite files.
+- **Token economics:** [`apex-cetie.py`](skills/apex-infinity/scripts/apex-cetie.py) scales depth across `NANO` to `MISSION_CRITICAL` profiles, 4-tier context packing, and 10-bucket ACISO budgets.
+- **Decision math & calibration:** Prunes dominated plans with Pareto frontiers and Minimax Regret, routes methods via UCB1, and dampens small-sample residual bias using `n/(n+4)` empirical-Bayes shrinkage ([`apex-ml.py`](skills/apex-infinity/scripts/apex-ml.py)).
+- **Privacy-filtered memory:** [`apex-learn.py`](skills/apex-infinity/scripts/apex-learn.py) separates raw `invocation_experiences` from vetted `learnings`, ranks recall via SQLite FTS5 BM25 + applicability + health (`0700`/`0600` WAL), and strips secrets, private OS paths, and raw transcripts.
 
 <details>
-<summary>Inspect module map, V1–V18 evolution, and host compatibility</summary>
+<summary>Architecture, V1–V18 history, and host compatibility</summary>
 
 ### Six-Plane Module Map
 
@@ -108,4 +95,4 @@ One control plane ([`apex-kernel.py`](skills/apex-infinity/scripts/apex-kernel.p
 
 ## Documentation
 
-[**Interactive Showcase**](https://samudra-bose.github.io/Apex/) · [**Documentation Hub**](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [ACISO](docs/ACISO.md) · [Usage](docs/USAGE.md) · [CLI Reference](docs/CLI_REFERENCE.md) · [Learning](docs/LEARNING.md) · [Evaluation](docs/EVALUATION.md) · [Security](docs/SECURITY_MODEL.md) · [Contributing](CONTRIBUTING.md) · [**MIT License**](LICENSE)
+[**Interactive Showcase**](https://samudra-bose.github.io/Apex/) · [**Docs Hub**](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [ACISO](docs/ACISO.md) · [Usage](docs/USAGE.md) · [CLI](docs/CLI_REFERENCE.md) · [Learning](docs/LEARNING.md) · [Evaluation](docs/EVALUATION.md) · [Security](docs/SECURITY_MODEL.md) · [Contributing](CONTRIBUTING.md) · [**MIT License**](LICENSE)

@@ -3,7 +3,7 @@
 
   const PLANES = {
     control: {
-      color: "#06b6d4",
+      color: "#ff6b35",
       title: "1. Control & Assurance Plane",
       modules: ["scripts/apex-kernel.py", "scripts/v17/*", "scripts/apex_common.py"],
       boundary: "Authoritative deterministic gate; R0-R3 auth-fsm & 96 contracts (v7.0).",
@@ -15,7 +15,7 @@
       ]
     },
     world: {
-      color: "#3b82f6",
+      color: "#f59e0b",
       title: "2. World & Evidence Plane",
       modules: ["scripts/apex-journal.py", "scripts/v14/temporal_world.py", "scripts/v15/*"],
       boundary: "Append-only hash-chained provenance; no unverified claims promoted.",
@@ -26,7 +26,7 @@
       ]
     },
     strategic: {
-      color: "#6366f1",
+      color: "#fb923c",
       title: "3. Strategic & Counterfactual Plane",
       modules: ["scripts/apex-kernel.py", "scripts/v16/*", "scripts/v14/causal_dynamics.py"],
       boundary: "Advisory decision analysis; never bypasses auth-fsm approval.",
@@ -37,7 +37,7 @@
       ]
     },
     agentic: {
-      color: "#8b5cf6",
+      color: "#22c55e",
       title: "4. Adaptive Agentic Orchestration Plane",
       modules: ["agents/roles.json", "scripts/efficiency/optimizers.py", "scripts/v11/*", "scripts/v13/*"],
       boundary: "Default single-path bias; skill-local roles with bounded SQLite leases.",
@@ -48,7 +48,7 @@
       ]
     },
     learning: {
-      color: "#10b981",
+      color: "#eab308",
       title: "5. Persistent Learning & Calibration Plane",
       modules: ["scripts/apex-learn.py", "scripts/apex-ml.py", "37 SQLite indexes"],
       boundary: "Privacy-filtered storage; secrets, home paths, and raw transcripts blocked.",
@@ -59,7 +59,7 @@
       ]
     },
     aciso: {
-      color: "#f59e0b",
+      color: "#f43f5e",
       title: "6. ACISO & Resource Economics Plane",
       modules: ["scripts/apex-cetie.py", "scripts/efficiency/profiles.py", "scripts/efficiency/token_budget.py"],
       boundary: "Internal ACISO subsystem; ASOS remains external and optional.",
@@ -396,7 +396,7 @@
     let isHeroVisible = true;
     let rafHandle = null;
 
-    const palette = ["#06b6d4", "#3b82f6", "#8b5cf6", "#10b981"];
+    const palette = ["#ff6b35", "#f59e0b", "#22c55e", "#f43f5e"];
     const nodes = Array.from({ length: 34 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -456,7 +456,7 @@
             const dy = py - qy;
             const dist = Math.hypot(dx, dy);
             if (dist < 145) {
-              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 145) * 0.22})`;
+              ctx.strokeStyle = `rgba(255, 107, 53, ${(1 - dist / 145) * 0.2})`;
               ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(px, py);
@@ -467,7 +467,7 @@
 
           const pd = Math.hypot(px - pointer.x, py - pointer.y);
           if (pd < 170) {
-            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - pd / 170) * 0.38})`;
+            ctx.strokeStyle = `rgba(245, 158, 11, ${(1 - pd / 170) * 0.38})`;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(px, py);
