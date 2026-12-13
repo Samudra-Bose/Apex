@@ -307,6 +307,7 @@
       budget: "2,400 tokens (minimal)",
       math: "Single-path fast skip · 0 subagents",
       gate: "Read-only Zero-DB-Create",
+      cli: "apex-cetie preflight --profile NANO -> 0 DB writes · fast pass (0.4ms)",
       phase: 3
     },
     feature: {
@@ -314,6 +315,7 @@
       budget: "10-bucket ACISO · 4-tier cap",
       math: "UCB1 + FTS5 BM25+Health Top-3",
       gate: "cog-fsm + Skill Health Verified",
+      cli: "apex-kernel reason --ucb1 -> top-3 lessons recalled · cog-fsm OK",
       phase: 5
     },
     critical: {
@@ -321,6 +323,7 @@
       budget: "Full Spec + Bounded Lease",
       math: "Pareto + Minimax Regret + n/(n+4)",
       gate: "auth-fsm R2 + Assurance Graph",
+      cli: "apex-kernel verify --auth R2 -> assurance graph + n/(n+4) settled",
       phase: 7
     }
   };
@@ -330,6 +333,7 @@
   const simBudget = document.getElementById("sim-budget");
   const simMath = document.getElementById("sim-math");
   const simGate = document.getElementById("sim-gate");
+  const simCli = document.getElementById("sim-cli-line");
 
   simButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -340,6 +344,7 @@
       if (simBudget) simBudget.textContent = s.budget;
       if (simMath) simMath.textContent = s.math;
       if (simGate) simGate.textContent = s.gate;
+      if (simCli) simCli.textContent = s.cli;
       stopAutoPlay();
       setStage(s.phase);
     });
@@ -379,5 +384,106 @@
       { rootMargin: "-35% 0px -55% 0px" }
     );
     sections.forEach((sec) => spyObs.observe(sec));
+  }
+  // Lightweight Hero Cognitive Particle Mesh (disabled under reduced motion)
+  const canvas = document.getElementById("hero-canvas");
+  if (canvas && !prefersReduced) {
+    const ctx = canvas.getContext("2d");
+    const heroEl = document.getElementById("top");
+    let width = 0;
+    let height = 0;
+    let pointer = { x: -9999, y: -9999 };
+    let isHeroVisible = true;
+    let rafHandle = null;
+
+    const palette = ["#06b6d4", "#3b82f6", "#8b5cf6", "#10b981"];
+    const nodes = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00055,
+      vy: (Math.random() - 0.5) * 0.00055,
+      r: 1.6 + (i % 3) * 0.65,
+      color: palette[i % palette.length]
+    }));
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth || 1200;
+      height = canvas.clientHeight || 560;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    if (heroEl) {
+      heroEl.addEventListener("pointermove", (e) => {
+        const rect = heroEl.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+      });
+      heroEl.addEventListener("pointerleave", () => {
+        pointer.x = -9999;
+        pointer.y = -9999;
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          isHeroVisible = entries[0].isIntersecting;
+        }).observe(heroEl);
+      }
+    }
+
+    function tick() {
+      if (isHeroVisible && width > 0 && height > 0) {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > 1) n.vx *= -1;
+          if (n.y < 0 || n.y > 1) n.vy *= -1;
+
+          const px = n.x * width;
+          const py = n.y * height;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const qx = m.x * width;
+            const qy = m.y * height;
+            const dx = px - qx;
+            const dy = py - qy;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 145) {
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 145) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(px, py);
+              ctx.lineTo(qx, qy);
+              ctx.stroke();
+            }
+          }
+
+          const pd = Math.hypot(px - pointer.x, py - pointer.y);
+          if (pd < 170) {
+            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - pd / 170) * 0.38})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = n.color;
+          ctx.beginPath();
+          ctx.arc(px, py, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      rafHandle = window.requestAnimationFrame(tick);
+    }
+
+    rafHandle = window.requestAnimationFrame(tick);
   }
 })();
