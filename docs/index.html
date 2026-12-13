@@ -64,18 +64,36 @@
 
         <aside class="hero-card" aria-label="Interactive architecture topology and baseline specs">
           <svg class="hero-constellation" viewBox="0 0 360 256" role="img" aria-label="Interactive six-plane cognitive constellation">
+            <defs>
+              <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45"/>
+                <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="180" cy="128" r="56" fill="url(#coreHalo)"/>
             <g class="orbit-ring">
-              <circle cx="180" cy="128" r="96" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="5 6"/>
+              <circle cx="180" cy="128" r="98" fill="none" stroke="#334155" stroke-width="1.1" stroke-dasharray="6 7"/>
             </g>
-            <circle cx="180" cy="128" r="68" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+            <g class="orbit-ring-reverse">
+              <circle cx="180" cy="128" r="68" fill="none" stroke="#3b82f6" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="3 8"/>
+            </g>
 
             <!-- Animated flow spokes -->
-            <line class="flow-spoke" x1="180" y1="36" x2="180" y2="96" stroke="#06b6d4" stroke-width="1.6"/>
-            <line class="flow-spoke" x1="260" y1="82" x2="208" y2="112" stroke="#3b82f6" stroke-width="1.6"/>
-            <line class="flow-spoke" x1="260" y1="174" x2="208" y2="144" stroke="#6366f1" stroke-width="1.6"/>
-            <line class="flow-spoke" x1="180" y1="220" x2="180" y2="160" stroke="#8b5cf6" stroke-width="1.6"/>
-            <line class="flow-spoke" x1="100" y1="174" x2="152" y2="144" stroke="#10b981" stroke-width="1.6"/>
-            <line class="flow-spoke" x1="100" y1="82" x2="152" y2="112" stroke="#f59e0b" stroke-width="1.6"/>
+            <line class="flow-spoke" x1="180" y1="36" x2="180" y2="96" stroke="#06b6d4" stroke-width="1.8"/>
+            <line class="flow-spoke" x1="260" y1="82" x2="208" y2="112" stroke="#3b82f6" stroke-width="1.8"/>
+            <line class="flow-spoke" x1="260" y1="174" x2="208" y2="144" stroke="#6366f1" stroke-width="1.8"/>
+            <line class="flow-spoke" x1="180" y1="220" x2="180" y2="160" stroke="#8b5cf6" stroke-width="1.8"/>
+            <line class="flow-spoke" x1="100" y1="174" x2="152" y2="144" stroke="#10b981" stroke-width="1.8"/>
+            <line class="flow-spoke" x1="100" y1="82" x2="152" y2="112" stroke="#f59e0b" stroke-width="1.8"/>
+
+            <!-- Live SVG telemetry packets orbiting nodes -->
+            <circle r="3" fill="#67e8f9">
+              <animateMotion path="M 180,36 L 180,128 L 260,82 L 180,128 L 100,174 L 180,128 Z" dur="6s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="3" fill="#c4b5fd">
+              <animateMotion path="M 260,174 L 180,128 L 180,220 L 180,128 L 100,82 L 180,128 Z" dur="6s" repeatCount="indefinite"/>
+            </circle>
 
             <!-- Kernel Core -->
             <circle cx="180" cy="128" r="32" fill="#0b1324" stroke="#3b82f6" stroke-width="1.6"/>
@@ -120,7 +138,7 @@
     </section>
 
     <!-- B. Interactive Architecture Explorer -->
-    <section id="architecture" class="reveal-section">
+    <section id="architecture">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">ARCHITECTURE EXPLORER</p>
@@ -182,7 +200,7 @@
     </section>
 
     <!-- C. Animated Intelligence Lifecycle -->
-    <section id="lifecycle" class="reveal-section">
+    <section id="lifecycle">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">INTELLIGENCE LIFECYCLE</p>
@@ -253,7 +271,7 @@
     </section>
 
     <!-- D. Capability Explorer -->
-    <section id="capabilities" class="reveal-section">
+    <section id="capabilities">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">CAPABILITY EXPLORER</p>
@@ -264,6 +282,65 @@
         <figure style="margin: 0 0 1.5rem;">
           <img src="assets/engines-and-math.svg" alt="APEX INFINITY Cognitive Engines and Mathematical Foundations" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
         </figure>
+
+        <div class="visual-charts-grid">
+          <div class="visual-chart-card">
+            <h3>Empirical-Bayes Shrinkage Curve: n / (n + 4)</h3>
+            <p>Dampens small-sample confidence bias before trusting residual updates.</p>
+            <svg viewBox="0 0 420 155" width="100%" role="img" aria-label="Empirical-Bayes shrinkage curve showing weight from n=1 to n=20">
+              <defs>
+                <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#06b6d4"/>
+                  <stop offset="55%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+                <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="125" x2="400" y2="125" stroke="#334155" stroke-width="1"/>
+              <line x1="40" y1="20" x2="40" y2="125" stroke="#334155" stroke-width="1"/>
+              <line x1="40" y1="72.5" x2="400" y2="72.5" stroke="#1e293b" stroke-dasharray="4 4"/>
+              <path d="M 40 125 L 58 104 L 94 83 L 130 72.5 L 184 60 L 256 49 L 328 42 L 400 37.5 L 400 125 Z" fill="url(#areaGrad)"/>
+              <path d="M 40 125 L 58 104 L 94 83 L 130 72.5 L 184 60 L 256 49 L 328 42 L 400 37.5" fill="none" stroke="url(#curveGrad)" stroke-width="2.5"/>
+              <circle cx="58" cy="104" r="3.5" fill="#06b6d4"/>
+              <circle cx="130" cy="72.5" r="4" fill="#3b82f6"/>
+              <circle cx="400" cy="37.5" r="4" fill="#10b981"/>
+              <text x="12" y="26" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">1.0</text>
+              <text x="12" y="75" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">0.5</text>
+              <text x="44" y="140" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9">n=1 (0.20)</text>
+              <text x="115" y="140" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="9">n=4 (0.50)</text>
+              <text x="342" y="140" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="9">n=20 (0.83)</text>
+            </svg>
+          </div>
+
+          <div class="visual-chart-card">
+            <h3>ACISO Context &amp; Token Budget Allocation</h3>
+            <p>Bounded allocation prevents uncontrolled prompt inflation across tiers.</p>
+            <svg viewBox="0 0 420 155" width="100%" role="img" aria-label="Horizontal bars showing ACISO budget distribution across control, context, tools, and verification">
+              <text x="8" y="30" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">Kernel &amp; FSM Spec</text>
+              <rect x="152" y="19" width="248" height="14" rx="4" fill="#1e293b"/>
+              <rect x="152" y="19" width="76" height="14" rx="4" fill="#06b6d4"/>
+              <text x="236" y="30" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="10">Contract-bounded</text>
+
+              <text x="8" y="62" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">FTS5 Memory Recall</text>
+              <rect x="152" y="51" width="248" height="14" rx="4" fill="#1e293b"/>
+              <rect x="152" y="51" width="112" height="14" rx="4" fill="#3b82f6"/>
+              <text x="272" y="62" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10">Top-k BM25+Health</text>
+
+              <text x="8" y="94" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">Pareto / Regret Math</text>
+              <rect x="152" y="83" width="248" height="14" rx="4" fill="#1e293b"/>
+              <rect x="152" y="83" width="144" height="14" rx="4" fill="#8b5cf6"/>
+              <text x="304" y="94" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10">Local Stdlib</text>
+
+              <text x="8" y="126" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">Assurance &amp; Verify</text>
+              <rect x="152" y="115" width="248" height="14" rx="4" fill="#1e293b"/>
+              <rect x="152" y="115" width="186" height="14" rx="4" fill="#10b981"/>
+              <text x="344" y="126" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10">Fail-closed</text>
+            </svg>
+          </div>
+        </div>
 
         <div class="filter-row" role="group" aria-label="Filter capability domains">
           <button class="filter-btn" type="button" data-cap-filter="all" aria-pressed="true">All domains (10)</button>
@@ -318,7 +395,7 @@
     </section>
 
     <!-- E. Evolution Timeline -->
-    <section id="evolution" class="reveal-section">
+    <section id="evolution">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">EVOLUTION TIMELINE</p>
@@ -382,7 +459,7 @@
     </section>
 
     <!-- F. Documentation, Quickstart & Community -->
-    <section id="docs" class="reveal-section">
+    <section id="docs">
       <div class="container">
         <div class="section-header" id="quickstart">
           <p class="section-kicker">QUICKSTART &amp; DOCUMENTATION</p>
@@ -429,7 +506,7 @@ bash tests/run-all.sh</code></pre>
 
   <footer class="site-footer">
     <div class="container">
-      <p style="margin: 0;">APEX INFINITY (V18 Stage 26) · Pure Python 3.10+ Stdlib &amp; SQLite FTS5 · <a href="../CONTRIBUTING.md">Contributing</a> · <a href="../SECURITY.md">Security Policy</a> · <a href="../LICENSE">License Status</a></p>
+      <p style="margin: 0;">APEX INFINITY (V18) · Pure Python 3.10+ Stdlib &amp; SQLite FTS5 · <a href="../CONTRIBUTING.md">Contributing</a> · <a href="../SECURITY.md">Security Policy</a> · <a href="../LICENSE">MIT License</a></p>
     </div>
   </footer>
 
