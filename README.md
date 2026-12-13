@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Schema-v7.0%20(96%20Contracts)-8B5CF6?style=flat-square" alt="Schema v7.0 - 96 Contracts" />
   <img src="https://img.shields.io/badge/Runtime-Python%203.10%2B%20Stdlib%20%7C%20SQLite%20FTS5-06B6D4?style=flat-square" alt="Python 3.10+ Stdlib" />
   <img src="https://img.shields.io/badge/Verification-1%2C221%2F1%2C221%20Checks%20Passing-10B981?style=flat-square" alt="1221/1221 Checks Passing" />
-  <img src="https://img.shields.io/badge/License-Pending%20MIT%20Approval-64748B?style=flat-square" alt="License Pending Approval" />
+  <img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="License MIT" />
 </p>
 
 <p>
@@ -178,4 +178,4 @@ Invoke `/apex-infinity` manually inside **Gemini CLI** or **Antigravity** (verif
 - **Status**: `V18 (Stage 26)` is verified (`1,221/1,221` checks passing on synthetic & operational fixtures; APEX does not fine-tune LLM weights).
 - **Contributing**: See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`DEVELOPMENT.md`](docs/DEVELOPMENT.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - **Security**: Report vulnerabilities privately via [`SECURITY.md`](SECURITY.md).
-- **Licensing**: Copyright ownership and dependency provenance have been audited ([`LICENSING_DECISION.md`](LICENSING_DECISION.md)). Public MIT licensing is prepared and awaiting explicit owner sign-off in [`LICENSE`](LICENSE).
+- **Licensing**: Released under the [MIT License](LICENSE) ([`LICENSING_DECISION.md`](LICENSING_DECISION.md)).

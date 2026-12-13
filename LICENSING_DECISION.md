@@ -1,6 +1,6 @@
 # Licensing Decision Record
 
-**Status:** Provenance Audit Passed — MIT License Prepared (Pending Explicit Owner Sign-Off on `LICENSE`)
+**Status:** Approved & Published (`MIT` — `Copyright (c) 2026 Samudra-Bose`)
 
 ---
 
