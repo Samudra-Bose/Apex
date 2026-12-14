@@ -288,6 +288,9 @@ export const CAPABILITIES = [
     version: "V1-V18",
     summary: "Single executive kernel enforcing cog-fsm, auth-fsm (R0-R3), 96 canonical contracts (v7.0), and lazy v11-v17 loading.",
     modules: "scripts/apex-kernel.py, schemas/contracts.v7.json",
+    docLabel: "Architecture Guide",
+    docHref: "ARCHITECTURE.md",
+    dependsOn: ["cap-assurance"],
     limit: "Pure Python stdlib CLI; does not modify LLM model weights."
   },
   {
@@ -298,6 +301,9 @@ export const CAPABILITIES = [
     version: "V18",
     summary: "7 complexity profiles (NANO..MISSION_CRITICAL), 4-tier context packing, 10-bucket budgets, and aciso-metacog stopping.",
     modules: "scripts/apex-cetie.py, scripts/efficiency/*",
+    docLabel: "ACISO Subsystem",
+    docHref: "ACISO.md",
+    dependsOn: ["cap-kernel"],
     limit: "Heuristic token estimation (optional tiktoken not bundled)."
   },
   {
@@ -308,6 +314,9 @@ export const CAPABILITIES = [
     version: "V16",
     summary: "Multi-objective dominance filtering, worst-case regret minimization, and Value of Information sensitivity checks.",
     modules: "scripts/v16/analysis.py",
+    docLabel: "CLI Reference",
+    docHref: "CLI_REFERENCE.md",
+    dependsOn: ["cap-kernel"],
     limit: "Operates on finite scored alternatives supplied by the task."
   },
   {
@@ -318,6 +327,9 @@ export const CAPABILITIES = [
     version: "V11-V18",
     summary: "Upper Confidence Bound method routing and empirical-Bayes n/(n+4) shrinkage on signed prediction residuals.",
     modules: "scripts/apex-ml.py",
+    docLabel: "Learning System",
+    docHref: "LEARNING.md",
+    dependsOn: ["cap-fts5", "cap-decision"],
     limit: "Online tabular calibration; not gradient-based deep learning."
   },
   {
@@ -328,6 +340,9 @@ export const CAPABILITIES = [
     version: "V18",
     summary: "Separates raw invocation_experiences from vetted learnings; ranks via BM25 + applicability + health across 37 SQLite indexes.",
     modules: "scripts/apex-learn.py",
+    docLabel: "Learning System",
+    docHref: "LEARNING.md",
+    dependsOn: ["cap-assurance"],
     limit: "Lexical BM25 + metadata ranking; no external vector DB."
   },
   {
@@ -338,6 +353,9 @@ export const CAPABILITIES = [
     version: "V17",
     summary: "Formal task specifications, program manifests, runtime invariant checks, and bounded skill-local delegation.",
     modules: "scripts/v17/*, agents/roles.json",
+    docLabel: "Security Model",
+    docHref: "SECURITY_MODEL.md",
+    dependsOn: [],
     limit: "Verifies deterministic contracts; probabilistic reasoning remains empirical."
   },
   {
@@ -348,6 +366,9 @@ export const CAPABILITIES = [
     version: "V14-V15",
     summary: "Temporal state tracking, epistemic gap discovery, contradiction checks, and counterfactual error tracking.",
     modules: "scripts/v14/*, scripts/v15/*",
+    docLabel: "Evaluation Lab",
+    docHref: "EVALUATION.md",
+    dependsOn: ["cap-kernel"],
     limit: "Structured state models; not a general physics simulator."
   },
   {
@@ -358,6 +379,9 @@ export const CAPABILITIES = [
     version: "V20-V33",
     summary: "Experimental bitemporal memory, belief-space control, active-set QP, HMM, Factor Graph, and DRO research modules.",
     modules: "Isolated candidate workspace (not in public Apex repo)",
+    docLabel: "Release History",
+    docHref: "RELEASE_HISTORY.md",
+    dependsOn: [],
     limit: "Candidate research only — NOT part of the public V18 release."
   }
 ];

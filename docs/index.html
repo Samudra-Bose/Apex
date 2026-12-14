@@ -312,7 +312,10 @@
         </div>
 
         <div class="cap-toolbar">
-          <input id="cap-search" class="search-input" type="search" placeholder="Search capabilities, modules, versions..." aria-label="Search capabilities" />
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+            <input id="cap-search" class="search-input" type="search" placeholder="Search capabilities, modules, versions..." aria-label="Search capabilities" />
+            <span id="cap-count" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);"></span>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" role="group" aria-label="Filter release status">
             <button class="pill-btn" type="button" data-atlas-filter="all" aria-pressed="true">All</button>
             <button class="pill-btn" type="button" data-atlas-filter="public" aria-pressed="false">Public &amp; Verified (V1–V18)</button>
@@ -320,19 +323,45 @@
           </div>
         </div>
 
-        <div class="atlas-table-wrap">
-          <table class="atlas-table">
-            <thead>
-              <tr>
-                <th>Capability &amp; Modules</th>
-                <th>Version</th>
-                <th>Status</th>
-                <th>Summary</th>
-                <th>Technical Limit</th>
-              </tr>
-            </thead>
-            <tbody id="cap-atlas-body"></tbody>
-          </table>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.15rem;" role="group" aria-label="Filter capability category">
+          <button class="pill-btn" type="button" data-cap-cat="all" aria-pressed="true">All categories</button>
+          <button class="pill-btn" type="button" data-cap-cat="control" aria-pressed="false">Control</button>
+          <button class="pill-btn" type="button" data-cap-cat="economics" aria-pressed="false">Economics</button>
+          <button class="pill-btn" type="button" data-cap-cat="math" aria-pressed="false">Math &amp; Causal</button>
+          <button class="pill-btn" type="button" data-cap-cat="memory" aria-pressed="false">Memory</button>
+          <button class="pill-btn" type="button" data-cap-cat="assurance" aria-pressed="false">Assurance</button>
+          <button class="pill-btn" type="button" data-cap-cat="candidate" aria-pressed="false">Candidate</button>
+        </div>
+
+        <div class="atlas-workbench">
+          <div id="cap-atlas-list" class="atlas-list" role="listbox" aria-label="Capabilities list"></div>
+
+          <aside class="atlas-inspector" aria-live="polite">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+              <span id="cap-det-ver" style="font-family:var(--font-mono);font-size:0.76rem;color:#fdba74;"></span>
+              <span id="cap-det-badge" class="badge-pub"></span>
+            </div>
+            <h3 id="cap-det-name" style="margin-bottom:0.55rem;"></h3>
+            <p id="cap-det-summary" style="color:#e4e4e7;font-size:0.93rem;"></p>
+
+            <div class="atlas-meta-grid">
+              <div>
+                <strong style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);display:block;margin-bottom:0.2rem;">IMPLEMENTATION MODULES</strong>
+                <code id="cap-det-modules"></code>
+              </div>
+              <div>
+                <strong style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);display:block;margin-bottom:0.35rem;">VERIFIED DEPENDENCIES</strong>
+                <div id="cap-det-deps" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+              </div>
+            </div>
+
+            <div class="boundary-box" style="border-left-color:var(--accent-amber);margin-bottom:0.9rem;">
+              <strong style="display:block;font-family:var(--font-mono);font-size:0.74rem;color:#fde68a;margin-bottom:0.25rem;">TECHNICAL LIMITATION</strong>
+              <span id="cap-det-limit"></span>
+            </div>
+
+            <a id="cap-det-doc" class="btn btn-secondary" href="ARCHITECTURE.md">Open Architecture Guide -&gt;</a>
+          </aside>
         </div>
       </div>
     </section>
