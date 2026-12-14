@@ -56,6 +56,10 @@ export function initCapabilityAtlas() {
           btn.addEventListener("click", () => {
             const targetCap = byId[btn.dataset.jumpCap];
             if (targetCap) {
+              activeCat = "all";
+              activeStatus = "all";
+              catBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.capCat === "all")));
+              statusBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.atlasFilter === "all")));
               renderInspector(targetCap);
               renderList();
             }
