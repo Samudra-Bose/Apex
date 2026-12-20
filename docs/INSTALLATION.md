@@ -50,7 +50,7 @@ bash tests/eval-lab.sh
 ```
 
 Expected health output:
-- `SKILL: apex-infinity (bytes=2492, self_contained=true, depends_on_asos=false)`
+- `SKILL: apex-infinity (bytes=2115, self_contained=true, depends_on_asos=false)`
 - `CONTRACTS: 96 schema=contracts.v7.json`
 - `DANGLING_SYMLINKS: 0`
 
@@ -59,6 +59,7 @@ Expected health output:
 From the repository root:
 
 ```bash
+python3 skills/apex-infinity/scripts/apex.py health --format human
 python3 skills/apex-infinity/scripts/apex-kernel.py --help
 python3 skills/apex-infinity/scripts/apex-cetie.py --help
 bash skills/apex-infinity/scripts/skill-health.sh

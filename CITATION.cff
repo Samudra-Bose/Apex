@@ -3,11 +3,11 @@ title: "APEX INFINITY"
 message: "If you reference this software or architecture, please cite it using the metadata below."
 type: software
 abstract: >-
-  APEX INFINITY (V18, Stage 26) is a self-contained, manually invoked cognitive intelligence
-  and proof-carrying assurance architecture integrating ACISO (Autonomous Cognitive Intelligence
-  & Strategic Orchestration), resource-aware token budgeting, privacy-filtered cross-invocation
-  experience learning, empirical-Bayes prediction calibration, and deterministic verification gates.
-version: "V18-Stage26"
+  APEX INFINITY (V1-V40 / Project Chrysalis) is a self-contained, manually invoked
+  cognitive intelligence, formal verification, bounded SyGuS repair, cache-aware token
+  compression, and proof-carrying assurance architecture for coding agents built purely on
+  the Python 3.10+ standard library and SQLite FTS5.
+version: "V40-Chrysalis"
 repository-code: "https://github.com/Samudra-Bose/Apex"
 license: MIT
 authors:

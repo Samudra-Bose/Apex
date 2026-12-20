@@ -373,15 +373,15 @@ export const CAPABILITIES = [
   },
   {
     id: "cap-omega",
-    name: "Omega Cognitive OS & V20-V33 Engines",
+    name: "Omega Cognitive, Synthesis & Token OS (V20–V40)",
     category: "candidate",
-    status: "candidate",
-    version: "V20-V33",
-    summary: "Experimental bitemporal memory, belief-space control, active-set QP, HMM, Factor Graph, and DRO research modules.",
-    modules: "Isolated candidate workspace (not in public Apex repo)",
-    docLabel: "Release History",
-    docHref: "RELEASE_HISTORY.md",
-    dependsOn: [],
-    limit: "Candidate research only — NOT part of the public V18 release."
+    status: "public",
+    version: "V20–V40",
+    summary: "Unified ApexRuntimeContext, V33 AION spectral/causal/formal engines, V34 SyGuS+PCPC & 3-way AST merge, V35 CHRONOS-COMPRESS, V36–V40 solvers, and apex.py facade.",
+    modules: "scripts/apex.py, scripts/omega/*",
+    docLabel: "Chrysalis Architecture",
+    docHref: "CHRYSALIS_ARCHITECTURE.md",
+    dependsOn: ["cap-kernel"],
+    limit: "Offline deterministic stdlib benchmarks; does not fine-tune LLM weights."
   }
 ];

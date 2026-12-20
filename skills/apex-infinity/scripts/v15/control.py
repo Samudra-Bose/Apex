@@ -12,7 +12,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import any_secret_text, finite_float, has_secret_text, opt_str, req_str, strict_bool
+from v11._common import any_secret_text, finite_float, opt_str, parse_token_telemetry, req_str, strict_bool
 from v13._guards import has_forbidden_auth_flag
 from v15.substrate import KNOWLEDGE_TYPES
 
@@ -234,13 +234,7 @@ def evaluate_research_budget(spec: Dict[str, Any]) -> Dict[str, Any]:
         ranked.sort(key=lambda x: (-x["value_per_cost"], x["cost"], x["investigation_id"]))
 
     # Strict byte vs actual vs estimated token separation
-    raw_bytes = spec.get("bytes_used", 0)
-    if isinstance(raw_bytes, bool) or not isinstance(raw_bytes, int) or raw_bytes < 0:
-        raise ValueError("bytes_used must be a non-negative integer")
-    raw_actual = spec.get("actual_tokens")
-    if raw_actual is not None and (isinstance(raw_actual, bool) or not isinstance(raw_actual, int) or raw_actual < 0):
-        raise ValueError("actual_tokens must be null or a non-negative integer")
-    est_tokens = max(0, (raw_bytes + 3) // 4) if raw_bytes > 0 else 0
+    raw_bytes, raw_actual, est_tokens, _ = parse_token_telemetry(spec, parse_estimated=False)
 
     unresolved = spec.get("unresolved_questions", [])
     if not isinstance(unresolved, list):

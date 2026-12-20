@@ -14,6 +14,12 @@ bash skills/apex-infinity/scripts/skill-health.sh
 # Full Repository Suite: compile + health + installer lifecycle + 290 Evaluation Lab suites
 bash tests/run-all.sh
 
+# Unified facade benchmarks (REFLEX, 25-task calibration replay, 12-challenge SWE Arena)
+python3 skills/apex-infinity/scripts/apex.py -c bench --suite all
+
+# Static AST hygiene + circular-dependency audit (210 scripts)
+python3 skills/apex-infinity/scripts/apex_ast_audit.py --fail-on-defects --summary-only
+
 # Controlled matched comparisons
 python3 skills/apex-infinity/scripts/apex-eval.py bench list
 python3 skills/apex-infinity/scripts/apex-eval.py bench v16-vs-v17

@@ -19,4 +19,6 @@ APEX INFINITY tracks five distinct technical dimensions independently:
 - **Stage 25 (`V18`)**: Added `invocation_experiences`, cross-context `transfer-eval`, OR-token FTS5 retrieval, `V18_ERROR_TAXONOMY`, and `bench v17-vs-v18` (`289` suites, `1202/1202` checks).
 - **Stage 26 (`V18` Operational Hardening)**: Wired `settle --record-experience -> preflight --context -> settle --applied-improved`, hardened `exp_id` privacy and `duplicate_exp_id` checks, added composite BM25+applicability+health re-ranking, implemented `n/(n+4)` shrinkage prediction calibration, and expanded metacog utility/contradiction gates (`290` suites, `1221/1221` checks).
 
-For full per-stage matrices, see [`references/APEX_IMPLEMENTATION_ROADMAP.md`](../skills/apex-infinity/references/APEX_IMPLEMENTATION_ROADMAP.md).
+- **Unified `apex.py` & `V20`–`V40` Omega Integration (Project Chrysalis)**: Unified `V1`–`V18` contracts with `V20`–`V40` `omega/` subsystems over `ApexRuntimeContext`, added `scripts/apex.py` Sovereign Facade, hardened SQLite lifecycles/indexes and privacy filters, achieved `0` AST defects / `0` Tarjan SCC cycles across `210` files, and trimmed `SKILL.md` to `2115` bytes (`<= 2500B`).
+
+For full per-stage matrices, see [CHRYSALIS_ARCHITECTURE.md](CHRYSALIS_ARCHITECTURE.md) and [`references/APEX_IMPLEMENTATION_ROADMAP.md`](../skills/apex-infinity/references/APEX_IMPLEMENTATION_ROADMAP.md).

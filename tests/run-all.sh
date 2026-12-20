@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Unified repository test runner for APEX INFINITY.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -8,8 +9,6 @@ SKILL_DIR="$REPO_ROOT/skills/apex-infinity"
 INSTALLER="$REPO_ROOT/scripts/install-apex.sh"
 
 echo "=== 1. PYTHON COMPILE & SKILL HEALTH ==="
-python3 -B -m compileall -q "$SKILL_DIR/scripts"
-bash "$SKILL_DIR/scripts/skill-health.sh"
 bash "$REPO_ROOT/scripts/verify-install.sh" "$SKILL_DIR"
 
 echo "=== 2. TRANSACTIONAL INSTALLER & STATE LIFECYCLE TESTS (/tmp) ==="
@@ -29,6 +28,14 @@ echo "unrelated" > "$TMP_INST/unrelated/apex-infinity/README.md"
 ! bash "$INSTALLER" --upgrade --target "$TMP_INST/unrelated" >/dev/null 2>&1
 ln -s "$TMP_INST/unrelated" "$TMP_INST/symlink_base"
 ! bash "$INSTALLER" --target "$TMP_INST/symlink_base" >/dev/null 2>&1
+mkdir -p "$TMP_INST/sym_dest_parent"
+ln -s "$TMP_INST/unrelated/apex-infinity" "$TMP_INST/sym_dest_parent/apex-infinity"
+! bash "$INSTALLER" --upgrade --target "$TMP_INST/sym_dest_parent" >/dev/null 2>&1
+! bash "$REPO_ROOT/scripts/verify-install.sh" "$TMP_INST/sym_dest_parent/apex-infinity" >/dev/null 2>&1
+mkdir -p "$TMP_INST/sym_state_parent/apex-infinity" "$TMP_INST/ext_state"
+printf -- '---\nname: apex-infinity\n---\n' > "$TMP_INST/sym_state_parent/apex-infinity/SKILL.md"
+ln -s "$TMP_INST/ext_state" "$TMP_INST/sym_state_parent/apex-infinity/state"
+! bash "$INSTALLER" --upgrade --target "$TMP_INST/sym_state_parent" >/dev/null 2>&1
 
 # 2c. Fresh install + refuse plain install over existing
 bash "$INSTALLER" --target "$TMP_INST/skills"
@@ -84,7 +91,7 @@ echo "INSTALLER_AND_STATE_TESTS_OK=1"
 
 echo "=== 2b. SECURITY & PRIVACY SCANNER FIXTURE TESTS ==="
 python3 -B "$REPO_ROOT/scripts/security-scan.py" "$REPO_ROOT"
-python3 - "$REPO_ROOT/scripts/security-scan.py" <<'PY'
+python3 -B - "$REPO_ROOT/scripts/security-scan.py" <<'PY'
 import importlib.util, os, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -118,7 +125,25 @@ with tempfile.TemporaryDirectory() as td:
     sec_dir.mkdir()
     (sec_dir / "cfg.toml").write_text(f'token = "{bad_tok}"\n', encoding="utf-8")
     assert subprocess.run([sys.executable, "-B", scanner_path, str(sec_dir)], capture_output=True).returncode == 1
-    # 3. Verify binary files with NUL bytes are skipped safely
+    # 3. Verify EOL /home/<user>, forbidden secret files, extensionless scripts, and symlinks are caught
+    eol_dir = Path(td) / "eol_case"
+    eol_dir.mkdir()
+    (eol_dir / "eol.py").write_text(f'p = "{ "/" + "home/realuser" }"\n', encoding="utf-8")
+    assert subprocess.run([sys.executable, "-B", scanner_path, str(eol_dir)], capture_output=True).returncode == 1
+    for fn in [".env", ".env.local", "cert.pem", "priv.key", "id_ed25519", "id_rsa", "store.p12"]:
+        fd = Path(td) / f"forb_{fn}"
+        fd.mkdir()
+        (fd / fn).write_text("dummy\n", encoding="utf-8")
+        assert subprocess.run([sys.executable, "-B", scanner_path, str(fd)], capture_output=True).returncode == 1, fn
+    extless_dir = Path(td) / "extless_case"
+    extless_dir.mkdir()
+    (extless_dir / "run_helper").write_text(f"#!/bin/sh\necho {bad_home}\n", encoding="utf-8")
+    assert subprocess.run([sys.executable, "-B", scanner_path, str(extless_dir)], capture_output=True).returncode == 1
+    sym_dir = Path(td) / "sym_case"
+    sym_dir.mkdir()
+    (sym_dir / "escape.py").symlink_to(Path(td) / "nonexistent_target")
+    assert subprocess.run([sys.executable, "-B", scanner_path, str(sym_dir)], capture_output=True).returncode == 1
+    # 4. Verify binary files with NUL bytes are skipped safely
     bin_dir = Path(td) / "bin_case"
     bin_dir.mkdir()
     (bin_dir / "blob.txt").write_bytes(b"\x00\x01" + bad_home.encode("utf-8") + b"\x00")

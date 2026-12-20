@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Suite Execution Summary (Observed V13 Post-Audit Run)
+## 1. Suite Execution Summary (Post-Conditioning V18 + Omega Eval Lab)
 
 All suites executed via `bash <skill-root>/tests/eval-lab.sh` against isolated `/tmp` fixtures (zero global or external project mutations):
 
@@ -57,7 +57,7 @@ All suites executed via `bash <skill-root>/tests/eval-lab.sh` against isolated `
 | **`EvidenceArgumentationBench`** | 6 | 0 | 609.3 | `agent argue` (`majority_vote_not_proof=true`, secret filter), `ArgumentRecord` & `BeliefPropositionRecord` (incl. `DIRECT_OBSERVATION`) contract validation |
 | **`CapabilityCalibrationV10Bench`** | 4 | 0 | 1381.5 | `capability-frontier` sample-bounded scope (`broad_reliability_claim_blocked`, multi-capability `RETIRED`/`DEGRADED` trust block), OOD detection + `playbook compose` DFS cycle block & step dedup |
 | **`MetaCognitiveImprovementBench`** | 4 | 0 | 712.6 | `meta-govern` bounded recommendations (`auto_apply_allowed=false`), `runtime-monitor` effect verification, standalone `cog-fsm --v10-from/--v10-to` & mismatched pair reject |
-| **`AutonomousSkillOrchestrationBench`** | 13 | 0 | 1719.5 | V10.1 `--cwd` workspace manifest sensing, `bugfix`/`audit` design suppression, `SINGLE_SKILL_DIRECT` vs `MULTI_SKILL_WAVE_DAG`, `skill-audit` read-before-apply, exact execution-order match & wave barrier locks, closed-loop `settle --skills-used` -> empirical `DEGRADED` warning & ranking |
+| **`AutonomousSkillOrchestrationBench`** | 13 | 0 | 1719.5 | V10 (Stage 15) `--cwd` workspace manifest sensing, `bugfix`/`audit` design suppression, `SINGLE_SKILL_DIRECT` vs `MULTI_SKILL_WAVE_DAG`, `skill-audit` read-before-apply, exact execution-order match & wave barrier locks, closed-loop `settle --skills-used` -> empirical `DEGRADED` warning & ranking |
 | **`HierarchicalControlBench`** | 4 | 0 | 574.2 | V11 4-level Strategic->Tactical->Operational->Action control, two-way feedback escalations, bounded depth, lower-level override rejection, subordinate non-executing opportunities, `HierarchicalControlRecord` |
 | **`GoalDecompositionBench`** | 4 | 0 | 578.9 | V11 means-end difference, dependency topological sort, unapproved scope expansion reject, cycle block, `GoalDecompositionRecord` |
 | **`CognitiveSituationGraphBench`** | 3 | 0 | 444.6 | V11 22 node types / 14 edge types, contradiction propagation downstream, impact & backward evidence trace, entity dedup, `SituationGraphRecord` |
@@ -129,4 +129,4 @@ All suites executed via `bash <skill-root>/tests/eval-lab.sh` against isolated `
 | **`V18RecursiveIntelligenceBench`** | 13 | 0 | 2307.8 | Cross-invocation `experience record` -> candidate -> consolidated -> multi-word BM25 FTS5 retrieval, held-out cross-context `transfer-eval` + insufficient-sample guard + negative-transfer auto-retirement, `n=1` small-sample damping + `n=4` shrinkage calibration, matched `bench v17-vs-v18` (`4/4` vs `0`), metacog anti-bloat proposal gate |
 | **`V18AdversarialRegressionBench`** | 7 | 0 | 488.8 | Raw transcript blocking (`0`-DB-create), secret/path leak blocking, same-domain pseudo-transfer & missing `exp_id` fail-closed (`0`-DB-create), read-only `experience query`, metacog error-taxonomy & `[0,1]` prediction-bound rejection |
 | **`Stage26OperationalBench`** | 18 | 0 | 2353.5 | Real `settle --record-experience -> exit -> preflight --context -> settle --applied-improved` closed loop across `success\|partial\|failure\|blocked`, `--no-lesson` separation, duplicate/malformed/oversized/project-term `exp_id` hardening + `0600` DB/WAL/SHM perms, precision-ranked BM25+applicability IR benchmark (`Precision@2=1.0`, `Recall@2=1.0`), metacog contradiction/utility-cost/repeated-failure gates |
-| **TOTAL OBSERVED** | **1221** | **0** | — | **`tests/eval-lab.sh` (`195` Preserved + `1026` across `290` Lab Suites, `FAIL=0`)** |
+| **TOTAL OBSERVED** | **1221** | **0** | — | **`tests/eval-lab.sh` (`195` Preserved + `1026` across `290` Lab Suites, `FAIL=0`) + Omega integration runner (`tests/run_integration.py`)** |

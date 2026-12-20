@@ -1,6 +1,18 @@
 # APEX INFINITY CLI & Script Reference
 
-All skill runtime scripts live under [`skills/apex-infinity/scripts/`](../skills/apex-infinity/scripts/) and run on Python 3 standard library + POSIX `bash`. Repository packaging helpers live under [`scripts/`](../scripts/) and [`tests/`](../tests/).
+Entry points live under [`skills/apex-infinity/scripts/`](../skills/apex-infinity/scripts/) (`apex.py`, `omega/coordinator.py`, and classic `apex-*.py`) and run on Python 3 standard library + POSIX `bash`. Repository packaging helpers live under [`scripts/`](../scripts/) and [`tests/`](../tests/).
+
+---
+
+## 0. Unified Coding-Agent Facade & Omega Coordinator
+
+| Script / Command | Purpose |
+|---|---|
+| `python3 skills/apex-infinity/scripts/apex.py <cmd> [-c] [--format json\|human]` | Single-entrypoint facade (`auto \| map \| diagnose \| strategize \| verify \| repair \| pack \| health \| bench`) with zero-DB read-only defaults |
+| `PYTHONPATH=skills/apex-infinity/scripts python3 skills/apex-infinity/scripts/omega/coordinator.py --v35 <cmd>` | V35 CHRONOS-COMPRESS (`v35-pack`, `v35-fold-trace`, `v35-compact-history`, `v35-audit-tokens`) |
+| `PYTHONPATH=skills/apex-infinity/scripts python3 skills/apex-infinity/scripts/omega/coordinator.py --v34 <cmd>` | V34 OMEGA-SYNTHESIS (`v34-autopilot`, `v34-repair`, `v34-merge`, `v34-recall`, `v34-certify`, `v34-arena`) |
+| `PYTHONPATH=skills/apex-infinity/scripts python3 skills/apex-infinity/scripts/omega/coordinator.py --v33 <cmd>` | V33 AION (`v33-map`, `v33-diagnose`, `v33-strategize`, `v33-verify`, `v33-audit`, `v33-goal-status`) |
+| `python3 skills/apex-infinity/scripts/apex_ast_audit.py --fail-on-defects --summary-only` | Static AST hygiene, SQLite handle lifecycle, undefined symbols & Tarjan SCC cycle gate |
 
 ---
 
@@ -92,6 +104,6 @@ Entry points:
 
 ## 7. Further Documentation
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Six-plane architecture, V11–V18 modules, and ACISO integration
+- [ARCHITECTURE.md](ARCHITECTURE.md) and [CHRYSALIS_ARCHITECTURE.md](CHRYSALIS_ARCHITECTURE.md) — `V1`–`V40` architecture, `ApexRuntimeContext`, and engine map
 - [USAGE.md](USAGE.md) — Manual `/apex-infinity` invocation patterns and workflows
 - [INSTALLATION.md](INSTALLATION.md) — `npx skills add`, `install-apex.sh`, and manual installation

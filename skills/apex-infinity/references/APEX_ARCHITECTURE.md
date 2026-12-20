@@ -10,6 +10,7 @@ APEX separates intelligence from deterministic governance across one modular mon
 
 1. **Cognitive & Discovery Intelligence Plane**:
    - **Kernel & Compositional Control**: `scripts/apex-kernel.py` (with lazy `v11..v17` dispatch + shared zero-dependency `scripts/apex_common.py`) exposing `meta-route`, `compile-objective`, `hierarchy`, `sit-graph`, `synthesize-program`, `org-design`, `temporal-world`, `predict-engine`, `closed-loop`, `knowledge-substrate`, `knowledge-compile`, `gap-discover`, `hypothesis-engine`, `formal-discover`, `experiment-orchestrate`, `cross-synthesis`, `decision-compile`, `decision-graph`, `multi-objective`, `decision-econ`, `commitment-gate`, `decision-route-caps`, `decision-monitor`, `decision-quality`, `v16-route`, `formal-spec`, `program-manifest`, `assurance-graph`, `delegation-assure`, `invariant-monitor`, `assurance-case`, and `v17-route`.
+   - **Unified Coding-Agent Facade & Runtime Bus (`scripts/apex.py` + `omega/apex_facade.py` + `omega/runtime_context.py` + `omega/unified_bridge.py`)**: Unifies `V1–V18` contracts/FSM/assurance gates with the acyclic `129`-module `omega/` stack (`0` Tarjan SCC cycles) over a single flat `ApexRuntimeContext` and `UnifiedArchitectureBridge` (`auto|map|diagnose|strategize|verify|repair|pack|health|bench`, `is_authorization_grant=False`).
    - **Shared Core (`scripts/apex_common.py`)**: Single authoritative owner for strict finite JSON parsing, secret/path/PII filters, WAL SQLite `0700/0600` connectors, uniform `-c/--compact` and `--format json|human` output, and cached sibling imports.
    - **Resource & Economics (`scripts/apex-cetie.py`)**: Adaptive depth, `preflight`/`settle`, hierarchical budgets, `metareason`, `org-economics`, `sim-budget`, `research-budget`, `decision-budget`, and `assurance-budget`.
    - **Empirical ML & Governance (`scripts/apex-ml.py`)**: Shadow routing, calibration/drift, `capability-frontier`, `policy-select`, `predict-method`, `model-trust`, `meta-science-govern`, `meta-decision-govern`, and `meta-assurance-govern`.
@@ -41,7 +42,8 @@ APEX separates intelligence from deterministic governance across one modular mon
 | Machine-readable schemas | `schemas/contracts.v7.json` (`96` contracts) |
 | Skill-local agent specs | `agents/roles.json` & `agents/*.md` |
 | System topology & plane doctrine | `references/APEX_ARCHITECTURE.md` |
-| Cognitive architecture (V8–V17) | `references/APEX_COGNITIVE_ARCHITECTURE.md` |
+| Unified facade & runtime bus | `scripts/apex.py`, `omega/apex_facade.py`, `omega/runtime_context.py`, `omega/unified_bridge.py` (`ApexRuntimeContext`) |
+| Cognitive architecture (`V8–V40`) | `references/APEX_COGNITIVE_ARCHITECTURE.md` |
 | Trust boundaries & security mitigations | `references/APEX_THREAT_MODEL.md` |
 | Phase DAG & capability maturity status | `references/APEX_IMPLEMENTATION_ROADMAP.md` & `references/APEX_ROADMAP.md` |
 | Schemas, SQLite DDL & migrations | `references/APEX_DATA_CONTRACTS.md` |

@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
-from v11._common import opt_str, req_str, strict_bool
+from v11._common import opt_str, strict_bool
 from .operators import BUILTIN_OPERATORS, build_operator_catalog
 
 MECHANISM_TYPES = (
@@ -18,6 +19,7 @@ MECHANISM_TYPES = (
     "independent_verifier",
 )
 
+@lru_cache(maxsize=1)
 def _load_local_agents() -> Dict[str, Dict[str, Any]]:
     roles_path = Path(__file__).resolve().parent.parent.parent / "agents" / "roles.json"
     if not roles_path.exists():

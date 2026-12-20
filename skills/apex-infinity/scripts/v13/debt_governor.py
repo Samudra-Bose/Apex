@@ -14,6 +14,7 @@ _SKILL_ROOT = Path(__file__).resolve().parent.parent.parent
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
+from apex_common import closing_ro
 from v11._common import finite_float, has_secret_text, opt_str, req_str, strict_bool
 from v12.capability_graph import _load_local_agents
 from v12.control import evaluate_self_improvement_gate
@@ -51,16 +52,16 @@ def _read_sqlite_counts() -> Dict[str, Any]:
         if cand.exists():
             telemetry["dbs_found"].append(str(cand.name))
             try:
-                con = sqlite3.connect(f"file:{cand}?mode=ro", uri=True)
-                con.row_factory = sqlite3.Row
-                tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
-                if "org_templates" in tables:
-                    for row in con.execute("SELECT template_id, lifecycle_state, held_out_passed, shadow_passed, negative_transfer_count FROM org_templates").fetchall():
-                        if row["lifecycle_state"] == "ACTIVE" and (not row["held_out_passed"] or not row["shadow_passed"]):
-                            telemetry["weak_policies"].append(row["template_id"])
-                        if row["negative_transfer_count"] and row["negative_transfer_count"] > 0:
-                            telemetry["unused_or_stale_items"].append(f"{row['template_id']}:negative_transfer")
-                con.close()
+                with closing_ro(cand) as con:
+                    if con is None:
+                        continue
+                    tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+                    if "org_templates" in tables:
+                        for row in con.execute("SELECT template_id, lifecycle_state, held_out_passed, shadow_passed, negative_transfer_count FROM org_templates").fetchall():
+                            if row["lifecycle_state"] == "ACTIVE" and (not row["held_out_passed"] or not row["shadow_passed"]):
+                                telemetry["weak_policies"].append(row["template_id"])
+                            if row["negative_transfer_count"] and row["negative_transfer_count"] > 0:
+                                telemetry["unused_or_stale_items"].append(f"{row['template_id']}:negative_transfer")
             except sqlite3.Error:
                 pass
     return telemetry

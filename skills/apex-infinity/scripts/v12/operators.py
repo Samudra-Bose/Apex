@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 from pathlib import Path
 import sys
 from typing import Any, Dict, List
@@ -11,7 +10,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import finite_float, opt_str, req_str, strict_bool
+from v11._common import finite_float, opt_str, req_str
 
 OPERATOR_FAMILIES = (
     "Perception",
@@ -291,7 +290,7 @@ def build_operator_catalog(custom_ops: Any) -> tuple[Dict[str, Dict[str, Any]], 
     """Build normalized catalog from built-ins + validated custom_operators without shadowing/duplication."""
     if not isinstance(custom_ops, list):
         raise ValueError("custom_operators must be a list")
-    catalog: Dict[str, Dict[str, Any]] = copy.deepcopy(BUILTIN_OPERATORS)
+    catalog: Dict[str, Dict[str, Any]] = dict(BUILTIN_OPERATORS)
     for cop in custom_ops:
         v = validate_operator_spec(cop)
         if not v["valid"]:

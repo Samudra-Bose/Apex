@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from apex_common import any_secret_text, finite_float, load_sibling_module, opt_str, privacy_check, req_str, strict_bool, strict_int
+from apex_common import any_secret_text, closing_conn, finite_float, load_sibling_module, opt_str, privacy_check, req_str, strict_bool, strict_int, validate_safe_store_path
 
 from .profiles import select_profile
 
@@ -376,9 +376,63 @@ def run_settle(
         if perr:
             return {"error": "privacy_filter_rejected", "detail": perr}, 1
 
-    if not no_lesson and (principle.strip() or applicability.strip()):
-        learn_mod = _load_learn_module()
-        db_p = Path(learn_db) if learn_db else learn_mod._default_db_path()
+    need_lesson = (not no_lesson) and bool(principle.strip() or applicability.strip())
+    need_exp = bool(record_experience or learn_db.strip() or applied_learn_ids.strip())
+    sk_list = [s.strip() for s in skills_used.split(",") if s.strip()] if skills_used.strip() else []
+    need_ml = bool(sk_list and ml_db.strip())
+    if learn_db.strip():
+        validate_safe_store_path(learn_db, label="learn_db", check_sensitive=True)
+    if ml_db.strip():
+        validate_safe_store_path(ml_db, label="ml_db", check_sensitive=True)
+    if failure_taxonomy.strip() and failure_taxonomy.strip() not in (
+        "none", "wrong_objective", "wrong_representation", "missing_context",
+        "bad_reasoning_mode", "miscalibrated_prediction", "bad_strategy",
+        "planning_defect", "execution_defect", "tool_failure",
+        "coordination_waste", "verification_gap", "negative_transfer",
+    ):
+        return {"valid": False, "error": f"invalid failure_taxonomy: {failure_taxonomy.strip()!r}"}, 1
+
+    learn_mod = _load_learn_module() if (need_lesson or need_exp) else None
+    db_p = (Path(learn_db) if learn_db else learn_mod._default_db_path()) if learn_mod is not None else Path("")
+    exp_spec: Optional[Dict[str, Any]] = None
+    if need_exp and learn_mod is not None:
+        app_ids = [x.strip() for x in applied_learn_ids.split(",") if x.strip()] if applied_learn_ids.strip() else []
+        v_qual = 1.0 if (verified_passed and outcome == "success") else (0.75 if outcome == "recovered" else (0.5 if outcome == "partial" else 0.1))
+        exp_spec = {
+            "profile": profile,
+            "objective_category": category,
+            "reasoning_method": reasoning_method.strip() or "adaptive",
+            "program_id": f"profile:{profile.lower()}",
+            "capabilities_used": sk_list,
+            "strategy_id": "cetie_settle",
+            "outcome": outcome,
+            "failure_taxonomy": failure_taxonomy.strip() or ("none" if verified_passed else "verification_gap"),
+            "est_tokens": est_tokens,
+            "verified_quality": v_qual,
+            "transfer_eligible": outcome in ("success", "recovered") and verified_passed,
+            "source_domain": source_domain.strip() or "general",
+            "evidence_provenance": f"cetie_settle:verified={verified_passed}",
+            "applied_learn_ids": app_ids,
+        }
+        if applied_improved is not None:
+            exp_spec["applied_improved"] = applied_improved
+        exp_norm, exp_vcode = learn_mod.validate_experience_spec(exp_spec, project_terms)
+        if exp_vcode != 0:
+            return exp_norm, exp_vcode
+
+    ml_mod = None
+    strategies: List[str] = []
+    if need_ml:
+        ml_mod = _load_sibling_module("apex_ml_shared", "apex-ml.py")
+        strategies = [f"skill:{s}" for s in sk_list]
+        if len(sk_list) > 1:
+            strategies.append("skill_combo:" + "+".join(sorted(set(sk_list))))
+        for st in strategies:
+            err_f = ml_mod._validate_fields(st)
+            if err_f:
+                return {"error": err_f}, 1
+
+    if need_lesson and learn_mod is not None:
         aa_payload, code = learn_mod.record_after_action(
             db_path=db_p,
             outcome=outcome,
@@ -397,30 +451,7 @@ def run_settle(
     exp_recorded = False
     exp_db_used = ""
     applied_feedback: List[str] = []
-    if record_experience or learn_db.strip() or applied_learn_ids.strip():
-        learn_mod = _load_learn_module()
-        db_p = Path(learn_db) if learn_db else learn_mod._default_db_path()
-        sk_list = [s.strip() for s in skills_used.split(",") if s.strip()] if skills_used.strip() else []
-        app_ids = [x.strip() for x in applied_learn_ids.split(",") if x.strip()] if applied_learn_ids.strip() else []
-        v_qual = 1.0 if (verified_passed and outcome == "success") else (0.75 if outcome == "recovered" else (0.5 if outcome == "partial" else 0.1))
-        exp_spec: Dict[str, Any] = {
-            "profile": profile,
-            "objective_category": category,
-            "reasoning_method": reasoning_method.strip() or "adaptive",
-            "program_id": f"profile:{profile.lower()}",
-            "capabilities_used": sk_list,
-            "strategy_id": "cetie_settle",
-            "outcome": outcome,
-            "failure_taxonomy": failure_taxonomy.strip() or ("none" if verified_passed else "verification_gap"),
-            "est_tokens": est_tokens,
-            "verified_quality": v_qual,
-            "transfer_eligible": outcome in ("success", "recovered") and verified_passed,
-            "source_domain": source_domain.strip() or "general",
-            "evidence_provenance": f"cetie_settle:verified={verified_passed}",
-            "applied_learn_ids": app_ids,
-        }
-        if applied_improved is not None:
-            exp_spec["applied_improved"] = applied_improved
+    if need_exp and learn_mod is not None and exp_spec is not None:
         exp_payload, exp_code = learn_mod.record_experience(db_p, exp_spec, project_terms)
         if exp_code != 0:
             return exp_payload, exp_code
@@ -430,23 +461,12 @@ def run_settle(
         applied_feedback = list(exp_payload.get("applied_feedback_recorded", []))
 
     skills_recorded: List[str] = []
-    if skills_used.strip() and ml_db.strip():
-        sk_list = [s.strip() for s in skills_used.split(",") if s.strip()]
-        if sk_list:
-            ml_mod = _load_sibling_module("apex_ml_shared", "apex-ml.py")
-            strategies = [f"skill:{s}" for s in sk_list]
-            if len(sk_list) > 1:
-                strategies.append("skill_combo:" + "+".join(sorted(set(sk_list))))
-            conn = ml_mod._connect(Path(ml_db))
-            ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            comp_tag = {"simple": "DIRECT", "moderate": "FOCUSED", "complex": "DEEP"}.get(complexity, "FOCUSED")
+    if need_ml and ml_mod is not None and strategies:
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        comp_tag = {"simple": "DIRECT", "moderate": "FOCUSED", "complex": "DEEP"}.get(complexity, "FOCUSED")
+        with closing_conn(ml_mod._connect(Path(ml_db))) as conn:
             conn.execute("BEGIN IMMEDIATE")
             for st in strategies:
-                err_f = ml_mod._validate_fields(st)
-                if err_f:
-                    conn.execute("ROLLBACK")
-                    conn.close()
-                    return {"error": err_f}, 1
                 conn.execute(
                     "INSERT INTO learning_outcomes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (
@@ -458,7 +478,6 @@ def run_settle(
                 )
                 skills_recorded.append(st)
             conn.execute("COMMIT")
-            conn.close()
 
     out: Dict[str, Any] = {
         "stop": stop["stop"],

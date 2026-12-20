@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections import deque
 import hashlib
+import heapq
 from typing import Any, Dict, List, Set, Tuple
 
 from v11._common import finite_float, opt_str, req_str, strict_bool
@@ -73,16 +75,16 @@ def validate_cognitive_program(
             adj[src].append(dst)
             indeg[dst] += 1
             edges.append({"from": src, "to": dst, "relation": str(e.get("relation", "feeds"))})
-        q = sorted(n for n, d in indeg.items() if d == 0)
+        q = [n for n, d in indeg.items() if d == 0]
+        heapq.heapify(q)
         topo: List[str] = []
         while q:
-            cur = q.pop(0)
+            cur = heapq.heappop(q)
             topo.append(cur)
-            for nxt in sorted(adj[cur]):
+            for nxt in adj[cur]:
                 indeg[nxt] -= 1
                 if indeg[nxt] == 0:
-                    q.append(nxt)
-            q.sort()
+                    heapq.heappush(q, nxt)
         if len(topo) != len(seq_set):
             rejections.append("circular_execution")
             order = []
@@ -167,7 +169,7 @@ def _synthesize_goal_closure(
             producers.setdefault(tok, []).append(oid)
 
     selected: Set[str] = set()
-    needed = list(sorted(desired_tokens - initial_tokens))
+    needed: deque[str] = deque(sorted(desired_tokens - initial_tokens))
     seen_tok: Set[str] = set(initial_tokens)
     for pref in sorted(preferred_ops):
         if pref in catalog and catalog[pref]["lifecycle_state"] != "RETIRED":
@@ -178,7 +180,7 @@ def _synthesize_goal_closure(
                         needed.append(req)
 
     while needed:
-        tok = needed.pop(0)
+        tok = needed.popleft()
         if tok in seen_tok:
             continue
         seen_tok.add(tok)
@@ -214,16 +216,16 @@ def _synthesize_goal_closure(
                     if cons not in adj[prod]:
                         adj[prod].add(cons)
                         indeg[cons] += 1
-    q = sorted([o for o, d in indeg.items() if d == 0], key=lambda o: (catalog[o]["expected_cost"], o))
+    q = [(catalog[o]["expected_cost"], o) for o, d in indeg.items() if d == 0]
+    heapq.heapify(q)
     ordered: List[str] = []
     while q:
-        cur = q.pop(0)
+        _cost, cur = heapq.heappop(q)
         ordered.append(cur)
-        for nxt in sorted(adj[cur]):
+        for nxt in adj[cur]:
             indeg[nxt] -= 1
             if indeg[nxt] == 0:
-                q.append(nxt)
-        q.sort(key=lambda o: (catalog[o]["expected_cost"], o))
+                heapq.heappush(q, (catalog[nxt]["expected_cost"], nxt))
     return ordered if len(ordered) == len(selected) else sorted(selected)
 
 

@@ -9,7 +9,7 @@ EXIT_CODE=0
 
 echo "=== APEX INFINITY SKILL HEALTH ==="
 
-python3 - "$SKILL_DIR" <<'PY' || EXIT_CODE=1
+PYTHONDONTWRITEBYTECODE=1 python3 -B - "$SKILL_DIR" <<'PY' || EXIT_CODE=1
 import json
 import os
 import re
@@ -19,18 +19,26 @@ skill_dir = sys.argv[1]
 skill_md = os.path.join(skill_dir, "SKILL.md")
 assert os.path.isfile(skill_md), f"missing {skill_md}"
 skill_bytes = os.path.getsize(skill_md)
-head = open(skill_md, "r", encoding="utf-8", errors="ignore").read(1500)
+with open(skill_md, "r", encoding="utf-8", errors="ignore") as fh_md:
+    full_md = fh_md.read()
+head = full_md[:1500]
 m_name = re.search(r"^name:\s*(.+)$", head, re.M)
 m_desc = re.search(r"^description:\s*(.+)$", head, re.M)
 assert m_name and m_name.group(1).strip().strip("\"'") == "apex-infinity", "SKILL.md name must be apex-infinity"
 assert m_desc, "SKILL.md missing description"
+assert "self_contained=true" in full_md, "SKILL.md missing self_contained=true"
+assert "depends_on_asos=false" in full_md, "SKILL.md missing depends_on_asos=false"
+assert not re.search(r"/(?:home|Users)/", full_md), "SKILL.md leaks host home path"
 
 for sub in ("scripts", "references", "schemas", "agents", "tests"):
     assert os.path.isdir(os.path.join(skill_dir, sub)), f"missing dir {sub}"
+for req_script in ("apex.py", os.path.join("omega", "coordinator.py")):
+    assert os.path.isfile(os.path.join(skill_dir, "scripts", req_script)), f"missing script {req_script}"
 
 contracts_path = os.path.join(skill_dir, "schemas", "contracts.v7.json")
 with open(contracts_path, "r", encoding="utf-8") as fh:
     contracts = json.load(fh)
+assert contracts.get("schema_version") == "7.0", "expected contracts.v7.json schema_version 7.0"
 assert len(contracts.get("contracts", {})) == 96, "expected 96 canonical contracts"
 
 roles_path = os.path.join(skill_dir, "agents", "roles.json")
@@ -50,7 +58,6 @@ for root, dirs, files in os.walk(skill_dir):
 assert not dangling, f"dangling symlinks: {dangling}"
 
 assert skill_bytes <= 2500, f"SKILL.md exceeds 2500 bytes: {skill_bytes}"
-full_md = open(skill_md, "r", encoding="utf-8", errors="ignore").read()
 assert len(full_md.split("---", 2)) >= 3 and len(full_md.split("---", 2)[2].strip()) > 100, "SKILL.md missing body text"
 
 sys.path.insert(0, os.path.join(skill_dir, "scripts"))

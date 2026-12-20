@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import heapq
 from typing import Any, Dict, List, Set
 
 from ._common import (
@@ -200,16 +201,16 @@ def decompose_goals(spec: Dict[str, Any]) -> Dict[str, Any]:
                 adj[ds].append(gid)
                 indeg[gid] += 1
 
-    queue = sorted([g for g, d in indeg.items() if d == 0])
+    queue = [g for g, d in indeg.items() if d == 0]
+    heapq.heapify(queue)
     order: List[str] = []
     while queue:
-        cur = queue.pop(0)
+        cur = heapq.heappop(queue)
         order.append(cur)
-        for nxt in sorted(adj[cur]):
+        for nxt in adj[cur]:
             indeg[nxt] -= 1
             if indeg[nxt] == 0:
-                queue.append(nxt)
-        queue.sort()
+                heapq.heappush(queue, nxt)
 
     has_cycle = len(order) != len(by_id)
     conflicts = spec.get("conflicts", [])

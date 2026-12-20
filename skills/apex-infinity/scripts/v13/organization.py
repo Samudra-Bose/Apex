@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections import deque
 import hashlib
+import heapq
 from pathlib import Path
 import sys
 from typing import Any, Dict, List, Set
@@ -187,16 +189,16 @@ def validate_organization_graph(spec: Dict[str, Any]) -> Dict[str, Any]:
             deleg_adj[src].append(dst)
 
     # Acyclic execution & no circular delegation check (DFS for delegation cycles, Kahn for dep DAG)
-    q = sorted(k for k, v in indeg.items() if v == 0)
+    q = [k for k, v in indeg.items() if v == 0]
+    heapq.heapify(q)
     topo: List[str] = []
     while q:
-        cur = q.pop(0)
+        cur = heapq.heappop(q)
         topo.append(cur)
-        for nxt in sorted(adj[cur]):
+        for nxt in adj[cur]:
             indeg[nxt] -= 1
             if indeg[nxt] == 0:
-                q.append(nxt)
-        q.sort()
+                heapq.heappush(q, nxt)
     if len(topo) != len(by_id):
         issues.append("circular_dependency_or_delegation_cycle")
 
@@ -235,9 +237,9 @@ def validate_organization_graph(spec: Dict[str, Any]) -> Dict[str, Any]:
             for d in dsts:
                 deleg_indeg[d] += 1
         d_depth: Dict[str, int] = {nid: 0 for nid in by_id}
-        dq = sorted(nid for nid, deg in deleg_indeg.items() if deg == 0)
+        dq: deque[str] = deque(sorted(nid for nid, deg in deleg_indeg.items() if deg == 0))
         while dq:
-            u = dq.pop(0)
+            u = dq.popleft()
             for v in deleg_adj.get(u, []):
                 if d_depth[u] + 1 > d_depth[v]:
                     d_depth[v] = d_depth[u] + 1

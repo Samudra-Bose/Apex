@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
-PROFILES = ("NANO", "LITE", "STANDARD", "DEEP", "STRATEGIC", "RESEARCH", "MISSION_CRITICAL")
+from cli_backends.consts import PROFILES
+
 PROFILE_DEFAULTS: Dict[str, Dict[str, Any]] = {
     "NANO": {"est_budget": 1200, "model_tier": "flash_lite", "multi_agent": False, "reasoning_depth": "FAST"},
     "LITE": {"est_budget": 3000, "model_tier": "flash", "multi_agent": False, "reasoning_depth": "FOCUSED"},

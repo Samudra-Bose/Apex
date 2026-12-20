@@ -13,7 +13,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import any_secret_text, finite_float, has_secret_text, opt_str, req_str, strict_bool
+from v11._common import any_secret_text, finite_float, opt_str, req_str, strict_bool
 from v13._guards import has_forbidden_auth_flag
 
 FORMALIZATION_TYPES = (
@@ -194,8 +194,8 @@ def _parse_ast_expr(expr: str) -> ast.AST:
     return tree
 
 
-def _eval_constraint(expr: str, env: Dict[str, float]) -> Any:
-    tree = _parse_ast_expr(expr)
+def _eval_constraint(expr: str | ast.AST, env: Dict[str, float]) -> Any:
+    tree = expr if isinstance(expr, ast.AST) else _parse_ast_expr(expr)
     return _eval_ast_node(tree, env)
 
 
@@ -221,7 +221,7 @@ def evaluate_formal_discovery(spec: Dict[str, Any]) -> Dict[str, Any]:
     expr = req_str(spec, "expression")
     if any_secret_text(spec):
         return {"valid": False, "protected_code_untouched": True, "error": "secret_rejected"}
-    _parse_ast_expr(expr)
+    parsed_expr = _parse_ast_expr(expr)
 
     assumps = spec.get("assumptions", [])
     bounds = spec.get("boundary_conditions", [])
@@ -269,7 +269,7 @@ def evaluate_formal_discovery(spec: Dict[str, Any]) -> Dict[str, Any]:
             if not math.isfinite(fv):
                 raise ValueError(f"test_vector[{idx}][{k!r}] must be a finite number")
             env[str(k)] = fv
-        res = _eval_constraint(expr, env)
+        res = _eval_constraint(parsed_expr, env)
         if not bool(res):
             if counterexample is None:
                 counterexample = env

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import deque
 import hashlib
 from pathlib import Path
 import sys
@@ -361,11 +362,11 @@ def run_strategic_portfolio(spec: Dict[str, Any]) -> Dict[str, Any]:
             contingencies.append({"subobjective": sid, "fallback": fallback})
 
     # Kahn cycle check on subobjective dependency graph
-    q_dag = [k for k, v in indeg.items() if v == 0]
+    q_dag: deque[str] = deque(k for k, v in indeg.items() if v == 0)
     visited_dag = 0
     indeg_rem = dict(indeg)
     while q_dag:
-        cur = q_dag.pop(0)
+        cur = q_dag.popleft()
         visited_dag += 1
         for nxt in dep_adj.get(cur, []):
             indeg_rem[nxt] -= 1

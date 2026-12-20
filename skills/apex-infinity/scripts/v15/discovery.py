@@ -171,13 +171,17 @@ def discover_knowledge_gaps(spec: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+_MECH_STOP_WORDS = frozenset({"the", "a", "an", "is", "by", "of", "to", "in", "via", "due", "and", "or", "with"})
+_MECH_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_MECH_STEM_RE = re.compile(r"(?:ingly|edly|ings|ing|ed|es|s)$")
+
+
 def _mechanism_tokens(text: str) -> Set[str]:
-    stop = {"the", "a", "an", "is", "by", "of", "to", "in", "via", "due", "and", "or", "with"}
     out: Set[str] = set()
-    for raw in re.findall(r"[a-z0-9]+", text.lower()):
-        if raw in stop:
+    for raw in _MECH_TOKEN_RE.findall(text.lower()):
+        if raw in _MECH_STOP_WORDS:
             continue
-        stem = re.sub(r"(?:ingly|edly|ings|ing|ed|es|s)$", "", raw) if len(raw) > 4 else raw
+        stem = _MECH_STEM_RE.sub("", raw) if len(raw) > 4 else raw
         out.add(stem or raw)
     return out
 

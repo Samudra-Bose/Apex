@@ -5,8 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, List, Set
 
-from efficiency import finite_float
-from v11._common import any_secret_text, opt_str, req_str, strict_bool
+from apex_common import any_secret_text, finite_float, finite_float_val, opt_str, req_str, strict_bool
 
 MULTI_OBJECTIVE_METHODS = (
     "pareto",
@@ -17,18 +16,6 @@ MULTI_OBJECTIVE_METHODS = (
     "robust_optimization",
     "sensitivity_analysis",
 )
-
-
-def _check_finite_num(val: Any, label: str) -> float:
-    if isinstance(val, bool) or not isinstance(val, (int, float)):
-        raise ValueError(f"field {label!r} must be a finite number")
-    try:
-        fv = float(val)
-    except OverflowError as exc:
-        raise ValueError(f"field {label!r} overflows finite float") from exc
-    if not math.isfinite(fv):
-        raise ValueError(f"field {label!r} must be finite")
-    return fv
 
 
 def evaluate_multi_objective_decision(spec: Dict[str, Any]) -> Dict[str, Any]:
@@ -70,7 +57,7 @@ def evaluate_multi_objective_decision(spec: Dict[str, Any]) -> Dict[str, Any]:
         if not isinstance(weights, dict) or not weights:
             raise ValueError("weighted_utility requires explicit non-empty defensible weights")
         for k, v in weights.items():
-            fv = _check_finite_num(v, f"weights.{k}")
+            fv = finite_float_val(v, f"weights.{k}")
             if fv < 0.0:
                 raise ValueError(f"invalid negative weight for {k!r}")
             norm_weights[str(k)] = fv
@@ -95,7 +82,7 @@ def evaluate_multi_objective_decision(spec: Dict[str, Any]) -> Dict[str, Any]:
             raise ValueError(f"alternatives[{idx}].scores must be an object")
         norm_scores: Dict[str, float] = {}
         for sk, sv in scores.items():
-            norm_scores[str(sk)] = _check_finite_num(sv, f"{aid}.scores.{sk}")
+            norm_scores[str(sk)] = finite_float_val(sv, f"{aid}.scores.{sk}")
 
         cm = alt.get("constraints_met")
         if hard_constraints:

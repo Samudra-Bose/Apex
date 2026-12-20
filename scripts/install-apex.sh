@@ -119,7 +119,9 @@ if [[ -z "$TARGET_BASE" ]]; then
 fi
 
 # Path & symlink hazard checks
-TARGET_BASE="${TARGET_BASE%/}"
+while [[ "$TARGET_BASE" == */ && "$TARGET_BASE" != "/" ]]; do
+  TARGET_BASE="${TARGET_BASE%/}"
+done
 if [[ -z "$TARGET_BASE" || "$TARGET_BASE" == "/" ]]; then
   echo "Error: unsafe target base '$TARGET_BASE'" >&2
   exit 2
@@ -128,10 +130,24 @@ if [[ -L "$TARGET_BASE" ]]; then
   echo "Error: refusing symlink target base '$TARGET_BASE'" >&2
   exit 1
 fi
+_CHK_PARENT="$TARGET_BASE"
+while [[ "$_CHK_PARENT" != "/" && "$_CHK_PARENT" != "." && -n "$_CHK_PARENT" ]]; do
+  if [[ -L "$_CHK_PARENT" ]]; then
+    echo "Error: refusing symlink ancestor '$_CHK_PARENT' in target base '$TARGET_BASE'" >&2
+    exit 1
+  fi
+  _NEXT_PARENT="$(dirname "$_CHK_PARENT")"
+  [[ "$_NEXT_PARENT" == "$_CHK_PARENT" ]] && break
+  _CHK_PARENT="$_NEXT_PARENT"
+done
 
 DEST_DIR="${TARGET_BASE}/apex-infinity"
 if [[ -L "$DEST_DIR" ]]; then
   echo "Error: refusing symlink destination '$DEST_DIR'" >&2
+  exit 1
+fi
+if [[ -L "$DEST_DIR/state" ]]; then
+  echo "Error: refusing symlink state directory '$DEST_DIR/state'" >&2
   exit 1
 fi
 
@@ -188,7 +204,7 @@ mkdir -p "$TARGET_BASE"
 STAGE_DIR="$(mktemp -d "${TARGET_BASE}/.apex-infinity-stage.XXXXXX")"
 STAGED_DEST="$STAGE_DIR/apex-infinity"
 
-python3 - "$SKILL_SRC" "$STAGED_DEST" <<'PY'
+python3 -B - "$SKILL_SRC" "$STAGED_DEST" <<'PY'
 import shutil, sys
 from pathlib import Path
 
@@ -200,6 +216,10 @@ shutil.copytree(
 )
 PY
 
+if [[ -L "$DEST_DIR/state" ]]; then
+  echo "Error: refusing symlink state directory '$DEST_DIR/state'" >&2
+  exit 1
+fi
 if [[ -e "$DEST_DIR" && -d "$DEST_DIR/state" ]]; then
   mkdir -p "$STAGED_DEST/state"
   cp -a "$DEST_DIR/state/." "$STAGED_DEST/state/"

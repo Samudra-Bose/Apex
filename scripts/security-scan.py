@@ -14,7 +14,7 @@ TEXT_EXTENSIONS = {
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv"}
 
 HOME_PATH_RE = re.compile(
-    r"/(?:home|Users)/(?!user/|example_user/|alice/|bob/)[A-Za-z0-9._-]+/"
+    r"/(?:home|Users)/(?!user(?:/|$|[\s\"'`;:,)])|example_user(?:/|$|[\s\"'`;:,)])|alice(?:/|$|[\s\"'`;:,)])|bob(?:/|$|[\s\"'`;:,)])|\.\.\.(?:/|$|[\s\"'`;:,)]))[A-Za-z0-9._-]+(?:/|$|[\s\"'`;:,)])"
 )
 SECRET_PATTERNS = [
     ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
@@ -26,6 +26,9 @@ SYNTHETIC_TEST_TOKEN_RE = re.compile(
     r"(?:ghp_1234567890[A-Za-z0-9]*|github_pat_1234567890[A-Za-z0-9_]*|sk-supersecretvalue[A-Za-z0-9]*)"
 )
 DB_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".db-wal", ".db-shm", ".sqlite-wal", ".sqlite-shm")
+FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx")
+FORBIDDEN_NAMES = {"id_rsa", "id_ed25519", "id_dsa", "id_ecdsa"}
+MAX_SCAN_BYTES = 2 * 1024 * 1024
 
 
 def is_binary_chunk(data: bytes) -> bool:
@@ -34,24 +37,38 @@ def is_binary_chunk(data: bytes) -> bool:
 
 def scan_repo(root: str) -> list[str]:
     findings: list[str] = []
-    for dirpath, dirnames, filenames in os.walk(root):
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         for d in list(dirnames):
+            dp = os.path.join(dirpath, d)
+            rel_d = os.path.relpath(dp, root)
+            if os.path.islink(dp):
+                findings.append(f"symlink_entry:{rel_d}")
+                dirnames.remove(d)
+                continue
             if d in SKIP_DIRS:
                 dirnames.remove(d)
                 continue
             if ".bak-" in d:
-                rel_d = os.path.relpath(os.path.join(dirpath, d), root)
                 findings.append(f"backup_dir:{rel_d}")
         for fn in filenames:
             fp = os.path.join(dirpath, fn)
             rel = os.path.relpath(fp, root)
-            if fn.endswith(DB_SUFFIXES):
+            if os.path.islink(fp):
+                findings.append(f"symlink_entry:{rel}")
+                continue
+            fn_low = fn.lower()
+            if fn_low.endswith(DB_SUFFIXES):
                 findings.append(f"db_or_wal_file:{rel}")
                 continue
+            if fn_low == ".env" or fn_low.startswith(".env.") or fn_low in FORBIDDEN_NAMES or fn_low.endswith(FORBIDDEN_SUFFIXES):
+                findings.append(f"forbidden_secret_file:{rel}")
+                continue
             _, ext = os.path.splitext(fn)
-            if ext.lower() not in TEXT_EXTENSIONS:
+            if ext and ext.lower() not in TEXT_EXTENSIONS:
                 continue
             try:
+                if os.path.getsize(fp) > MAX_SCAN_BYTES:
+                    continue
                 with open(fp, "rb") as fb:
                     raw = fb.read()
             except OSError as exc:

@@ -12,7 +12,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import any_secret_text, finite_float, has_secret_text, opt_str, req_str, strict_bool
+from v11._common import any_secret_text, finite_float, opt_str, req_str, strict_bool
 
 EPISTEMIC_STATE_KINDS = ("observed", "inferred", "assumed", "predicted", "simulated")
 MAX_WORLD_ENTITIES = 256
@@ -41,7 +41,7 @@ def evaluate_temporal_world_state(spec: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError(f"invalid temporal action {action!r}")
 
     task_id = req_str(spec, "task_id")
-    if has_secret_text(task_id) or any_secret_text(spec):
+    if any_secret_text(spec):
         return {"valid": False, "error": "secret_rejected", "history_preserved": True}
 
     now_raw = opt_str(spec, "reference_time", "2026-12-09T12:00:00Z")
@@ -170,8 +170,6 @@ def evaluate_temporal_world_state(spec: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError("supporting_evidence must be a list of strings")
     if not isinstance(contra, list) or not all(isinstance(x, str) for x in contra):
         raise ValueError("contradicting_evidence must be a list of strings")
-    if any(has_secret_text(x) for x in supp + contra):
-        return {"valid": False, "error": "secret_rejected", "history_preserved": True}
 
     issues: List[str] = []
     age_s = (ref_dt - obs_dt).total_seconds()

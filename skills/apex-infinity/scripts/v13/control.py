@@ -2,16 +2,15 @@
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 import sys
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import finite_float, opt_str, req_str, strict_bool
+from v11._common import finite_float, parse_token_telemetry, req_str, strict_bool
 
 V13_LIFECYCLE_STAGES = (
     "OBJECTIVE",
@@ -132,25 +131,7 @@ def evaluate_org_economics(spec: Dict[str, Any]) -> Dict[str, Any]:
     should_stop_optional = (marginal_gain <= marginal_cost) or (budget_remaining <= safety_reserve)
 
     # Strict telemetry separation: bytes vs metered actual_tokens vs heuristic estimated_tokens
-    raw_bytes = spec.get("bytes_used", 0)
-    if isinstance(raw_bytes, bool) or not isinstance(raw_bytes, int) or raw_bytes < 0:
-        raise ValueError("bytes_used must be a non-negative integer")
-    raw_actual = spec.get("actual_tokens")
-    if raw_actual is not None and (isinstance(raw_actual, bool) or not isinstance(raw_actual, int) or raw_actual < 0):
-        raise ValueError("actual_tokens must be null or a non-negative integer")
-    raw_est = spec.get("estimated_tokens")
-    if raw_est is not None:
-        if isinstance(raw_est, bool) or not isinstance(raw_est, (int, float)):
-            raise ValueError("estimated_tokens must be null or a non-negative finite number")
-        try:
-            est_f = float(raw_est)
-        except OverflowError as exc:
-            raise ValueError("estimated_tokens must be a finite number") from exc
-        if not math.isfinite(est_f) or est_f < 0:
-            raise ValueError("estimated_tokens must be null or a non-negative finite number")
-        est_tokens: int | None = int(est_f)
-    else:
-        est_tokens = max(0, (raw_bytes + 3) // 4) if raw_bytes > 0 else 0
+    raw_bytes, raw_actual, est_tokens, _ = parse_token_telemetry(spec)
 
     return {
         "valid": True,

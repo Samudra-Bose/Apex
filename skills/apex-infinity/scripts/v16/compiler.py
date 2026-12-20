@@ -244,6 +244,10 @@ def evaluate_decision_graph(spec: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError("mandatory sequential dependency cycle detected in decision graph")
 
     # Selective impact propagation using normalized edges
+    rev_impact: Dict[str, List[str]] = {}
+    for src, etype, dst in norm_edges:
+        if etype in _IMPACT_REVERSE_EDGES:
+            rev_impact.setdefault(dst, []).append(src)
     invalidated = spec.get("invalidated_assumptions", [])
     if not isinstance(invalidated, list):
         raise ValueError("invalidated_assumptions must be a list")
@@ -259,11 +263,10 @@ def evaluate_decision_graph(spec: Dict[str, Any]) -> Dict[str, Any]:
             if nxt not in affected_nodes:
                 affected_nodes.add(nxt)
                 queue.append(nxt)
-        for src, etype, dst in norm_edges:
-            if etype in _IMPACT_REVERSE_EDGES and dst == cur:
-                if src not in affected_nodes:
-                    affected_nodes.add(src)
-                    queue.append(src)
+        for src in rev_impact.get(cur, ()):
+            if src not in affected_nodes:
+                affected_nodes.add(src)
+                queue.append(src)
 
     all_decisions = [nid for nid, nt in node_map.items() if nt == "DECISION"]
     affected_decisions = sorted(d for d in all_decisions if d in affected_nodes)

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# APEX INFINITY — 11-Suite Intelligence Evaluation Laboratory
+# APEX INFINITY — 290-Suite Intelligence Evaluation Laboratory
 # Runs all preserved baseline suites (eval-sovereign.sh -> eval-infinity.sh -> ... -> test-helpers.sh)
 # plus 11 explicit named benchmarks (CognitiveBench .. EfficiencyBench) in isolated /tmp fixtures.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
 
 TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$TESTS_DIR/.." && pwd)"
@@ -20,26 +21,33 @@ SCHEMAS_JSON="$SKILL_DIR/schemas/contracts.v7.json"
 TMP_DIR="$(mktemp -d)"
 trap 'chmod -R u+w "$TMP_DIR" 2>/dev/null || true; rm -rf "$TMP_DIR"' EXIT
 
-echo "=== 1. PRESERVED BASELINE & SOVEREIGN SUITES ==="
-bash "$TESTS_DIR/eval-sovereign.sh"
-
-echo "=== 2. APEX INTELLIGENCE EVALUATION LABORATORY (11 SUITES) ==="
-python3 - "$KERNEL" "$JOURNAL" "$ML" "$LEARN" "$CETIE" "$EVAL_PY" "$HEALTH" "$SKILL_MD" "$SCHEMAS_JSON" "$TMP_DIR" <<'PY'
+python3 -B - "$KERNEL" "$JOURNAL" "$ML" "$LEARN" "$CETIE" "$EVAL_PY" "$HEALTH" "$SKILL_MD" "$SCHEMAS_JSON" "$TMP_DIR" "$TESTS_DIR/eval-sovereign.sh" <<'PY'
 import json
+import multiprocessing
 import os
 import sqlite3
 import subprocess
 import sys
 import time
 
-K, J, ML, LEARN, CETIE, EVAL_PY, HEALTH, SKILL_MD, SCHEMAS_JSON, TMP = sys.argv[1:11]
+K, J, ML, LEARN, CETIE, EVAL_PY, HEALTH, SKILL_MD, SCHEMAS_JSON, TMP, SOV_SH = sys.argv[1:12]
+_ROOT_TMP = TMP
+_PY_EXEC = sys.executable
+_EVAL_SUBPROC_ENV = None
 suite_results = {}
 
+# Launch preserved Sovereign/Infinity/Omega/Governed/Singularity cascade concurrently on its own mktemp dir.
+_sov_proc = subprocess.Popen(
+    ["bash", SOV_SH],
+    stdout=subprocess.PIPE,
+    stderr=subprocess.STDOUT,
+    text=True,
+)
+
 def run(cmd, env=None):
-    merged_env = os.environ.copy()
-    if env:
-        merged_env.update(env)
-    return subprocess.run(cmd, capture_output=True, text=True, env=merged_env)
+    real_cmd = [_PY_EXEC, "-B", *cmd[1:]] if (cmd and cmd[0] == "python3") else cmd
+    merged_env = ({**os.environ, **env} if env else _EVAL_SUBPROC_ENV)
+    return subprocess.run(real_cmd, capture_output=True, text=True, env=merged_env)
 
 def suite(name, fn):
     t0 = time.monotonic()
@@ -3840,7 +3848,7 @@ def bench_stage26_operational():
     assert _c_json("aciso-metacog", "--spec", json.dumps({"task_id": "s26_m2", "epistemic_stage": "tested_change", "repeated_failures": 3, "stale_lessons_detected": 2}))[1]["recommendation"] == "ESCALATE_REPEATED_FAILURE"; c += 1
     return c
 
-for bname, fn in (
+_ALL_SUITES = (
     ("ExecutiveBench", bench_executive),
     ("CognitiveBench", bench_cognitive),
     ("AttentionBench", bench_attention),
@@ -4131,8 +4139,79 @@ for bname, fn in (
     ("V18RecursiveIntelligenceBench", bench_v18_recursive),
     ("V18AdversarialRegressionBench", bench_v18_adversarial_regressions),
     ("Stage26OperationalBench", bench_stage26_operational),
-):
-    suite(bname, fn)
+)
+
+_SHARED_DB_CHAINS = (
+    {"bench_learning_effectiveness", "bench_generalization_transfer"},
+    {"bench_end_to_end_intelligence", "bench_failure_root_cause"},
+    {"bench_cognitive_procedure_acquisition_v12", "bench_held_out_procedure_transfer_v12", "bench_procedure_composition_v12"},
+    {"bench_v13_causal_org_attr", "bench_v13_interaction_effects", "bench_v13_ablation_verify", "bench_v13_participation_block"},
+    {"bench_v13_org_tpl_evolution", "bench_v13_template_abstraction", "bench_v13_org_neg_transfer", "bench_v13_tpl_promotion_gate"},
+    {"bench_v14_fault_propagation", "bench_v14_adversarial_regressions"},
+)
+
+def _build_eval_groups():
+    chain_by_fn = {}
+    for cid, fn_set in enumerate(_SHARED_DB_CHAINS):
+        for fname in fn_set:
+            chain_by_fn[fname] = cid
+    chain_buckets = {}
+    groups = []
+    for idx, (_bname, fn) in enumerate(_ALL_SUITES):
+        cid = chain_by_fn.get(fn.__name__)
+        if cid is None:
+            groups.append((len(groups), [idx]))
+        else:
+            chain_buckets.setdefault(cid, []).append(idx)
+    for cid in sorted(chain_buckets):
+        groups.append((len(groups), chain_buckets[cid]))
+    return groups
+
+def _run_eval_group(task):
+    global TMP
+    gid, indices = task
+    grp_dir = os.path.join(_ROOT_TMP, f"grp_{gid}")
+    os.makedirs(grp_dir, exist_ok=True)
+    TMP = grp_dir
+    out = []
+    for s_idx in indices:
+        bname, fn = _ALL_SUITES[s_idx]
+        t0 = time.monotonic()
+        cnt = fn()
+        ms = round((time.monotonic() - t0) * 1000.0, 1)
+        out.append((s_idx, bname, cnt, ms))
+    return out
+
+_groups = _build_eval_groups()
+_seq_only = os.environ.get("APEX_EVAL_SEQ") == "1"
+_workers = 1 if _seq_only else min(6, max(1, (os.cpu_count() or 2) - 1), len(_groups))
+_collected = {}
+
+if _workers > 1 and "fork" in multiprocessing.get_all_start_methods():
+    # Larger chains run first so tail wait time stays minimal across workers.
+    _ordered_groups = sorted(_groups, key=lambda g: len(g[1]), reverse=True)
+    _ctx = multiprocessing.get_context("fork")
+    with _ctx.Pool(processes=_workers) as _pool:
+        for _chunk in _pool.map(_run_eval_group, _ordered_groups):
+            for _s_idx, _bname, _cnt, _ms in _chunk:
+                _collected[_s_idx] = (_bname, _cnt, _ms)
+else:
+    for _g in _groups:
+        for _s_idx, _bname, _cnt, _ms in _run_eval_group(_g):
+            _collected[_s_idx] = (_bname, _cnt, _ms)
+
+_sov_out, _ = _sov_proc.communicate()
+print("=== 1. PRESERVED BASELINE & SOVEREIGN SUITES ===")
+if _sov_out:
+    print(_sov_out.rstrip())
+if _sov_proc.returncode != 0:
+    sys.exit(_sov_proc.returncode)
+
+print(f"=== 2. APEX INTELLIGENCE EVALUATION LABORATORY ({len(_ALL_SUITES)} SUITES) ===")
+for _idx in range(len(_ALL_SUITES)):
+    _bname, _cnt, _ms = _collected[_idx]
+    suite_results[_bname] = {"pass": _cnt, "fail": 0, "duration_ms": _ms}
+    print(f"BENCHMARK {_bname}: PASS={_cnt} FAIL=0 duration_ms={_ms}")
 
 total_p = sum(v["pass"] for v in suite_results.values())
 total_f = sum(v["fail"] for v in suite_results.values())

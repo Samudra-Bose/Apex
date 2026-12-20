@@ -1,0 +1,27 @@
+"""Single authoritative Task and Auth FSM transition tables for APEX kernel modules."""
+
+from __future__ import annotations
+
+TASK_TRANSITIONS = {
+    "CREATED": {"UNDERSTANDING", "BLOCKED", "CANCELLED"},
+    "UNDERSTANDING": {"PLANNING", "PAUSED", "BLOCKED", "FAILED", "CANCELLED"},
+    "PLANNING": {"READY", "PAUSED", "BLOCKED", "FAILED", "CANCELLED"},
+    "READY": {"RUNNING", "PAUSED", "BLOCKED", "FAILED", "CANCELLED"},
+    "RUNNING": {"VERIFYING", "PAUSED", "BLOCKED", "FAILED", "CANCELLED"},
+    "VERIFYING": {"COMPLETED", "RUNNING", "PAUSED", "BLOCKED", "FAILED", "CANCELLED"},
+    "COMPLETED": set(),
+    "PAUSED": {"UNDERSTANDING", "PLANNING", "READY", "RUNNING", "CANCELLED"},
+    "BLOCKED": {"UNDERSTANDING", "PLANNING", "READY", "CANCELLED"},
+    "FAILED": {"CREATED", "UNDERSTANDING", "PLANNING", "CANCELLED"},
+    "CANCELLED": set(),
+}
+
+AUTH_TRANSITIONS = {
+    "PROPOSED": {"PENDING", "DENIED", "CANCELLED"},
+    "PENDING": {"APPROVED", "DENIED", "EXPIRED", "REVOKED"},
+    "APPROVED": {"CONSUMED", "EXPIRED", "REVOKED"},
+    "CONSUMED": set(),
+    "DENIED": set(),
+    "EXPIRED": set(),
+    "REVOKED": set(),
+}

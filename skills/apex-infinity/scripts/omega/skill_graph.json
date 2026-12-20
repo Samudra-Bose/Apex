@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "provenance": "Locally authored ASOS skill-graph adapted into APEX INFINITY Omega",
+  "cross_cutting_skills": {
+    "always_consider_t2_plus": ["token-efficiency"],
+    "bugfix_narrow": ["surgical-patch"],
+    "last_mile_proof": ["verify-and-stop"],
+    "long_horizon_t4": ["ralph-loop"]
+  },
+  "t1_trivial_cues": ["typo", "typos", "readme", "comment", "comments", "docstring", "docstrings", "rename", "whitespace", "formatting", "spell", "spelling"],
+  "t4_construction_verbs": ["build", "create", "make", "scaffold", "develop", "architect", "launch"],
+  "t4_scope_nouns": ["website", "platform", "application", "mvp", "hackathon", "full-stack", "fullstack", "system", "from scratch", "landing page", "portfolio"],
+  "known_external_techs": {
+    "rust": ["rust", "cargo", "axum", "actix", "tokio"],
+    "go": ["golang", "gin", "fiber", "echo"],
+    "kubernetes": ["kubernetes", "k8s", "helm"],
+    "terraform": ["terraform", "opentofu"],
+    "graphql": ["graphql", "apollo", "urql"],
+    "vue_svelte": ["vue", "nuxt", "svelte", "sveltekit"],
+    "mobile": ["react-native", "expo", "flutter", "swiftui", "kotlin"]
+  },
+  "clusters": {
+    "awwwards_creative_web": {
+      "intent": "build_creative",
+      "trigger_keywords": ["awwwards", "awwards", "3d", "webgl", "webgpu", "r3f", "threejs", "three.js", "gsap", "lenis", "parallax", "shader", "interactive", "landing page", "portfolio", "hero", "motion", "kinetic"],
+      "default_tier": "T3",
+      "waves": {
+        "wave_1_direction": ["scene-direction", "ui-ux-pro-max", "creative-ui"],
+        "wave_2_implementation": ["awwwards-animations", "gsap-react", "gsap-scrolltrigger", "gsap-performance", "threejs-react-three-fiber", "threejs-fundamentals", "ui-implementation"],
+        "wave_3_verification": ["accessibility-audit", "playwright-qa", "verify-and-stop"]
+      },
+      "recommended_agents": ["research-specialist", "asos-creative", "asos-frontend", "asos-qa-debugger"],
+      "recommended_mcps": ["context7", "playwright", "chrome-devtools"],
+      "max_per_wave": 4
+    },
+    "frontend_ui_app": {
+      "intent": "build_frontend",
+      "trigger_keywords": ["react", "vite", "tailwind", "frontend", "dashboard", "component", "ui", "ux", "responsive", "css", "form", "modal", "table", "shadcn"],
+      "suppress_when_intent": ["bugfix", "audit"],
+      "default_tier": "T2",
+      "waves": {
+        "wave_1_direction": ["feature-planning", "ui-ux-pro-max", "design-system"],
+        "wave_2_implementation": ["ui-implementation", "ui-styling", "shadcn"],
+        "wave_3_verification": ["accessibility-audit", "playwright-qa", "verify-and-stop"]
+      },
+      "recommended_agents": ["asos-frontend", "asos-qa-debugger"],
+      "recommended_mcps": ["context7", "playwright", "chrome-devtools"],
+      "max_per_wave": 3
+    },
+    "backend_api_db": {
+      "intent": "build_backend",
+      "trigger_keywords": ["api", "rest", "backend", "fastapi", "django", "flask", "express", "fastify", "hono", "auth", "jwt", "oauth", "database", "postgres", "postgresql", "sqlite", "prisma", "drizzle", "sqlalchemy", "migration", "endpoint"],
+      "suppress_when_intent": ["audit"],
+      "default_tier": "T2",
+      "waves": {
+        "wave_1_direction": ["feature-planning", "architecture-review"],
+        "wave_2_implementation": ["architecture-review"],
+        "wave_3_verification": ["pr-release-review", "verify-and-stop"]
+      },
+      "recommended_agents": ["repo-architect", "asos-backend", "quality-verifier"],
+      "recommended_mcps": ["context7"],
+      "max_per_wave": 3
+    },
+    "aiml_python": {
+      "intent": "build_aiml",
+      "trigger_keywords": ["ml", "ai", "machine learning", "python", "numpy", "pandas", "matplotlib", "pytorch", "tensorflow", "sklearn", "scikit-learn", "transformers", "llm", "rag", "embedding", "model", "training", "inference"],
+      "suppress_when_intent": ["audit"],
+      "default_tier": "T2",
+      "waves": {
+        "wave_1_direction": ["feature-planning"],
+        "wave_2_implementation": [],
+        "wave_3_verification": ["verify-and-stop"]
+      },
+      "recommended_agents": ["asos-aiml", "asos-qa-debugger"],
+      "recommended_mcps": ["context7"],
+      "max_per_wave": 3
+    },
+    "hackathon_mvp": {
+      "intent": "build_mvp",
+      "trigger_keywords": ["hackathon", "mvp", "prototype", "demo", "pitch", "deck"],
+      "default_tier": "T4",
+      "waves": {
+        "wave_1_direction": ["feature-planning", "ui-ux-pro-max", "creative-ui"],
+        "wave_2_implementation": ["ui-styling", "slides"],
+        "wave_3_verification": ["playwright-qa", "verify-and-stop"]
+      },
+      "recommended_agents": ["repo-architect", "asos-backend", "asos-frontend", "asos-qa-debugger"],
+      "recommended_mcps": ["context7", "playwright"],
+      "max_per_wave": 4
+    },
+    "bugfix_debug": {
+      "intent": "bugfix",
+      "trigger_keywords": ["bug", "fix", "error", "broken", "fail", "failing", "crash", "exception", "500", "401", "404", "regression", "investigate", "debug", "build failure"],
+      "default_tier": "T2",
+      "waves": {
+        "wave_1_direction": [],
+        "wave_2_implementation": ["surgical-patch"],
+        "wave_3_verification": ["playwright-qa", "verify-and-stop"]
+      },
+      "recommended_agents": ["asos-qa-debugger"],
+      "recommended_mcps": ["playwright", "chrome-devtools", "context7"],
+      "max_per_wave": 3
+    },
+    "audit_review": {
+      "intent": "audit",
+      "trigger_keywords": ["review", "audit", "security", "vulnerability", "performance", "architecture", "refactor", "cleanup", "accessibility", "wcag", "pr", "release"],
+      "default_tier": "T3",
+      "waves": {
+        "wave_1_direction": ["architecture-review"],
+        "wave_2_implementation": ["accessibility-audit"],
+        "wave_3_verification": ["pr-release-review", "code-review", "verify-and-stop"]
+      },
+      "recommended_agents": ["quality-verifier", "repo-architect", "asos-qa-debugger"],
+      "recommended_mcps": ["chrome-devtools", "playwright"],
+      "max_per_wave": 4
+    }
+  },
+  "overlap_groups": [
+    {
+      "name": "ui_creative_design",
+      "priority": ["ui-ux-pro-max", "creative-ui", "taste-skill", "design-ui", "frontend-design", "design-taste-frontend"],
+      "keep_max": 2
+    },
+    {
+      "name": "ui_components",
+      "priority": ["ui-implementation", "ui-styling", "shadcn", "shadcn-ui"],
+      "keep_max": 2
+    },
+    {
+      "name": "browser_qa",
+      "priority": ["playwright-qa", "webapp-testing", "playwright"],
+      "keep_max": 1
+    },
+    {
+      "name": "code_review",
+      "priority": ["pr-release-review", "code-review", "coderabbit-review", "autofix"],
+      "keep_max": 1
+    }
+  ],
+  "stack_exclusions": {
+    "gsap-frameworks": {
+      "require_signal_or_query": {
+        "signals": ["frontend_vue", "frontend_svelte"],
+        "query_any": ["vue", "svelte", "nuxt", "sveltekit"]
+      }
+    },
+    "gsap-core": {
+      "require_signal_or_query": {
+        "signals": ["creative_gsap"],
+        "query_any": ["gsap", "animation", "motion", "tween", "transition", "kinetic"]
+      }
+    },
+    "threejs-fundamentals": {
+      "require_signal_or_query": {
+        "signals": ["creative_threejs", "creative_r3f"],
+        "query_any": ["three", "threejs", "3d", "webgl", "webgpu", "canvas", "mesh", "shader"]
+      }
+    },
+    "awwwards-animations": {
+      "require_signal_or_query": {
+        "signals": ["creative_gsap", "creative_lenis"],
+        "query_any": ["awwwards", "animation", "motion", "parallax", "scrolltrigger", "lenis"]
+      }
+    },
+    "slides": {
+      "require_query_any": ["slide", "slides", "deck", "pitch", "presentation"]
+    },
+    "banner-design": {
+      "require_query_any": ["banner", "poster", "ad", "social", "thumbnail"]
+    },
+    "autofix": {
+      "require_query_any": ["coderabbit", "pr comment", "review thread", "github pr"]
+    },
+    "migrate-workflows": {
+      "require_query_any": ["legacy workflow", "migrate workflow", "workflows"]
+    }
+  }
+}

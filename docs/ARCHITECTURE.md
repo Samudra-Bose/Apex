@@ -1,6 +1,8 @@
 # Architecture Guide
 
-APEX INFINITY (V18, Stage 26) is organized as a modular monolith in pure Python standard library (`scripts/`), built around one authoritative deterministic control plane (`scripts/apex-kernel.py`) and one shared primitive library (`scripts/apex_common.py`).
+APEX INFINITY (`V1`–`V40` / Project Chrysalis) runs on pure Python standard library (`skills/apex-infinity/scripts/`), unifying its deterministic `V1`–`V18` control plane (`scripts/apex-kernel.py`, `scripts/apex_common.py`) and `V20`–`V40` `omega/` intelligence/synthesis engines (`scripts/omega/`) behind one flat [`ApexRuntimeContext`](../skills/apex-infinity/scripts/omega/runtime_context.py) DI container and the [`apex.py`](../skills/apex-infinity/scripts/apex.py) facade.
+
+See [CHRYSALIS_ARCHITECTURE.md](CHRYSALIS_ARCHITECTURE.md) for the complete `V1`–`V40` architecture diagram and engine table.
 
 ## Six Cooperating Logical Planes
 
@@ -15,6 +17,7 @@ APEX INFINITY (V18, Stage 26) is organized as a modular monolith in pure Python 
 
 ## Lazy Dispatch & Single Ownership
 
-- `scripts/apex-kernel.py` lazy-loads `scripts/v11/`–`scripts/v17/` on subcommand dispatch while verifying `_V11_KEYS.._V17_KEYS` parity against package state maps.
-- Canonical schemas (`96` contracts, `SCHEMA_VERSION = "7.0"`) live exclusively in `schemas/contracts.v7.json` and `scripts/apex-kernel.py` (`CANONICAL_CONTRACTS`), verified in parity by `scripts/skill-health.sh`.
-- ACISO is internal to APEX INFINITY; ASOS is external and optional (`depends_on_asos=false`). Detailed historical specifications reside in `references/`.
+- `scripts/apex.py` provides one unified facade (`ApexSovereignFacade`) over `V1`–`V40` with zero-DB read-only defaults and fast `health` / `REFLEX` dispatch.
+- `scripts/apex-kernel.py`, `apex-cetie.py`, `apex-{journal,learn,ml,eval}.py`, and `omega/coordinator.py` use two-phase lazy subcommand parsing via `scripts/cli_lazy.py`, and `v35`–`v40` OS layers defer heavy lower-layer construction until accessed.
+- Canonical schemas (`96` contracts, `SCHEMA_VERSION = "7.0"`) live in `schemas/contracts.v7.json` and `scripts/kernel/common_ops.py` (`CANONICAL_CONTRACTS`), verified in parity by `scripts/skill-health.sh`.
+- ACISO is internal to APEX INFINITY; ASOS is external and optional (`depends_on_asos=false`). Detailed module specs reside in `../skills/apex-infinity/references/`.

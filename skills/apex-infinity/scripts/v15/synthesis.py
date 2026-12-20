@@ -5,13 +5,13 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 import sys
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import any_secret_text, finite_float, has_secret_text, opt_str, req_str, strict_bool
+from v11._common import any_secret_text, finite_float, opt_str, req_str, strict_bool
 from v12.abstraction import run_abstraction_engine
 
 NOVELTY_CLASSES = (

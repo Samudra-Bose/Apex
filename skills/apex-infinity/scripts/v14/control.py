@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import math
 from pathlib import Path
 import sys
 from typing import Any, Dict
@@ -12,7 +11,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from v11._common import finite_float, opt_str, strict_bool
+from v11._common import finite_float, opt_str, parse_token_telemetry, strict_bool
 
 V14_LIFECYCLE_STAGES = (
     "OBJECTIVE",
@@ -159,25 +158,7 @@ def evaluate_simulation_budget(spec: Dict[str, Any]) -> Dict[str, Any]:
     should_compute = within_budget and (not direct_sufficient) and (net_voc > 0.0)
 
     # Strict byte vs actual vs estimated token separation
-    raw_bytes = spec.get("bytes_used", 0)
-    if isinstance(raw_bytes, bool) or not isinstance(raw_bytes, int) or raw_bytes < 0:
-        raise ValueError("bytes_used must be a non-negative integer")
-    raw_actual = spec.get("actual_tokens")
-    if raw_actual is not None and (isinstance(raw_actual, bool) or not isinstance(raw_actual, int) or raw_actual < 0):
-        raise ValueError("actual_tokens must be null or a non-negative integer")
-    raw_est = spec.get("estimated_tokens")
-    if raw_est is not None:
-        if isinstance(raw_est, bool) or not isinstance(raw_est, (int, float)):
-            raise ValueError("estimated_tokens must be a finite non-negative number")
-        try:
-            est_f = float(raw_est)
-        except OverflowError as exc:
-            raise ValueError("estimated_tokens must be finite") from exc
-        if not math.isfinite(est_f) or est_f < 0:
-            raise ValueError("estimated_tokens must be finite >= 0")
-        est_tokens = int(est_f)
-    else:
-        est_tokens = max(0, (raw_bytes + 3) // 4) if raw_bytes > 0 else 0
+    raw_bytes, raw_actual, est_tokens, has_caller_est = parse_token_telemetry(spec)
 
     if not within_budget:
         return {
@@ -218,5 +199,5 @@ def evaluate_simulation_budget(spec: Dict[str, Any]) -> Dict[str, Any]:
         "bytes_used": raw_bytes,
         "actual_tokens": raw_actual,
         "estimated_tokens": est_tokens,
-        "token_measurement": "actual_metered" if raw_actual is not None else ("caller_estimated_tokens" if raw_est is not None else "heuristic_bytes_div_4_separate"),
+        "token_measurement": "actual_metered" if raw_actual is not None else ("caller_estimated_tokens" if has_caller_est else "heuristic_bytes_div_4_separate"),
     }
