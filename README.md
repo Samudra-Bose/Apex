@@ -94,13 +94,10 @@ python3 skills/apex-infinity/scripts/apex.py health --check-cycles --format huma
 You should see `valid: True`, `ok: True`, `contracts: 96`, `tarjan_cycles: 0`, and `db_status: checked=False exists=False created=False`:
 
 ```text
-command: health
-valid: True
-ok: True
-contracts: 96
-schema_version: 7.0
-skill_md_bytes: 2115
-tarjan_cycles: 0
+APEX health: valid=True ok=True auth_grant=False
+  contracts: 96
+  skill_md_bytes: 2115
+  tarjan_cycles: 0
 ```
 
 Want to run the full test laboratory (`1,221` checks)?

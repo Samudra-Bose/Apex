@@ -13,7 +13,8 @@ import math
 import time
 import zlib
 from collections import deque
-from typing import Any, Dict, List, Optional, Set, Tuple, Sequence
+from functools import lru_cache
+from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple, Sequence
 
 from .v30_math_opt import SimplexLPSolver, SymmetricJacobiEigenSolver
 from .v33_spectral_context import (
@@ -103,23 +104,36 @@ def _normalize_mdl_payload(text: str) -> bytes:
     return " ".join(s.split()).encode("utf-8")
 
 
-def _trigram_jaccard_distance(ba: bytes, bb: bytes) -> float:
+def _trigram_set(ba: bytes) -> FrozenSet[str]:
     sa = ba.decode("utf-8", errors="ignore")
-    sb = bb.decode("utf-8", errors="ignore")
-    if sa == sb:
-        return 0.0
-    ga = {sa[i:i + 3] for i in range(max(1, len(sa) - 2))}
-    gb = {sb[i:i + 3] for i in range(max(1, len(sb) - 2))}
-    union = ga | gb
-    if not union:
-        return 0.0
-    return 1.0 - (float(len(ga & gb)) / float(len(union)))
+    return frozenset(sa[i:i + 3] for i in range(max(1, len(sa) - 2)))
 
 
-def mdl_ncd_distance(src_a: str, src_b: str) -> float:
-    """Compute Normalized Compression Distance via stdlib zlib with short-string trigram guard."""
-    ba = _normalize_mdl_payload(src_a)
-    bb = _normalize_mdl_payload(src_b)
+def _trigram_jaccard_from_sets(ga: FrozenSet[str], gb: FrozenSet[str]) -> float:
+    union_len = len(ga | gb)
+    if union_len == 0:
+        return 0.0
+    return 1.0 - (float(len(ga & gb)) / float(union_len))
+
+
+@lru_cache(maxsize=512)
+def _prepare_mdl_entry(src: str) -> Tuple[bytes, float, float, Optional[FrozenSet[str]]]:
+    ba = _normalize_mdl_payload(src)
+    if not ba:
+        return (b"", 0.0, 0.0, None)
+    if len(ba) < 48:
+        return (ba, 0.0, 0.0, _trigram_set(ba))
+    ca = float(len(zlib.compress(ba, level=9)))
+    caa = float(len(zlib.compress(ba + b"\n" + ba, level=9)))
+    return (ba, ca, caa, None)
+
+
+def _mdl_ncd_distance_prepared(
+    ea: Tuple[bytes, float, float, Optional[FrozenSet[str]]],
+    eb: Tuple[bytes, float, float, Optional[FrozenSet[str]]],
+) -> float:
+    ba, ca, caa, ga = ea
+    bb, cb, cbb, gb = eb
     if not ba and not bb:
         return 0.0
     if not ba or not bb:
@@ -127,19 +141,22 @@ def mdl_ncd_distance(src_a: str, src_b: str) -> float:
     if ba == bb:
         return 0.0
     if min(len(ba), len(bb)) < 48:
-        return max(0.0, min(1.0, _trigram_jaccard_distance(ba, bb)))
-    ca = float(len(zlib.compress(ba, level=9)))
-    cb = float(len(zlib.compress(bb, level=9)))
+        return max(0.0, min(1.0, _trigram_jaccard_from_sets(ga or _trigram_set(ba), gb or _trigram_set(bb))))
     cab = float(len(zlib.compress(ba + b"\n" + bb, level=9)))
     cba = float(len(zlib.compress(bb + b"\n" + ba, level=9)))
     joint = 0.5 * (cab + cba)
     denom = max(ca, cb, 1.0)
-    caa = float(len(zlib.compress(ba + b"\n" + ba, level=9)))
-    cbb = float(len(zlib.compress(bb + b"\n" + bb, level=9)))
     self_floor = min(0.25, 0.5 * (max(0.0, (caa - ca) / max(ca, 1.0)) + max(0.0, (cbb - cb) / max(cb, 1.0))))
     raw = max(0.0, (joint - min(ca, cb)) / denom)
     norm = max(0.0, raw - self_floor) / max(1e-6, 1.0 - self_floor)
     return max(0.0, min(1.0, norm))
+
+
+def mdl_ncd_distance(src_a: str, src_b: str) -> float:
+    """Compute Normalized Compression Distance via stdlib zlib with short-string trigram guard."""
+    if src_a == src_b:
+        return 0.0
+    return _mdl_ncd_distance_prepared(_prepare_mdl_entry(src_a), _prepare_mdl_entry(src_b))
 
 
 def mdl_ncd_similarity(src_a: str, src_b: str) -> float:
@@ -755,23 +772,18 @@ class TopoActiveContextOptimizer(ActiveContextOptimizer):
         weights: Dict[str, float],
     ) -> Dict[str, Dict[str, float]]:
         sim = super()._build_similarity_map(graph, candidates, weights)
-        # Augment same-kind symbol structural similarity via AST-normalized MDL/NCD
-        fn_texts = {
-            c: cls._node_source_slice(graph, c)
-            for c in candidates
-            if graph.nodes[c].get("kind") == "function"
-        }
-        fn_ids = list(fn_texts.keys())
-        for i, ci in enumerate(fn_ids):
-            si = fn_texts[ci]
-            if len(si.strip()) < 20:
+        # Augment same-kind symbol structural similarity via AST-normalized MDL/NCD (precomputed once per symbol)
+        fn_prepared: List[Tuple[str, Tuple[bytes, float, float, Optional[FrozenSet[str]]]]] = []
+        for c in candidates:
+            if graph.nodes[c].get("kind") != "function":
                 continue
-            for j in range(i + 1, len(fn_ids)):
-                cj = fn_ids[j]
-                sj = fn_texts[cj]
-                if len(sj.strip()) < 20:
-                    continue
-                ncd_s = mdl_ncd_similarity(si, sj)
+            sc = cls._node_source_slice(graph, c)
+            if len(sc.strip()) >= 20:
+                fn_prepared.append((c, _prepare_mdl_entry(sc)))
+        for i, (ci, ei) in enumerate(fn_prepared):
+            for j in range(i + 1, len(fn_prepared)):
+                cj, ej = fn_prepared[j]
+                ncd_s = max(0.0, min(1.0, 1.0 - _mdl_ncd_distance_prepared(ei, ej)))
                 if ncd_s >= 0.85:
                     prev = sim[ci].get(cj, 0.0)
                     fused = max(prev, min(0.97, ncd_s))
@@ -827,20 +839,21 @@ class TopoActiveContextOptimizer(ActiveContextOptimizer):
                 reverse=True,
             )
             proxy_nodes = {nid: dict(nd) for nid, nd in graph.nodes.items()}
-            reps: List[Tuple[str, str, str]] = []
+            reps: List[Tuple[str, Tuple[bytes, float, float, Optional[FrozenSet[str]]], str]] = []
             for fid in fn_nodes:
                 if fid not in pool_set:
                     continue
                 src_u = cls._node_source_slice(graph, fid)
                 if len(src_u.strip()) < 20:
                     continue
+                prep_u = _prepare_mdl_entry(src_u)
                 assigned_ec = proxy_nodes[fid].get("e_class_id")
                 merged_ec: Optional[str] = None
-                for rep_id, rep_src, rep_ec in reps:
+                for rep_id, rep_prep, rep_ec in reps:
                     if proxy_nodes[rep_id].get("path") == proxy_nodes[fid].get("path"):
                         continue
                     same_ast = bool(assigned_ec and assigned_ec == rep_ec)
-                    ncd_hit = mdl_ncd_similarity(src_u, rep_src) >= float(ncd_dedup_threshold)
+                    ncd_hit = (1.0 - _mdl_ncd_distance_prepared(prep_u, rep_prep)) >= float(ncd_dedup_threshold)
                     if same_ast or ncd_hit:
                         merged_ec = rep_ec
                         if ncd_hit:
@@ -852,7 +865,7 @@ class TopoActiveContextOptimizer(ActiveContextOptimizer):
                 else:
                     ec_label = str(assigned_ec or f"ncd_{fid}")
                     proxy_nodes[fid]["e_class_id"] = ec_label
-                    reps.append((fid, src_u, ec_label))
+                    reps.append((fid, prep_u, ec_label))
 
             class _GraphView:
                 def __init__(self, orig: ProgramWorldGraph, nodes_map: Dict[str, Dict[str, Any]]) -> None:

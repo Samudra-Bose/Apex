@@ -1434,7 +1434,8 @@ class V33AionOS:
         context_pack = TopoActiveContextOptimizer.compile_context_pack(graph, spectral, token_budget=token_budget)
         egraph_summary = self._versioned_egraph_summary(g_info, context_pack)
         return {
-            "valid": bool(spectral.get("valid", True)) and not bool(spectral.get("has_circular_dependencies")),
+            "valid": bool(spectral.get("valid", True)),
+            "has_circular_dependencies": bool(spectral.get("has_circular_dependencies")),
             "graph": g_info,
             "spectral": spectral,
             "context_pack": context_pack,
