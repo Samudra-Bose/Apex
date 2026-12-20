@@ -83,7 +83,7 @@ def scan_repo(root: str) -> list[str]:
                 for label, pat in SECRET_PATTERNS:
                     m = pat.search(line)
                     if m:
-                        if rel.startswith("skills/apex-infinity/tests/eval-") and SYNTHETIC_TEST_TOKEN_RE.fullmatch(m.group(0)):
+                        if rel.startswith("skills/apex/tests/eval-") and SYNTHETIC_TEST_TOKEN_RE.fullmatch(m.group(0)):
                             continue
                         findings.append(f"secret_{label}:{rel}:{lineno}")
     return findings

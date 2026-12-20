@@ -22,7 +22,7 @@ For the interactive GitHub Pages showcase, open [`docs/index.html`](index.html).
 | Document | Description |
 | :--- | :--- |
 | [**Installation Guide**](INSTALLATION.md) | `npx skills add`, `install-apex.sh`, `verify-install.sh`, and host compatibility matrix |
-| [**Usage Guide**](USAGE.md) | `apex.py` single-command workflows, `/apex-infinity` invocation, and `omega/coordinator.py` modes |
+| [**Usage Guide**](USAGE.md) | `apex.py` single-command workflows, `/apex` invocation, and `omega/coordinator.py` modes |
 | [**CLI Reference**](CLI_REFERENCE.md) | Authoritative commands across `apex.py`, `omega/coordinator.py`, `apex-kernel.py`, `apex-cetie.py`, `apex-learn.py`, and `apex-ml.py` |
 
 ---

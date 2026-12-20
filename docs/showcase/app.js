@@ -74,7 +74,7 @@
   const LIFECYCLE_STAGES = [
     {
       name: "User Objective",
-      summary: "Explicit manual /apex-infinity invocation enters SKILL.md (<= 2500B) with user intent and workspace scope."
+      summary: "Explicit manual /apex invocation enters SKILL.md (<= 2500B) with user intent and workspace scope."
     },
     {
       name: "Perception & Problem Modeling",

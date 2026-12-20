@@ -131,7 +131,7 @@ def validate_transition(
 
 
 RECURSIVE_ORCHESTRATORS = frozenset(
-    {"apex-infinity", "asos", "global-tooling-orchestrator", "omega-coordinator"}
+    {"apex", "apex-infinity", "asos", "global-tooling-orchestrator", "omega-coordinator"}
 )
 
 

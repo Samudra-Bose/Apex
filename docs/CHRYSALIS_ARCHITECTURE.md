@@ -1,18 +1,18 @@
 # APEX INFINITY — Master Unified Architecture Compendium (`V1–V40` / Project Chrysalis)
 
 **Runtime & Packaging**: Pure Python standard library, acyclic `omega/` (`129` non-`__init__` modules, `210` total `.py` scripts scanned by `apex_ast_audit.py`, `0` Tarjan SCC cycles, `0` AST defects, `0` `security-scan.py` findings).  
-**Canonical Entrypoint**: `skills/apex-infinity/SKILL.md` (`2115` bytes <= `2500B`, `self_contained=true`, `depends_on_asos=false`, `96` canonical contracts in `schemas/contracts.v7.json`).  
+**Canonical Entrypoint**: `skills/apex/SKILL.md` (`1107` bytes <= `2500B`, `self_contained=true`, `depends_on_asos=false`, `96` canonical contracts in `schemas/contracts.v7.json`).  
 **Non-Authorization Invariant**: Every verdict, repair, merge certificate, statistical report, and CLI payload enforces `is_authorization_grant = False`.
 
 ---
 
 ## 1. Sovereign Single-Authority Spine (`ApexRuntimeContext`)
 
-Project Chrysalis eliminates deep nested composition lookups (`v31.v30...`) and split-brain governance by binding legacy `V1–V18` contracts/assurance gates (`UnifiedArchitectureBridge`) and `V20–V40` Omega subsystems onto one flat dependency-injection bus (`skills/apex-infinity/scripts/omega/runtime_context.py`).
+Project Chrysalis eliminates deep nested composition lookups (`v31.v30...`) and split-brain governance by binding legacy `V1–V18` contracts/assurance gates (`UnifiedArchitectureBridge`) and `V20–V40` Omega subsystems onto one flat dependency-injection bus (`skills/apex/scripts/omega/runtime_context.py`).
 
 ```mermaid
 flowchart TD
-    Skill["SKILL.md (2115B, /apex-infinity, zero ASOS/hooks)"]
+    Skill["SKILL.md (1107B, /apex, zero ASOS/hooks)"]
     Facade["scripts/apex.py + omega/apex_facade.py (ApexSovereignFacade)"]
     Coord["OmegaCoordinator (omega/coordinator.py --v22..--v40 / --unified)"]
     Legacy["scripts/apex-*.py (kernel, cetie, journal, learn, ml, eval)"]
@@ -82,15 +82,15 @@ flowchart LR
 
 | Script | Purpose & Subcommands | Key Guarantees |
 |---|---|---|
-| `skills/apex-infinity/scripts/apex.py` | `auto \| map \| diagnose \| strategize \| verify \| repair \| pack \| health \| bench` | Default read-only zero-DB-create, lazy two-phase parse, `-c/--compact`, `--format json\|human`, `is_authorization_grant=False` |
-| `skills/apex-infinity/scripts/omega/coordinator.py` | `plan`, `v22-status`, `v23-status`, `v33-goal-status`, `registry`, `--v22..--v40` (`v33-*`, `v34-*`, `v35-*`), `--unified` | Strict mutual exclusion across version modes, `--cwd` path confinement, `-c/--compact` + `--format` |
-| `skills/apex-infinity/scripts/apex-{kernel,cetie,journal,learn,ml,eval}.py` | Domain governance, CETIE `preflight`/`settle`, journal/ledger, learning/playbooks, shadow ML, evals | Two-phase lazy dispatch, static parameterized SQL, `0o700/0o600` WAL, zero DB creation on RO/invalid inputs |
+| `skills/apex/scripts/apex.py` | `auto \| map \| diagnose \| strategize \| verify \| repair \| pack \| health \| bench` | Default read-only zero-DB-create, lazy two-phase parse, `-c/--compact`, `--format json\|human`, `is_authorization_grant=False` |
+| `skills/apex/scripts/omega/coordinator.py` | `plan`, `v22-status`, `v23-status`, `v33-goal-status`, `registry`, `--v22..--v40` (`v33-*`, `v34-*`, `v35-*`), `--unified` | Strict mutual exclusion across version modes, `--cwd` path confinement, `-c/--compact` + `--format` |
+| `skills/apex/scripts/apex-{kernel,cetie,journal,learn,ml,eval}.py` | Domain governance, CETIE `preflight`/`settle`, journal/ledger, learning/playbooks, shadow ML, evals | Two-phase lazy dispatch, static parameterized SQL, `0o700/0o600` WAL, zero DB creation on RO/invalid inputs |
 
 ---
 
 ## 5. Verification, Hygiene & Packaging Toolchain
 
-- **Static Hygiene & Cycle Gate**: `python3 skills/apex-infinity/scripts/apex_ast_audit.py --fail-on-defects --summary-only` (`210` files, `0` undefined names, `0` unused imports, `0` broad excepts, `0` unsafe SQL f-strings, `0` unclosed DB handles, `0` host paths, `0` Tarjan SCC cycles).
+- **Static Hygiene & Cycle Gate**: `python3 skills/apex/scripts/apex_ast_audit.py --fail-on-defects --summary-only` (`210` files, `0` undefined names, `0` unused imports, `0` broad excepts, `0` unsafe SQL f-strings, `0` unclosed DB handles, `0` host paths, `0` Tarjan SCC cycles).
 - **Security Scanner**: `python3 scripts/security-scan.py .` (`0` findings).
-- **Skill Health & Installer**: `bash skills/apex-infinity/scripts/skill-health.sh` & `bash scripts/verify-install.sh` (`SKILL.md = 2115B <= 2500B`, `96` contracts, `0` dangling symlinks).
+- **Skill Health & Installer**: `bash skills/apex/scripts/skill-health.sh` & `bash scripts/verify-install.sh` (`SKILL.md = 1107B <= 2500B`, `96` contracts, `0` dangling symlinks).
 - **Evaluation Lab Runner**: `bash tests/run-all.sh` (`SUITES=290 PASS=1026 FAIL=0` + `195` preserved = `1221/1221`).

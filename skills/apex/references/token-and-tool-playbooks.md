@@ -1,6 +1,6 @@
 # Token-Efficient Tooling & MCP Playbooks
 
-Reference playbooks for `apex-infinity`. Load only when executing specialized discovery, MCP, browser, architecture, or profiling workflows.
+Reference playbooks for `apex`. Load only when executing specialized discovery, MCP, browser, architecture, or profiling workflows.
 
 ## 1. Language-Agnostic Fast Discovery Templates
 

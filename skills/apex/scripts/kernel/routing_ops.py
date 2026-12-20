@@ -29,7 +29,7 @@ from kernel.common_ops import (
     _emit,
 )
 
-_RECURSIVE_ORCHESTRATORS = frozenset({"apex-infinity", "asos", "global-tooling-orchestrator"})
+_RECURSIVE_ORCHESTRATORS = frozenset({"apex", "apex-infinity", "asos", "global-tooling-orchestrator"})
 _SKILL_WAVE1 = frozenset({
     "feature-planning", "architecture-review", "scene-direction", "ui-ux-pro-max",
     "design-system", "creative-ui", "brand", "taste-design", "design",

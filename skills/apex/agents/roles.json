@@ -1,6 +1,6 @@
 {
   "schema_version": "7.0",
-  "owner": "apex-infinity/agents/roles.json",
+  "owner": "apex/agents/roles.json",
   "delegation_invariants": {
     "can_expand_authority": false,
     "require_independent_verification_for": ["R2", "R3"],

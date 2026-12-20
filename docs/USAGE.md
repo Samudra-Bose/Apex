@@ -2,38 +2,38 @@
 
 ## Unified Coding-Agent Facade (`scripts/apex.py`)
 
-For day-to-day multi-file engineering, run the single unified entrypoint `skills/apex-infinity/scripts/apex.py` (with `-c` for compact JSON or `--format human` for terminal summaries):
+For day-to-day multi-file engineering, run the single unified entrypoint `skills/apex/scripts/apex.py` (with `-c` for compact JSON or `--format human` for terminal summaries):
 
 ```bash
 # 1. Read-only system health + AST cycle verification (0 DB files created)
-python3 skills/apex-infinity/scripts/apex.py health --check-cycles --format human
+python3 skills/apex/scripts/apex.py health --check-cycles --format human
 
 # 2. Prefix-cache-preserving Tier-0 context packing under strict token budget
-python3 skills/apex-infinity/scripts/apex.py -c pack --cwd . --budget-tokens 800
+python3 skills/apex/scripts/apex.py -c pack --cwd . --budget-tokens 800
 
 # 3. Structural hotspot mapping (spectral context + AST symbols)
-python3 skills/apex-infinity/scripts/apex.py -c map --cwd . --query "auth validate"
+python3 skills/apex/scripts/apex.py -c map --cwd . --query "auth validate"
 
 # 4. Adaptive routing (REFLEX fast path vs bridged verification/repair)
-python3 skills/apex-infinity/scripts/apex.py -c auto \
+python3 skills/apex/scripts/apex.py -c auto \
   --cwd . --objective "fix integer overflow guard" --complexity moderate --risk R1
 
 # 5. Formal verify & bounded SyGuS repair with Merkle PCPC (requires --authorized)
-python3 skills/apex-infinity/scripts/apex.py -c verify \
+python3 skills/apex/scripts/apex.py -c verify \
   --source-file /path/to/mod.py --fn-name target_fn --authorized
-python3 skills/apex-infinity/scripts/apex.py -c repair \
+python3 skills/apex/scripts/apex.py -c repair \
   --source-file /path/to/mod.py --fn-name target_fn --authorized \
   --spec '{"failing_inputs":[[0]],"passing_inputs":[[4]]}'
 
 # 6. Deterministic REFLEX, calibration replay, and SWE Arena suites
-python3 skills/apex-infinity/scripts/apex.py -c bench --suite all
+python3 skills/apex/scripts/apex.py -c bench --suite all
 ```
 
 ## Manual Invocation Model
 
-In Gemini CLI environments, APEX INFINITY is manually invoked via `/apex-infinity`. All behavior is self-contained inside [`SKILL.md`](../skills/apex-infinity/SKILL.md); no global hooks or background monitoring daemons exist.
+In Gemini CLI environments, APEX INFINITY is manually invoked via `/apex`. All behavior is self-contained inside [`SKILL.md`](../skills/apex/SKILL.md); no global hooks or background monitoring daemons exist.
 
-Classic fine-grained lifecycle (run CLI commands from `skills/apex-infinity/`, or prefix `skills/apex-infinity/` from the repo root):
+Classic fine-grained lifecycle (run CLI commands from `skills/apex/`, or prefix `skills/apex/` from the repo root):
 1. **NANO Fast Path**: Answer trivial read-only requests directly without CLI overhead.
 2. **Preflight**: Select adaptive profile, pipeline stages, optional FTS5 lessons, and skill routing in one command:
    ```bash

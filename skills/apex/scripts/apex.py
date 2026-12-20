@@ -64,6 +64,54 @@ _COMPACT_DROP_KEYS = frozenset(
         "cognitive_workspace",
         "execution_dag",
         "spectral_laplacian",
+        "heat_kernel_scores",
+        "ppr_scores",
+        "ollivier_ricci",
+        "simplicial_homology",
+        "fiedler_vector",
+        "selected_symbols",
+        "selected_units",
+        "edge_types_supported",
+        "edge_type_counts",
+        "node_kind_counts",
+        "ricci_bottlenecks",
+        "ricci_bottleneck_warnings",
+        "ml_report",
+        "conformal_summary",
+        "attribution_counts",
+        "log_strengths",
+        "raw_p_values",
+        "plan",
+        "elapsed_ms",
+        "syntax_error_files",
+        "unreadable_files",
+        "pruned_e_class_clones",
+        "pruned_ncd_clones",
+        "versioned_egraph",
+    }
+)
+_COMPACT_KEEP_EMPTY = frozenset(
+    {
+        "valid",
+        "ok",
+        "error",
+        "is_authorization_grant",
+        "contracts",
+        "skill_md_bytes",
+        "tarjan_cycles",
+        "count",
+        "pin_count",
+        "retained_count",
+        "selected_ids",
+        "has_circular_dependencies",
+        "verified",
+        "synthesized",
+        "pcpc_verified",
+        "accepted",
+        "passed",
+        "blocked",
+        "safe",
+        "clean",
     }
 )
 
@@ -74,21 +122,25 @@ def _compact_facade_obj(obj: Any, *, depth: int = 0) -> Any:
         for k, v in obj.items():
             if k in _COMPACT_DROP_KEYS and depth >= 1:
                 continue
+            if k in _COMPACT_DROP_KEYS and depth == 0 and k not in ("rendered_text", "selected_items", "details"):
+                continue
             if k in ("rendered_text", "selected_items", "details") and depth == 0:
-                if isinstance(v, str) and len(v) > 120:
-                    out[k] = v[:120] + "..."
+                if isinstance(v, str):
+                    out[f"{k}_chars"] = len(v)
                     continue
                 if isinstance(v, list):
                     out[f"{k}_count"] = len(v)
                     continue
-            out[k] = _compact_facade_obj(v, depth=depth + 1)
+            cv = _compact_facade_obj(v, depth=depth + 1)
+            if k not in _COMPACT_KEEP_EMPTY and (cv is None or cv == "" or cv == [] or cv == {}):
+                continue
+            out[k] = cv
         if depth == 0 and "is_authorization_grant" in obj:
             out["is_authorization_grant"] = False
         return out
     if isinstance(obj, list):
-        if len(obj) > 8:
-            return [_compact_facade_obj(x, depth=depth + 1) for x in obj[:8]]
-        return [_compact_facade_obj(x, depth=depth + 1) for x in obj]
+        items = [_compact_facade_obj(x, depth=depth + 1) for x in (obj[:8] if len(obj) > 8 else obj)]
+        return [x for x in items if x is not None and x != "" and x != {} and x != []]
     return obj
 
 
@@ -340,6 +392,12 @@ def _attach_shared_flags(p: argparse.ArgumentParser, *, is_root: bool) -> None:
         default=False if is_root else argparse.SUPPRESS,
         help="Strict read-only mode (zero DB creation)",
     )
+    p.add_argument(
+        "--pretty",
+        action="store_true",
+        default=False if is_root else argparse.SUPPRESS,
+        help="Pretty-print JSON output (indent=2)",
+    )
     p.add_argument("--spec", default=dflt, help="Optional JSON spec string or @path")
 
 
@@ -406,15 +464,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 1
 
     compact = bool(getattr(args, "compact", False))
+    pretty = bool(getattr(args, "pretty", False))
     fmt = str(getattr(args, "format", "json"))
     out_obj = _compact_facade_obj(res) if compact else res
     out_obj["is_authorization_grant"] = False
     if fmt == "human":
         print(_format_human(out_obj))
-    elif compact:
-        print(json.dumps(out_obj, separators=(",", ":")))
-    else:
+    elif pretty and not compact:
         print(json.dumps(out_obj, indent=2, default=str))
+    else:
+        print(json.dumps(out_obj, separators=(",", ":"), default=str))
     return 0 if out_obj.get("ok", out_obj.get("valid", False)) else 1
 
 

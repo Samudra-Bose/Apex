@@ -10,7 +10,7 @@
    - Full `git log` inspection of `Samudra-Bose/Apex` confirms all commits are authored by `Samudra-Bose <samudrabose7@gmail.com>`.
    - No external third-party contributor PRs or unattributed code drops exist in the repository history.
 2. **Runtime & Dependency Compatibility**:
-   - All Python modules under `skills/apex-infinity/scripts/` use **only the Python 3.10+ standard library** and **SQLite FTS5** (with an optional `try ... except ImportError` hook for `tiktoken`, which is not bundled).
+   - All Python modules under `skills/apex/scripts/` use **only the Python 3.10+ standard library** and **SQLite FTS5** (with an optional `try ... except ImportError` hook for `tiktoken`, which is not bundled).
    - No third-party npm, PyPI, or binary dependencies are bundled in the repository.
 3. **Visual, Web & Documentation Assets**:
    - All documentation, SVG diagrams (`docs/assets/*.svg`), and the interactive showcase (`docs/index.html`, `docs/showcase/*`) are repository-native works with zero external fonts, trackers, or third-party scripts.

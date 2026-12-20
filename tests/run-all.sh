@@ -5,7 +5,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-SKILL_DIR="$REPO_ROOT/skills/apex-infinity"
+SKILL_DIR="$REPO_ROOT/skills/apex"
 INSTALLER="$REPO_ROOT/scripts/install-apex.sh"
 
 echo "=== 1. PYTHON COMPILE & SKILL HEALTH ==="
@@ -23,18 +23,18 @@ trap 'rm -rf "$TMP_INST" "$TMP_PROJ"' EXIT
 ! bash "$INSTALLER" --upgrade --remove --target "$TMP_INST/skills" >/dev/null 2>&1
 
 # 2b. Unrelated existing directory & symlink hazard refusal
-mkdir -p "$TMP_INST/unrelated/apex-infinity"
-echo "unrelated" > "$TMP_INST/unrelated/apex-infinity/README.md"
+mkdir -p "$TMP_INST/unrelated/apex"
+echo "unrelated" > "$TMP_INST/unrelated/apex/README.md"
 ! bash "$INSTALLER" --upgrade --target "$TMP_INST/unrelated" >/dev/null 2>&1
 ln -s "$TMP_INST/unrelated" "$TMP_INST/symlink_base"
 ! bash "$INSTALLER" --target "$TMP_INST/symlink_base" >/dev/null 2>&1
 mkdir -p "$TMP_INST/sym_dest_parent"
-ln -s "$TMP_INST/unrelated/apex-infinity" "$TMP_INST/sym_dest_parent/apex-infinity"
+ln -s "$TMP_INST/unrelated/apex" "$TMP_INST/sym_dest_parent/apex"
 ! bash "$INSTALLER" --upgrade --target "$TMP_INST/sym_dest_parent" >/dev/null 2>&1
-! bash "$REPO_ROOT/scripts/verify-install.sh" "$TMP_INST/sym_dest_parent/apex-infinity" >/dev/null 2>&1
-mkdir -p "$TMP_INST/sym_state_parent/apex-infinity" "$TMP_INST/ext_state"
-printf -- '---\nname: apex-infinity\n---\n' > "$TMP_INST/sym_state_parent/apex-infinity/SKILL.md"
-ln -s "$TMP_INST/ext_state" "$TMP_INST/sym_state_parent/apex-infinity/state"
+! bash "$REPO_ROOT/scripts/verify-install.sh" "$TMP_INST/sym_dest_parent/apex" >/dev/null 2>&1
+mkdir -p "$TMP_INST/sym_state_parent/apex" "$TMP_INST/ext_state"
+printf -- '---\nname: apex\n---\n' > "$TMP_INST/sym_state_parent/apex/SKILL.md"
+ln -s "$TMP_INST/ext_state" "$TMP_INST/sym_state_parent/apex/state"
 ! bash "$INSTALLER" --upgrade --target "$TMP_INST/sym_state_parent" >/dev/null 2>&1
 
 # 2c. Fresh install + refuse plain install over existing
@@ -44,14 +44,14 @@ bash "$INSTALLER" --target "$TMP_INST/skills"
 # 2d. External-CWD invocation from unrelated directory
 (
   cd "$TMP_PROJ"
-  INSTALLED="$TMP_INST/skills/apex-infinity"
+  INSTALLED="$TMP_INST/skills/apex"
   python3 -B "$INSTALLED/scripts/apex-cetie.py" -c preflight --cwd . --complexity simple --risk R0 >/dev/null
   python3 -B "$INSTALLED/scripts/apex-kernel.py" -c schema-check --list >/dev/null
   python3 -B "$INSTALLED/scripts/apex-eval.py" bench v17-vs-v18 >/dev/null
 )
 
 # 2e. State preservation across upgrade & reinstall
-INSTALLED="$TMP_INST/skills/apex-infinity"
+INSTALLED="$TMP_INST/skills/apex"
 LEARN_DB="$INSTALLED/state/learning/learning.db"
 python3 -B "$INSTALLED/scripts/apex-learn.py" --db "$LEARN_DB" experience record \
   --spec '{"exp_id":"exp_portability_upgrade_01","objective_category":"procedural","source_domain":"installer","task_type":"installer_upgrade","outcome":"success","reasoning_method":"stage_verify_swap","verification_status":"verified","evidence_provenance":"isolated_test","summary":"Synthetic experience recorded before upgrade"}' >/dev/null
@@ -68,7 +68,7 @@ python3 -B "$INSTALLED/scripts/apex-learn.py" --db "$LEARN_DB" experience query 
 POST_FAIL_VERIFY="$TMP_INST/post-fail-verify.sh"
 cat > "$POST_FAIL_VERIFY" <<'EOF'
 #!/usr/bin/env bash
-if [[ "$1" == *".apex-infinity-stage."* ]]; then
+if [[ "$1" == *".apex-stage."* ]]; then
   exit 0
 fi
 exit 43
@@ -86,7 +86,7 @@ python3 -B "$INSTALLED/scripts/apex-learn.py" --db "$LEARN_DB" experience query 
 
 # Remove must create backup
 bash "$INSTALLER" --target "$TMP_INST/skills" --remove
-ls -d "$TMP_INST/skills/apex-infinity.bak-"* >/dev/null
+ls -d "$TMP_INST/skills/apex.bak-"* >/dev/null
 echo "INSTALLER_AND_STATE_TESTS_OK=1"
 
 echo "=== 2b. SECURITY & PRIVACY SCANNER FIXTURE TESTS ==="
@@ -118,7 +118,7 @@ with tempfile.TemporaryDirectory() as td:
         art_dir.mkdir()
         (art_dir / artifact).write_bytes(b"sqlite")
         assert subprocess.run([sys.executable, "-B", scanner_path, str(art_dir)], capture_output=True).returncode == 1
-    bak_dir = Path(td) / "bak_case" / "apex-infinity.bak-20261210"
+    bak_dir = Path(td) / "bak_case" / "apex.bak-20261210"
     bak_dir.mkdir(parents=True)
     assert subprocess.run([sys.executable, "-B", scanner_path, str(bak_dir.parent)], capture_output=True).returncode == 1
     sec_dir = Path(td) / "sec_case"

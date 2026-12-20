@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-contained read-only health check for the installed apex-infinity skill root.
+# Self-contained read-only health check for the installed apex skill root.
 # Validates skill metadata, internal directories, schemas, skill-local agents, and ASOS independence.
 set -euo pipefail
 
@@ -24,7 +24,7 @@ with open(skill_md, "r", encoding="utf-8", errors="ignore") as fh_md:
 head = full_md[:1500]
 m_name = re.search(r"^name:\s*(.+)$", head, re.M)
 m_desc = re.search(r"^description:\s*(.+)$", head, re.M)
-assert m_name and m_name.group(1).strip().strip("\"'") == "apex-infinity", "SKILL.md name must be apex-infinity"
+assert m_name and m_name.group(1).strip().strip("\"'") == "apex", "SKILL.md name must be apex"
 assert m_desc, "SKILL.md missing description"
 assert "self_contained=true" in full_md, "SKILL.md missing self_contained=true"
 assert "depends_on_asos=false" in full_md, "SKILL.md missing depends_on_asos=false"
@@ -71,7 +71,7 @@ mod_k = importlib.util.module_from_spec(spec_k)
 spec_k.loader.exec_module(mod_k)
 assert set(contracts.get("contracts", {}).keys()) == set(mod_k.CANONICAL_CONTRACTS.keys()), "contracts.v7.json mismatch with apex-kernel CANONICAL_CONTRACTS"
 
-print(f"SKILL: apex-infinity (bytes={skill_bytes}, self_contained=true, depends_on_asos=false)")
+print(f"SKILL: apex (bytes={skill_bytes}, self_contained=true, depends_on_asos=false)")
 print(f"CONTRACTS: {len(contracts['contracts'])} schema=contracts.v7.json")
 print(f"SKILL_AGENTS: {','.join(role_names)}")
 print(f"DANGLING_SYMLINKS: {len(dangling)}")

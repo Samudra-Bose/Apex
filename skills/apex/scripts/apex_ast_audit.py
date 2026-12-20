@@ -1515,7 +1515,7 @@ def audit_file(path: Path) -> List[AuditFinding]:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    default_root = "public-apex/skills/apex-infinity/scripts"
+    default_root = "public-apex/skills/apex/scripts"
     if not Path(default_root).exists():
         default_root = str(Path(__file__).resolve().parent)
     ap = argparse.ArgumentParser(description="APEX INFINITY Static AST Hygiene & Invariant Auditor")

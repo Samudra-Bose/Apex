@@ -8,10 +8,10 @@
 
 ## Option 1: Install via `skills` CLI (Recommended)
 
-APEX INFINITY follows the standard Agent Skills repository layout (`skills/apex-infinity/SKILL.md`), compatible with Gemini CLI, Claude Code, Codex CLI, Cursor, Windsurf, and Antigravity:
+APEX INFINITY follows the standard Agent Skills repository layout (`skills/apex/SKILL.md`), compatible with Gemini CLI, Claude Code, Codex CLI, Cursor, Windsurf, and Antigravity:
 
 ```bash
-npx skills add Samudra-Bose/Apex --skill apex-infinity -g
+npx skills add Samudra-Bose/Apex --skill apex -g
 ```
 
 To preview discovered skills without installing:
@@ -33,24 +33,24 @@ Supports `--scope global|project`, `--target DIR`, `--upgrade`, `--reinstall`, `
 
 ## Option 3: Manual Skill Copy
 
-1. Copy `skills/apex-infinity` into a standard skill directory:
+1. Copy `skills/apex` into a standard skill directory:
 
 ```bash
-mkdir -p ~/.gemini/config/skills/apex-infinity
-cp -a skills/apex-infinity/. ~/.gemini/config/skills/apex-infinity/
+mkdir -p ~/.gemini/config/skills/apex
+cp -a skills/apex/. ~/.gemini/config/skills/apex/
 ```
 
 2. Verify skill health and full tests from the installed directory:
 
 ```bash
-cd ~/.gemini/config/skills/apex-infinity
+cd ~/.gemini/config/skills/apex
 python3 -m compileall -q scripts
 bash scripts/skill-health.sh
 bash tests/eval-lab.sh
 ```
 
 Expected health output:
-- `SKILL: apex-infinity (bytes=2115, self_contained=true, depends_on_asos=false)`
+- `SKILL: apex (bytes=1107, self_contained=true, depends_on_asos=false)`
 - `CONTRACTS: 96 schema=contracts.v7.json`
 - `DANGLING_SYMLINKS: 0`
 
@@ -59,10 +59,10 @@ Expected health output:
 From the repository root:
 
 ```bash
-python3 skills/apex-infinity/scripts/apex.py health --format human
-python3 skills/apex-infinity/scripts/apex-kernel.py --help
-python3 skills/apex-infinity/scripts/apex-cetie.py --help
-bash skills/apex-infinity/scripts/skill-health.sh
+python3 skills/apex/scripts/apex.py health --format human
+python3 skills/apex/scripts/apex-kernel.py --help
+python3 skills/apex/scripts/apex-cetie.py --help
+bash skills/apex/scripts/skill-health.sh
 bash tests/run-all.sh
 ```
 
@@ -89,7 +89,7 @@ You can override any DB path explicitly with `--db <path>` or `--learn-db <path>
 
 | Host | Distribution | Format Discovery | Installation Tested | Invocation / Runtime Tested |
 |---|---|---|---|---|
-| **Gemini CLI** | `npx skills add` / `install-apex.sh` | Verified (`apex-infinity`) | Verified (`install-apex.sh` + `/tmp`) | Verified (manual `/apex-infinity` + external-CWD CLI) |
+| **Gemini CLI** | `npx skills add` / `install-apex.sh` | Verified (`apex`) | Verified (`install-apex.sh` + `/tmp`) | Verified (manual `/apex` + external-CWD CLI) |
 | **Antigravity** | `npx skills add` / `install-apex.sh` | Verified (`npx skills add . --list`) | Verified (`install-apex.sh` + `/tmp`) | Verified (external-CWD CLI + `tests/run-all.sh`) |
 | **Claude Code** | `npx skills add` / `install-apex.sh --scope project` | Verified (standard `skills/<name>/SKILL.md`) | Unverified on live host | Unverified on live host (format-compatible) |
 | **Codex CLI** | `npx skills add` / `install-apex.sh --scope project` | Verified (standard `skills/<name>/SKILL.md`) | Unverified on live host | Unverified on live host (format-compatible) |

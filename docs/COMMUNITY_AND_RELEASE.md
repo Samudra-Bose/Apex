@@ -12,21 +12,21 @@
 ## 2. Target Users & Onboarding
 
 APEX INFINITY is built for:
-1. **AI-assisted software engineers** using CLI/IDE coding agents (Gemini CLI, Claude Code, Codex CLI, Cursor, Windsurf, Antigravity) who want structured reasoning, verification-first planning, and bounded token budgets on demand via `/apex-infinity`.
+1. **AI-assisted software engineers** using CLI/IDE coding agents (Gemini CLI, Claude Code, Codex CLI, Cursor, Windsurf, Antigravity) who want structured reasoning, verification-first planning, and bounded token budgets on demand via `/apex`.
 2. **Agentic systems researchers & builders** studying deterministic control planes, proof-carrying program composition, BM25 experience retrieval, and prediction calibration without external service dependencies.
 3. **Engineering teams** needing an auditable, zero-background-hook skill package that respects repository boundaries and privacy filters.
 
 ### 3-Minute Onboarding Path
-1. Install the skill via `npx skills add Samudra-Bose/Apex --skill apex-infinity -g` or `bash scripts/install-apex.sh --scope global`.
+1. Install the skill via `npx skills add Samudra-Bose/Apex --skill apex -g` or `bash scripts/install-apex.sh --scope global`.
 2. Verify the install with `bash scripts/verify-install.sh`.
-3. Invoke `/apex-infinity` manually inside your coding agent for a complex debugging, architecture, or refactoring task.
+3. Invoke `/apex` manually inside your coding agent for a complex debugging, architecture, or refactoring task.
 
 ---
 
 ## 3. Release & Versioning Policy
 
 - **Architecture version vs. schema version**: Architecture evolution (`V17`, `V18 Stage 25`, `V18 Stage 26`) is tracked separately from `SCHEMA_VERSION` (`7.0`). Never bump `SCHEMA_VERSION` unless canonical contract layouts actually change.
-- **No unverified claims**: Release notes and benchmarks must cite only directly executed counts from `bash tests/run-all.sh` and `bash skills/apex-infinity/scripts/skill-health.sh`.
+- **No unverified claims**: Release notes and benchmarks must cite only directly executed counts from `bash tests/run-all.sh` and `bash skills/apex/scripts/skill-health.sh`.
 - **No runtime artifacts in Git**: `state/*.db*`, `__pycache__/`, and temporary backups must never be committed.
 
 ---
@@ -34,10 +34,10 @@ APEX INFINITY is built for:
 ## 4. Release Checklist
 
 Before tagging or merging a release PR:
-- [ ] `python3 -m compileall -q skills/apex-infinity/scripts` passes with exit code `0`.
-- [ ] `bash skills/apex-infinity/scripts/skill-health.sh` passes (`SKILL.md <= 2500B`, `96` contracts, `3` roles, `0` dangling symlinks).
+- [ ] `python3 -m compileall -q skills/apex/scripts` passes with exit code `0`.
+- [ ] `bash skills/apex/scripts/skill-health.sh` passes (`SKILL.md <= 2500B`, `96` contracts, `3` roles, `0` dangling symlinks).
 - [ ] `bash tests/run-all.sh` passes (`1221/1221` Evaluation Lab checks + isolated install/upgrade/remove test).
-- [ ] `npx --yes skills add . --list` discovers `apex-infinity`.
+- [ ] `npx --yes skills add . --list` discovers `apex`.
 - [ ] Zero committed `.db`/`.sqlite` files and zero machine-specific `/home/...` or `/Users/...` paths.
 - [ ] All relative Markdown links verified.
 - [ ] [CHANGELOG.md](../CHANGELOG.md) and [docs/RELEASE_HISTORY.md](RELEASE_HISTORY.md) updated.
@@ -57,5 +57,5 @@ If a release introduces a regression:
 
 Once licensing is finalized by the repository owner, appropriate channels for sharing APEX INFINITY include:
 - GitHub Releases and Discussions on `Samudra-Bose/Apex`
-- `skills.sh` / `npx skills` ecosystem listings (via standard `skills/apex-infinity/SKILL.md` discovery)
+- `skills.sh` / `npx skills` ecosystem listings (via standard `skills/apex/SKILL.md` discovery)
 - Technical blog posts or architecture walkthroughs linking directly to [docs/ARCHITECTURE.md](ARCHITECTURE.md) and reproducible `bash tests/run-all.sh` benchmarks (explicitly noting synthetic Evaluation Lab vs. real-world invocation evidence).

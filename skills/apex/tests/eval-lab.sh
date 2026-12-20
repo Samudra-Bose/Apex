@@ -941,7 +941,8 @@ def _fixture_skills_dir():
             ("verify-and-stop", "Independent verification gate prior to completion"),
             ("architecture-review", "Monorepo module boundary verification"),
             ("asos", "External global orchestration tool"),
-            ("apex-infinity", "Self skill recursive entry"),
+            ("apex", "Self skill recursive entry"),
+            ("apex-infinity", "Legacy self skill recursive entry"),
             ("global-tooling-orchestrator", "External recursive orchestrator"),
             ("code-review", "Static bug and quality review"),
             ("security-audit", "Security boundary and secrets audit"),
@@ -963,7 +964,7 @@ def bench_skill_composition_v9():
     fdir = _fixture_skills_dir()
     sr = json.loads(run(["python3", K, "-c", "skill-route", "--skills-dir", fdir, "--profile", "DEEP", "--risk", "R2", "--stack", "react", "--query", "Build 3D interactive landing dashboard with React Three Fiber, GSAP motion, and run Playwright accessibility audit"]).stdout)
     assert sr["multi_skill"] is True and sr["catalog_scanned"] > 20 and len(set(sr["selected_skills"])) == len(sr["selected_skills"]); c += 1
-    assert not any(x in sr["selected_skills"] for x in ("asos", "apex-infinity", "global-tooling-orchestrator", "gsap-frameworks")) and "go" not in sr.get("missing_capabilities", []); c += 1
+    assert not any(x in sr["selected_skills"] for x in ("asos", "apex", "apex-infinity", "global-tooling-orchestrator", "gsap-frameworks")) and "go" not in sr.get("missing_capabilities", []); c += 1
     assert any(x["skill"] == "gsap-frameworks" for x in sr["excluded_conflicts"]) and len(sr["waves"]["wave_1_direction"]) >= 1 and len(sr["waves"]["wave_2_implementation"]) >= 1 and len(sr["waves"]["wave_3_verification"]) >= 1 and sr["est_skill_tokens"] > 0; c += 1
 
     sr_gap = json.loads(run(["python3", K, "-c", "skill-route", "--catalog", json.dumps([

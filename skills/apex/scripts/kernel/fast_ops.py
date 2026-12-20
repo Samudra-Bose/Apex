@@ -224,7 +224,7 @@ def cmd_policy_matrix(_args: argparse.Namespace) -> int:
         {
             "native_permissions_control": ["tool_execution_approval", "filesystem_write_prompts", "sandbox_boundaries"],
             "skill_local_governance": [
-                "manual_skill_invocation_only (/apex-infinity)",
+                "manual_skill_invocation_only (/apex)",
                 "zero_global_hooks_or_asos_dependency",
                 "deterministic_schema_fsm_auth_tx_lease_gateway_checks",
             ],

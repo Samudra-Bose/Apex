@@ -6,7 +6,7 @@ Thank you for helping strengthen APEX INFINITY. Please keep every change minimal
 
 APEX INFINITY is a pure-Python standard-library modular monolith structured around one authoritative control plane:
 
-- `SKILL.md`: Compact entry instructions (`<= 2500` bytes; manually invoked `/apex-infinity`).
+- `SKILL.md`: Compact entry instructions (`<= 2500` bytes; manually invoked `/apex`).
 - `scripts/apex_common.py`: Canonical zero-dependency shared helpers (strict JSON parsing, privacy/secret filters, SQLite `0700/0600` WAL connectors, compact protocol envelopes, cache validation, cached module imports).
 - `scripts/apex-kernel.py`: Authoritative read-only policy kernel (`96` contracts, cognitive FSM, formal specs, program manifests, assurance graphs, 4-tier context packing, adaptive reasoning, Pareto/Minimax strategy).
 - `scripts/apex-cetie.py` & `scripts/efficiency/`: Resource intelligence (`preflight`/`settle`, 9-bucket & 10-bucket ACISO token budgets, stopping gates, `aciso-metacog`, `cache-check`).
@@ -42,9 +42,9 @@ APEX INFINITY is a pure-Python standard-library modular monolith structured arou
 Run all checks from the repository root against isolated temporary paths (never commit `.db`, `-wal`, `-shm`, or `state/` runtime files):
 
 ```bash
-python3 -m compileall -q skills/apex-infinity/scripts
-bash skills/apex-infinity/scripts/skill-health.sh
-python3 skills/apex-infinity/scripts/apex-eval.py bench v17-vs-v18
+python3 -m compileall -q skills/apex/scripts
+bash skills/apex/scripts/skill-health.sh
+python3 skills/apex/scripts/apex-eval.py bench v17-vs-v18
 bash tests/run-all.sh
 ```
 

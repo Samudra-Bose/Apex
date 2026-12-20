@@ -28,7 +28,7 @@
 ---
 
 > [!TIP]
-> **New to APEX INFINITY?** You do **not** need to install any `pip` packages, configure databases, or understand formal verification to use it. Install once (`npx skills add Samudra-Bose/Apex --skill apex-infinity -g`), verify with one command (`apex.py health --format human`), and type **`/apex-infinity`** before any coding task.
+> **New to APEX INFINITY?** You do **not** need to install any `pip` packages, configure databases, or understand formal verification to use it. Install once (`npx skills add Samudra-Bose/Apex --skill apex -g`), verify with one command (`apex.py health --format human`), and type **`/apex`** before any coding task.
 
 ---
 
@@ -57,7 +57,7 @@ Built cleanly on **Python 3.10+ stdlib** and **SQLite FTS5** — no `pip install
 **Option A — One-line Agent Skill install (recommended):**
 
 ```bash
-npx skills add Samudra-Bose/Apex --skill apex-infinity -g
+npx skills add Samudra-Bose/Apex --skill apex -g
 ```
 
 **Option B — Clone from GitHub with safe backup & verification:**
@@ -72,12 +72,12 @@ bash scripts/verify-install.sh
 <details>
 <summary>Where does this install? (Click to check paths & per-project install)</summary>
 
-- `--scope global` installs cleanly into `~/.gemini/config/skills/apex-infinity` (creating an automatic timestamped backup if an older install exists, and preserving your `state/` databases across upgrades).
+- `--scope global` installs cleanly into `~/.gemini/config/skills/apex` (creating an automatic timestamped backup if an older install exists, and preserving your `state/` databases across upgrades).
 - For a single repository only, run:
   ```bash
   bash scripts/install-apex.sh --scope project --target /path/to/your/repo
   ```
-  which installs into `/path/to/your/repo/.agents/skills/apex-infinity`.
+  which installs into `/path/to/your/repo/.agents/skills/apex`.
 
 </details>
 
@@ -88,7 +88,7 @@ bash scripts/verify-install.sh
 Run the built-in health check (strictly read-only — creates **zero** database files):
 
 ```bash
-python3 skills/apex-infinity/scripts/apex.py health --check-cycles --format human
+python3 skills/apex/scripts/apex.py health --check-cycles --format human
 ```
 
 You should see `valid: True`, `ok: True`, `contracts: 96`, `tarjan_cycles: 0`, and `db_status: checked=False exists=False created=False`:
@@ -96,7 +96,7 @@ You should see `valid: True`, `ok: True`, `contracts: 96`, `tarjan_cycles: 0`, a
 ```text
 APEX health: valid=True ok=True auth_grant=False
   contracts: 96
-  skill_md_bytes: 2115
+  skill_md_bytes: 1107
   tarjan_cycles: 0
 ```
 
@@ -112,13 +112,13 @@ bash tests/run-all.sh
 
 #### Way 1 — Inside Your AI Coding Agent *(Easiest)*
 
-Just start your prompt with **`/apex-infinity`** inside Gemini CLI or Antigravity (or any compatible Agent Skills client like Claude Code, Codex CLI, Cursor, or Windsurf):
+Just start your prompt with **`/apex`** inside Gemini CLI or Antigravity (or any compatible Agent Skills client like Claude Code, Codex CLI, Cursor, or Windsurf):
 
 ```text
-/apex-infinity Find why user_quota crashes on zero-division in billing/, fix it cleanly, and verify with edge cases before finishing.
+/apex Find why user_quota crashes on zero-division in billing/, fix it cleanly, and verify with edge cases before finishing.
 ```
 
-Behind the scenes, the compact [`SKILL.md`](skills/apex-infinity/SKILL.md) kernel guides the agent through packing minimal context, locating the real cause, checking risk boundaries, verifying edge cases, and saving sanitized lessons.
+Behind the scenes, the compact [`SKILL.md`](skills/apex/SKILL.md) kernel guides the agent through packing minimal context, locating the real cause, checking risk boundaries, verifying edge cases, and saving sanitized lessons.
 
 ---
 
@@ -128,29 +128,29 @@ You can also run APEX yourself as a CLI toolkit on any project folder (`--cwd .`
 
 **1. Shrink a large repo into a clean prompt pack (`pack`)**
 ```bash
-python3 skills/apex-infinity/scripts/apex.py pack --cwd . --budget-tokens 800 --format human
+python3 skills/apex/scripts/apex.py pack --cwd . --budget-tokens 800 --format human
 ```
 
 **2. Find which files & functions matter for a task (`map`)**
 ```bash
-python3 skills/apex-infinity/scripts/apex.py map --cwd . --query "auth token validate" --format human
+python3 skills/apex/scripts/apex.py map --cwd . --query "auth token validate" --format human
 ```
 
 **3. Let APEX choose the best workflow automatically (`auto`)**
 ```bash
-python3 skills/apex-infinity/scripts/apex.py auto \
+python3 skills/apex/scripts/apex.py auto \
   --cwd . --objective "fix off-by-one boundary in parser" --complexity moderate --risk R1 --format human
 ```
 
 **4. Test a Python function against hidden edge-case crashes (`verify`)**
 ```bash
-python3 skills/apex-infinity/scripts/apex.py verify \
+python3 skills/apex/scripts/apex.py verify \
   --source-file path/to/file.py --fn-name calculate_ratio --authorized --format human
 ```
 
 **5. Synthesize a minimal bug fix + verification certificate (`repair`)**
 ```bash
-python3 skills/apex-infinity/scripts/apex.py repair \
+python3 skills/apex/scripts/apex.py repair \
   --source-file path/to/file.py --fn-name calculate_ratio --authorized \
   --spec '{"failing_inputs":[[10, 0]],"passing_inputs":[[10, 2]]}' --format human
 ```
@@ -178,12 +178,12 @@ python3 skills/apex-infinity/scripts/apex.py repair \
 
 | Entrypoint | Best For | Example |
 |---|---|---|
-| [`omega/coordinator.py`](skills/apex-infinity/scripts/omega/coordinator.py) | Direct V33–V40 engines (`v35-fold-trace`, `v34-merge`, `v34-certify`, `v34-recall`, `--v22`..`--v40`) | `PYTHONPATH=skills/apex-infinity/scripts python3 skills/apex-infinity/scripts/omega/coordinator.py --v35 v35-fold-trace --log "INFO ok"` |
-| [`apex-kernel.py`](skills/apex-infinity/scripts/apex-kernel.py) | `96` schema contracts, FSMs (`cog-fsm`, `auth-fsm`), formal specs, Pareto `strategy` | `python3 skills/apex-infinity/scripts/apex-kernel.py -c schema-check --list` |
-| [`apex-cetie.py`](skills/apex-infinity/scripts/apex-cetie.py) | `preflight` / `settle`, 10-bucket `--aciso` token budgets, `compress-output` | `python3 skills/apex-infinity/scripts/apex-cetie.py -c preflight --cwd . --complexity moderate --risk R1` |
-| [`apex-learn.py`](skills/apex-infinity/scripts/apex-learn.py) | SQLite FTS5 experience & lesson search (`retrieve --query "..."`) | `python3 skills/apex-infinity/scripts/apex-learn.py retrieve --query "sqlite WAL"` |
-| [`apex-ml.py`](skills/apex-infinity/scripts/apex-ml.py) | `n/(n+4)` shrinkage calibration & policy governance | `python3 skills/apex-infinity/scripts/apex-ml.py calibrate evaluate` |
-| [`apex-journal.py`](skills/apex-infinity/scripts/apex-journal.py) | Hash-chained events, temporal state, beliefs, leases | `python3 skills/apex-infinity/scripts/apex-journal.py memory query` |
+| [`omega/coordinator.py`](skills/apex/scripts/omega/coordinator.py) | Direct V33–V40 engines (`v35-fold-trace`, `v34-merge`, `v34-certify`, `v34-recall`, `--v22`..`--v40`) | `PYTHONPATH=skills/apex/scripts python3 skills/apex/scripts/omega/coordinator.py --v35 v35-fold-trace --log "INFO ok"` |
+| [`apex-kernel.py`](skills/apex/scripts/apex-kernel.py) | `96` schema contracts, FSMs (`cog-fsm`, `auth-fsm`), formal specs, Pareto `strategy` | `python3 skills/apex/scripts/apex-kernel.py -c schema-check --list` |
+| [`apex-cetie.py`](skills/apex/scripts/apex-cetie.py) | `preflight` / `settle`, 10-bucket `--aciso` token budgets, `compress-output` | `python3 skills/apex/scripts/apex-cetie.py -c preflight --cwd . --complexity moderate --risk R1` |
+| [`apex-learn.py`](skills/apex/scripts/apex-learn.py) | SQLite FTS5 experience & lesson search (`retrieve --query "..."`) | `python3 skills/apex/scripts/apex-learn.py retrieve --query "sqlite WAL"` |
+| [`apex-ml.py`](skills/apex/scripts/apex-ml.py) | `n/(n+4)` shrinkage calibration & policy governance | `python3 skills/apex/scripts/apex-ml.py calibrate evaluate` |
+| [`apex-journal.py`](skills/apex/scripts/apex-journal.py) | Hash-chained events, temporal state, beliefs, leases | `python3 skills/apex/scripts/apex-journal.py memory query` |
 
 </details>
 
@@ -195,7 +195,7 @@ Click any showcase below to explore the live [**APEX Computational Atlas**](http
 
 ### 1. Unified Architecture Universe
 
-One flat dependency container ([`ApexRuntimeContext`](skills/apex-infinity/scripts/omega/runtime_context.py)) connects the classic `V1`–`V18` governance kernel with the `V20`–`V40` Omega engines behind a single entrypoint ([`apex.py`](skills/apex-infinity/scripts/apex.py)) — with zero circular imports across `210` audited scripts.
+One flat dependency container ([`ApexRuntimeContext`](skills/apex/scripts/omega/runtime_context.py)) connects the classic `V1`–`V18` governance kernel with the `V20`–`V40` Omega engines behind a single entrypoint ([`apex.py`](skills/apex/scripts/apex.py)) — with zero circular imports across `210` audited scripts.
 
 <p align="center">
   <a href="https://samudra-bose.github.io/Apex/#system">
@@ -258,7 +258,7 @@ Every check runs offline in pure Python stdlib: boundary analysis, empirical-Bay
 
 ### 4. Fail-Closed Security & Evidence Engine
 
-Read-only queries never touch disk. Every verdict includes `is_authorization_grant: false`, rejects `NaN`/`Infinity` and secret or OS home-path leaks before SQLite WAL writes (`0700`/`0600`), and records audit steps in a SHA-256 hash-chained [`EvidenceLedger`](skills/apex-infinity/scripts/omega/evidence_ledger.py).
+Read-only queries never touch disk. Every verdict includes `is_authorization_grant: false`, rejects `NaN`/`Infinity` and secret or OS home-path leaks before SQLite WAL writes (`0700`/`0600`), and records audit steps in a SHA-256 hash-chained [`EvidenceLedger`](skills/apex/scripts/omega/evidence_ledger.py).
 
 <p align="center">
   <a href="https://samudra-bose.github.io/Apex/#evidence">
@@ -272,11 +272,11 @@ Read-only queries never touch disk. Every verdict includes `is_authorization_gra
 
 | Layer Range | Modules | What It Gives You |
 |---|---|---|
-| **`V1`–`V10` Core Kernel** | [`apex-kernel.py`](skills/apex-infinity/scripts/apex-kernel.py), [`apex-cetie.py`](skills/apex-infinity/scripts/apex-cetie.py), [`apex_common.py`](skills/apex-infinity/scripts/apex_common.py) | Strict JSON validation, `96` contracts (`v7.0`), lifecycle FSMs, `0700`/`0600` SQLite WAL |
-| **`V11`–`V18` Planning & Learning** | [`v11/`](skills/apex-infinity/scripts/v11)–[`v17/`](skills/apex-infinity/scripts/v17), [`apex-learn.py`](skills/apex-infinity/scripts/apex-learn.py), [`apex-ml.py`](skills/apex-infinity/scripts/apex-ml.py) | ACISO budgets, Pareto/Minimax strategies, FTS5 lesson retrieval, `n/(n+4)` calibration |
-| **`V20`–`V32` Omega Foundation** | [`omega/`](skills/apex-infinity/scripts/omega), [`runtime_context.py`](skills/apex-infinity/scripts/omega/runtime_context.py), [`unified_bridge.py`](skills/apex-infinity/scripts/omega/unified_bridge.py) | Single DI spine, bi-temporal SQLite store, SHA-256 `EvidenceLedger`, LP/GP/Kalman solvers |
-| **`V33`–`V35` AION · Synthesis · Chronos** | [`v33_os.py`](skills/apex-infinity/scripts/omega/v33_os.py), [`v34_os.py`](skills/apex-infinity/scripts/omega/v34_os.py), [`v35_os.py`](skills/apex-infinity/scripts/omega/v35_os.py) | Root-cause localization, DBM/CEGIS sandbox checks, SyGuS+PCPC repair, Tier-0 token packing |
-| **`V36`–`V40` & Chrysalis Facade** | [`v36_os.py`](skills/apex-infinity/scripts/omega/v36_os.py)–[`v40_os.py`](skills/apex-infinity/scripts/omega/v40_os.py), [`apex.py`](skills/apex-infinity/scripts/apex.py) | Lazy omni layers, Krylov/RK4/Lyapunov engines, single-command `apex.py` CLI, AST audit |
+| **`V1`–`V10` Core Kernel** | [`apex-kernel.py`](skills/apex/scripts/apex-kernel.py), [`apex-cetie.py`](skills/apex/scripts/apex-cetie.py), [`apex_common.py`](skills/apex/scripts/apex_common.py) | Strict JSON validation, `96` contracts (`v7.0`), lifecycle FSMs, `0700`/`0600` SQLite WAL |
+| **`V11`–`V18` Planning & Learning** | [`v11/`](skills/apex/scripts/v11)–[`v17/`](skills/apex/scripts/v17), [`apex-learn.py`](skills/apex/scripts/apex-learn.py), [`apex-ml.py`](skills/apex/scripts/apex-ml.py) | ACISO budgets, Pareto/Minimax strategies, FTS5 lesson retrieval, `n/(n+4)` calibration |
+| **`V20`–`V32` Omega Foundation** | [`omega/`](skills/apex/scripts/omega), [`runtime_context.py`](skills/apex/scripts/omega/runtime_context.py), [`unified_bridge.py`](skills/apex/scripts/omega/unified_bridge.py) | Single DI spine, bi-temporal SQLite store, SHA-256 `EvidenceLedger`, LP/GP/Kalman solvers |
+| **`V33`–`V35` AION · Synthesis · Chronos** | [`v33_os.py`](skills/apex/scripts/omega/v33_os.py), [`v34_os.py`](skills/apex/scripts/omega/v34_os.py), [`v35_os.py`](skills/apex/scripts/omega/v35_os.py) | Root-cause localization, DBM/CEGIS sandbox checks, SyGuS+PCPC repair, Tier-0 token packing |
+| **`V36`–`V40` & Chrysalis Facade** | [`v36_os.py`](skills/apex/scripts/omega/v36_os.py)–[`v40_os.py`](skills/apex/scripts/omega/v40_os.py), [`apex.py`](skills/apex/scripts/apex.py) | Lazy omni layers, Krylov/RK4/Lyapunov engines, single-command `apex.py` CLI, AST audit |
 
 ---
 
@@ -308,7 +308,7 @@ Not on read-only commands. `health`, `pack`, `map`, `diagnose`, `strategize`, `b
 
 | Agent / Tool | Install Command | Verification Status |
 |---|---|---|
-| **Gemini CLI** | `npx skills add Samudra-Bose/Apex --skill apex-infinity -g` | Verified (`/apex-infinity` + external-CWD CLI) |
+| **Gemini CLI** | `npx skills add Samudra-Bose/Apex --skill apex -g` | Verified (`/apex` + external-CWD CLI) |
 | **Antigravity** | `bash scripts/install-apex.sh --scope global` | Verified (`tests/run-all.sh` + external-CWD CLI) |
 | **Claude Code / Codex CLI** | `bash scripts/install-apex.sh --scope project --target <repo>` | Standard Agent Skills layout compatible |
 | **Cursor / Windsurf** | `bash scripts/install-apex.sh --scope project --target <repo>` | Standard Agent Skills layout compatible |
@@ -320,7 +320,7 @@ Not on read-only commands. `health`, `pack`, `map`, `diagnose`, `strategize`, `b
 ## Verification & Honest Scope
 
 - **Full CI & Evaluation Lab (`bash tests/run-all.sh`)**: `1,221/1,221` checks passing (`290` Evaluation Lab suites `1026/1026` + `195/195` preserved regression checks, `FAIL=0`), installer upgrade/rollback safety tests, and zero-finding [`security-scan.py`](scripts/security-scan.py).
-- **Static AST Audit**: [`apex_ast_audit.py`](skills/apex-infinity/scripts/apex_ast_audit.py) verifies all `210` Python scripts (`total_defects=0`, `tarjan_scc_cycles=[]`); [`SKILL.md`](skills/apex-infinity/SKILL.md) stays compact at `2,115` bytes (`<= 2500` byte cap).
+- **Static AST Audit**: [`apex_ast_audit.py`](skills/apex/scripts/apex_ast_audit.py) verifies all `210` Python scripts (`total_defects=0`, `tarjan_scc_cycles=[]`); [`SKILL.md`](skills/apex/SKILL.md) stays compact at `1,107` bytes (`<= 2500` byte cap).
 - **Honest Scope**: Benchmark suites (`apex.py bench`, `apex-eval.py bench v17-vs-v18`, `ApexSWEArena`) run deterministically on offline stdlib fixtures to prove contracts, math, synthesis, and security invariants — they do not fine-tune LLM weights or claim live external GitHub issue pass rates.
 
 <p align="center">

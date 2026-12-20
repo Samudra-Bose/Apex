@@ -1,8 +1,8 @@
 # APEX INFINITY — Governance, Runtime Guard & Skill Boundary
 
 ## 1. Absolute Installation Boundary
-All APEX INFINITY code, schemas, agent manifests, references, and tests live strictly inside the installed `apex-infinity` skill root (for example `~/.gemini/config/skills/apex-infinity/`, `~/.agents/skills/apex-infinity/`, or `<repo>/.agents/skills/apex-infinity/`).
-- **Manually Invoked Only**: Activates solely on `/apex-infinity` or explicit user request.
+All APEX INFINITY code, schemas, agent manifests, references, and tests live strictly inside the installed `apex` skill root (for example `~/.gemini/config/skills/apex/`, `~/.agents/skills/apex/`, or `<repo>/.agents/skills/apex/`).
+- **Manually Invoked Only**: Activates solely on `/apex` or explicit user request.
 - **Zero Side Effects Elsewhere**: No global `GEMINI.md` changes, no global hooks, no plugin installs/disables, no ASOS dependency, and no changes to existing ASOS config.
 
 ## 2. Authoritative Control Plane

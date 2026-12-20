@@ -21,7 +21,7 @@ def scripts_dir_str() -> str:
 
 
 def skill_root_str() -> str:
-    """Return canonical path to the apex-infinity skill root directory."""
+    """Return canonical path to the apex skill root directory."""
     return _SKILL_ROOT_DIR
 
 

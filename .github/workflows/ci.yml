@@ -30,11 +30,11 @@ jobs:
 
       - name: Python bytecode compilation check
         run: |
-          python3 -B -m compileall -q skills/apex-infinity/scripts
+          python3 -B -m compileall -q skills/apex/scripts
 
       - name: Skill health check
         run: |
-          bash skills/apex-infinity/scripts/skill-health.sh
+          bash skills/apex/scripts/skill-health.sh
 
       - name: Repository test and evaluation suite
         run: |
@@ -42,7 +42,7 @@ jobs:
 
       - name: Skills CLI discovery check
         run: |
-          npx --yes skills add . --list | grep -q "apex-infinity"
+          npx --yes skills add . --list | grep -q "apex"
 
       - name: Security, privacy, DB, WAL/SHM & backup scan
         run: |

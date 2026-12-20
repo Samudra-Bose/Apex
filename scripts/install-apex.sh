@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Transactional, deterministic installer for APEX INFINITY (skills/apex-infinity/).
+# Transactional, deterministic installer for APEX INFINITY (skills/apex/).
 # Never modifies global GEMINI.md, ASOS, hooks, or unrelated agent configurations.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-SKILL_SRC="$REPO_ROOT/skills/apex-infinity"
+SKILL_SRC="$REPO_ROOT/skills/apex"
 VERIFY_SCRIPT="${APEX_VERIFY_SCRIPT:-$SCRIPT_DIR/verify-install.sh}"
 
 SCOPE="global"
@@ -44,9 +44,9 @@ Usage: scripts/install-apex.sh [options]
 Options:
   --scope <global|project>   Install scope (default: global)
   --target <skills_dir>      Explicit skills parent directory override
-  --reinstall                Reinstall over existing apex-infinity (creates backup first)
-  --upgrade                  Upgrade existing apex-infinity (creates backup first)
-  --remove                   Remove installed apex-infinity (creates backup first)
+  --reinstall                Reinstall over existing apex (creates backup first)
+  --upgrade                  Upgrade existing apex (creates backup first)
+  --remove                   Remove installed apex (creates backup first)
   --dry-run                  Print planned actions without writing files
   -h, --help                 Show this help message
 EOF
@@ -141,7 +141,7 @@ while [[ "$_CHK_PARENT" != "/" && "$_CHK_PARENT" != "." && -n "$_CHK_PARENT" ]];
   _CHK_PARENT="$_NEXT_PARENT"
 done
 
-DEST_DIR="${TARGET_BASE}/apex-infinity"
+DEST_DIR="${TARGET_BASE}/apex"
 if [[ -L "$DEST_DIR" ]]; then
   echo "Error: refusing symlink destination '$DEST_DIR'" >&2
   exit 1
@@ -167,8 +167,8 @@ if [[ "$ACTION" == "remove" ]]; then
     echo "Nothing to remove at $DEST_DIR"
     exit 0
   fi
-  if [[ ! -f "$DEST_DIR/SKILL.md" ]] || ! grep -q "name: apex-infinity" "$DEST_DIR/SKILL.md"; then
-    echo "Refusing to remove $DEST_DIR: does not look like an apex-infinity skill directory" >&2
+  if [[ ! -f "$DEST_DIR/SKILL.md" ]] || ! grep -q "name: apex" "$DEST_DIR/SKILL.md"; then
+    echo "Refusing to remove $DEST_DIR: does not look like an apex skill directory" >&2
     exit 1
   fi
   if [[ "$DRY_RUN" -eq 1 ]]; then
@@ -182,12 +182,12 @@ if [[ "$ACTION" == "remove" ]]; then
 fi
 
 if [[ -e "$DEST_DIR" ]]; then
-  if [[ ! -f "$DEST_DIR/SKILL.md" ]] || ! grep -q "name: apex-infinity" "$DEST_DIR/SKILL.md"; then
-    echo "Refusing to overwrite $DEST_DIR: existing directory is not apex-infinity" >&2
+  if [[ ! -f "$DEST_DIR/SKILL.md" ]] || ! grep -q "name: apex" "$DEST_DIR/SKILL.md"; then
+    echo "Refusing to overwrite $DEST_DIR: existing directory is not apex" >&2
     exit 1
   fi
   if [[ "$ACTION" == "install" ]]; then
-    echo "Existing apex-infinity detected at $DEST_DIR. Use --reinstall or --upgrade (a backup will be created)." >&2
+    echo "Existing apex detected at $DEST_DIR. Use --reinstall or --upgrade (a backup will be created)." >&2
     exit 1
   fi
 fi
@@ -201,8 +201,8 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
 fi
 
 mkdir -p "$TARGET_BASE"
-STAGE_DIR="$(mktemp -d "${TARGET_BASE}/.apex-infinity-stage.XXXXXX")"
-STAGED_DEST="$STAGE_DIR/apex-infinity"
+STAGE_DIR="$(mktemp -d "${TARGET_BASE}/.apex-stage.XXXXXX")"
+STAGED_DEST="$STAGE_DIR/apex"
 
 python3 -B - "$SKILL_SRC" "$STAGED_DEST" <<'PY'
 import shutil, sys
@@ -231,7 +231,7 @@ bash "$VERIFY_SCRIPT" "$STAGED_DEST"
 if [[ -e "$DEST_DIR" ]]; then
   cp -a "$DEST_DIR" "$BACKUP_DIR"
   echo "Backed up existing installation to $BACKUP_DIR"
-  SWAP_OLD="${TARGET_BASE}/.apex-infinity-old.$$"
+  SWAP_OLD="${TARGET_BASE}/.apex-old.$$"
   rm -rf "$SWAP_OLD"
   mv "$DEST_DIR" "$SWAP_OLD"
   ROLLBACK_ARMED=1

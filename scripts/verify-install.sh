@@ -8,12 +8,12 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TARGET_DIR="${1:-}"
 
 if [[ -z "$TARGET_DIR" ]]; then
-  if [[ -d "${HOME}/.gemini/config/skills/apex-infinity" ]]; then
-    TARGET_DIR="${HOME}/.gemini/config/skills/apex-infinity"
-  elif [[ -d "${HOME}/.agents/skills/apex-infinity" ]]; then
-    TARGET_DIR="${HOME}/.agents/skills/apex-infinity"
+  if [[ -d "${HOME}/.gemini/config/skills/apex" ]]; then
+    TARGET_DIR="${HOME}/.gemini/config/skills/apex"
+  elif [[ -d "${HOME}/.agents/skills/apex" ]]; then
+    TARGET_DIR="${HOME}/.agents/skills/apex"
   else
-    TARGET_DIR="$REPO_ROOT/skills/apex-infinity"
+    TARGET_DIR="$REPO_ROOT/skills/apex"
   fi
 fi
 

@@ -38,7 +38,7 @@ APEX separates intelligence from deterministic governance across one modular mon
 
 | Concern | Single Authoritative Owner |
 | :--- | :--- |
-| Manual activation & skill dispatch | `SKILL.md` (`name: apex-infinity`, `<= 2500B`) |
+| Manual activation & skill dispatch | `SKILL.md` (`name: apex`, `<= 2500B`) |
 | Machine-readable schemas | `schemas/contracts.v7.json` (`96` contracts) |
 | Skill-local agent specs | `agents/roles.json` & `agents/*.md` |
 | System topology & plane doctrine | `references/APEX_ARCHITECTURE.md` |
