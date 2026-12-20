@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="heroTitle heroDesc">
   <title id="heroTitle">APEX INFINITY</title>
-  <desc id="heroDesc">Minimalist animated hero banner for APEX INFINITY V18.</desc>
+  <desc id="heroDesc">Animated hero banner for APEX INFINITY V1-V40 Project Chrysalis.</desc>
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#05070C"/>
@@ -34,10 +34,10 @@
 
   <!-- Left: Clean Typographic Identity -->
   <g transform="translate(68, 92)">
-    <text x="0" y="0" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="0.14em">V18 · PROOF-CARRYING COGNITIVE INTELLIGENCE</text>
+    <text x="0" y="0" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="0.14em">V1–V40 CHRYSALIS · PROOF-CARRYING CODING-AGENT KERNEL</text>
     <text x="0" y="64" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-0.03em">APEX INFINITY</text>
     <text x="0" y="106" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" font-weight="400">
-      Formal specs, ACISO token economics &amp; privacy-filtered learning for coding agents.
+      Token packing, causal fault finding, SyGuS repair &amp; FTS5 learning in pure Python stdlib.
     </text>
   </g>
 

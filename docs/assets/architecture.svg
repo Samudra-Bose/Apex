@@ -15,15 +15,15 @@
 
   <rect width="1100" height="548" rx="14" fill="url(#archBg)" stroke="#27272a" stroke-width="1.5"/>
 
-  <text x="36" y="42" fill="#fafafa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800">APEX INFINITY — Six-Plane Cognitive &amp; Assurance Architecture</text>
-  <text x="36" y="64" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">V18 · One Control Plane (apex-kernel.py) · 96 Contracts (SCHEMA_VERSION = "7.0") · Zero External Dependencies</text>
+  <text x="36" y="42" fill="#fafafa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800">APEX INFINITY — Unified V1–V40 Cognitive &amp; Synthesis Architecture</text>
+  <text x="36" y="64" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Chrysalis · apex.py Facade + apex-kernel.py + omega/ · 96 Contracts (Schema 7.0) · Pure Python Stdlib</text>
 
   <rect x="36" y="84" width="1028" height="44" rx="9" fill="url(#entryGrad)" stroke="#ff6b35" stroke-opacity="0.45" stroke-width="1.2"/>
   <circle cx="54" cy="106" r="4.5" fill="#ff6b35">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
   </circle>
   <text x="68" y="110.5" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">ENTRYPOINT</text>
-  <text x="166" y="110.5" fill="#fafafa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5">Manual /apex-infinity invocation (SKILL.md &le; 2500B) → preflight → specify → reason → strategize → verify → settle</text>
+  <text x="166" y="110.5" fill="#fafafa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5">/apex-infinity &amp; apex.py (SKILL.md = 2115B) → pack → map → diagnose → strategize → repair/verify → certify</text>
 
   <g transform="translate(36, 148)">
     <rect x="0" y="0" width="328" height="142" rx="10" fill="#111114" stroke="#ff6b35" stroke-opacity="0.55" stroke-width="1.3"/>
